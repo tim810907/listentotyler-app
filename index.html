@@ -312,6 +312,99 @@
     }
     .section-pill.a { background: var(--ref-blue-soft); color: var(--ref-blue); border: 1px solid var(--ref-blue-border); }
     .section-pill.b { background: var(--user-orange-soft); color: var(--user-orange); border: 1px solid var(--user-orange-border); }
+    .section-pill.c { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    /* Tier Badges (S / A / B) */
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .tier-s { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25); }
+    .tier-a { background: var(--ref-blue-soft); color: var(--ref-blue); border: 1px solid var(--ref-blue-border); }
+    .tier-b { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Section C: Coach Highlights */
+    .coach-card { gap: 13px; }
+    .coach-blind-bar {
+      background: var(--card-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .coach-blind-bar p { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .coach-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    @media (min-width: 820px) {
+      .coach-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    }
+    .coach-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .coach-box.full { grid-column: 1 / -1; }
+    .coach-box.taiwan { background: var(--ref-blue-soft); border-color: var(--ref-blue-border); }
+    .coach-box.caution { background: var(--amber-soft); border-color: var(--amber-border); }
+    .coach-box.alts { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .coach-box.drill { background: var(--purple-soft); border-color: var(--purple-border); }
+    .coach-box-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .coach-box.taiwan .coach-box-head { color: var(--ref-blue); }
+    .coach-box.caution .coach-box-head { color: var(--amber); }
+    .coach-box.alts .coach-box-head { color: var(--emerald); }
+    .coach-box.drill .coach-box-head { color: var(--purple); }
+    .coach-box-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .coach-alt-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .coach-select {
+      width: 100%;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      outline: none;
+    }
 
     .notice {
       background: var(--amber-soft);
@@ -1968,6 +2061,48 @@
         </section>
       </div>
 
+      <!-- C｜學習重點（旅美家教精解） -->
+      <section id="coachCard" class="card coach-card">
+        <div class="card-title">
+          <span class="card-title-left">
+            <span class="section-pill c">C</span>
+            <span>學習重點（旅美家教精解）</span>
+          </span>
+          <div class="row" style="gap:6px;">
+            <span id="coachTierBadge" class="tier-badge tier-s">S 必背神句</span>
+            <button type="button" id="toggleCoachPeekBtn" class="btn-ghost btn-xs">先看重點</button>
+          </div>
+        </div>
+
+        <div id="coachBlindBanner" class="coach-blind-bar">
+          <p>盲聽防劇透中：點上方「顯示原文」後會自動展開家教精解，也可以先點此偷看重點。</p>
+          <button type="button" id="coachRevealBtn" class="btn-emerald-soft btn-xs">展開學習重點</button>
+        </div>
+
+        <div id="coachBody" style="display:none;flex-direction:column;gap:12px;">
+          <div id="coachGrid" class="coach-grid"></div>
+
+          <details>
+            <summary>
+              <span>編輯／補充此句的「C 學習重點」</span>
+              <span>▾</span>
+            </summary>
+            <div class="form-stack">
+              <select id="editCoachTier" class="coach-select" aria-label="推薦級別">
+                <option value="S">S 必背神句（高頻核心・優先熟練）</option>
+                <option value="A">A 實用加分（自然表達・連音練習）</option>
+                <option value="B">B 情境調劑（偏特定主題・聽懂即可）</option>
+              </select>
+              <textarea id="editCoachTaiwanTip" placeholder="台灣人痛點對比（例：台灣常講 in advance，美國 80% 講 ahead of time）"></textarea>
+              <textarea id="editCoachCaution" placeholder="美國文化語氣提醒／避雷針（選填，無特殊地雷可留空）"></textarea>
+              <textarea id="editCoachAlts" placeholder="延伸替換句（一行一句，例：Can I jump in here?（開會插話））"></textarea>
+              <textarea id="editCoachDrill" placeholder="實戰跟讀發音口訣（例：把 of 壓成極輕 /əv/ 一口氣滑過）"></textarea>
+              <button type="button" id="saveCoachEditBtn" class="btn-emerald-soft">儲存學習重點並同步雲端</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <!-- 桌機快捷鍵提示列 -->
       <div class="kbd-hint">
         <span>快捷鍵：</span>
@@ -2128,201 +2263,501 @@
       const IDB_STORE = 'blobs';
 
       const DEFAULT_LIBRARY = {
-        version: 3,
-        updatedAt: 1735530000000,
-        videos: [
+        "version": 4,
+        "updatedAt": 1735540000000,
+        "videos": [
           {
-            id: 'vid-gq-avengers',
-            videoId: 'cVbY5vGhJ7U',
-            title: '《復仇者聯盟：末日崛起》演員挑戰漫威問答！',
-            channel: 'GQ Taiwan｜全片 00:00–14:17 精選 20 句',
-            createdAt: 1735530000000,
-            updatedAt: 1735530000000
+            "id": "vid-gq-avengers",
+            "videoId": "cVbY5vGhJ7U",
+            "title": "《復仇者聯盟：末日崛起》演員挑戰漫威問答！",
+            "channel": "GQ Taiwan｜全片 00:00–14:17 精選 20 句",
+            "createdAt": 1735530000000,
+            "updatedAt": 1735540000000
           }
         ],
-        clips: [
+        "clips": [
           {
-            id: 'gq-01', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '開場鋪陳',
-            start: 34, end: 39,
-            text: "I'll just say ahead of time, it's probably going to be me.",
-            prosody: "I'll just say‿a**HEAD**‿of **TIME**, it's **PROB**ably gonna be **ME**.",
-            zh: '我話先說在前頭，贏的人大概會是我。',
-            note: 'ahead of time（提前）連成 a-head-əv-time；going to 弱化成 gonna，開會打預防針或朋友放狠話都好用。',
-            guide: [[0,0.34,0.36,1],[0.15,0.44,0.52,1],[0.30,0.72,0.88,1],[0.45,0.68,0.85,1],[0.54,0.32,0.12,0],[0.64,0.42,0.45,1],[0.76,0.66,0.80,1],[0.88,0.42,0.46,1],[0.97,0.84,0.96,1]]
+            "id": "gq-01",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "開場鋪陳",
+            "start": 34,
+            "end": 39,
+            "updatedAt": 1735540000000,
+            "text": "I'll just say ahead of time, it's probably going to be me.",
+            "prosody": "I'll just say‿a**HEAD**‿of **TIME**, it's **PROB**ably gonna be **ME**.",
+            "zh": "我話先說在前頭，贏的人大概會是我。",
+            "note": "ahead of time（提前）連成 a-head-əv-time；going to 弱化成 gonna，開會打預防針或朋友放狠話都好用。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣課本最愛教 in advance（偏書信正式），但美國人日常口語 80% 都講 ahead of time；開頭加一句 I'll just say... 能讓語氣更有餘裕、不突兀。",
+              "caution": "",
+              "alternatives": [
+                "Just a heads-up ahead of time...（職場先打預防針：先提前跟你說一聲…）",
+                "Let me know ahead of time if plans change.（計畫有變記得提前跟我說）"
+              ],
+              "drill": "ahead of time 別一字一頓念，把 of 壓成極輕的 /əv/，整串當成一個單字「ə-HEAD-əv-TIME」滑過去。"
+            },
+            "guide": [[0,0.34,0.36,1],[0.15,0.44,0.52,1],[0.30,0.72,0.88,1],[0.45,0.68,0.85,1],[0.54,0.32,0.12,0],[0.64,0.42,0.45,1],[0.76,0.66,0.80,1],[0.88,0.42,0.46,1],[0.97,0.84,0.96,1]]
           },
           {
-            id: 'gq-02', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '互動救援',
-            start: 80, end: 85,
-            text: 'Can I get the question one more time, please?',
-            prosody: 'Can‿I get the **QUES**tion one more **TIME**, **please**?',
-            zh: '不好意思，問題可以再重複一次嗎？',
-            note: 'Can I 弱讀連音為 /kənaɪ/；比課本的 Pardon? 自然得多，重音落在 QUES-tion 與 TIME，句尾 please 禮貌上揚。',
-            guide: [[0,0.35,0.35,1],[0.14,0.46,0.54,1],[0.24,0.32,0.34,1],[0.37,0.80,0.96,1],[0.52,0.44,0.50,1],[0.73,0.86,1.00,1],[0.86,0.50,0.64,1],[0.97,0.70,0.56,1]]
+            "id": "gq-02",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "互動救援",
+            "start": 80,
+            "end": 85,
+            "updatedAt": 1735540000000,
+            "text": "Can I get the question one more time, please?",
+            "prosody": "Can‿I get the **QUES**tion one more **TIME**, **please**?",
+            "zh": "不好意思，問題可以再重複一次嗎？",
+            "note": "Can I 弱讀連音為 /kənaɪ/；比課本的 Pardon? 自然得多，重音落在 QUES-tion 與 TIME，句尾 please 禮貌上揚。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣教科書常教 Pardon? 或 Could you repeat that?（聽起來偏生硬），在美國不管請人重講還是點餐，母語者最常起手的就是萬用句 Can I get...。",
+              "caution": "",
+              "alternatives": [
+                "Sorry, could you run that by me one more time?（美商開會常用：抱歉可以再幫我順一次嗎？）",
+                "I didn't quite catch that—one more time?（沒聽清楚時最自然救急句）"
+              ],
+              "drill": "Can I 千萬別念成「坎—愛」，要弱化成幾乎一拍的「kə-naɪ」，把能量全部留給 QUES-tion 跟 TIME，尾音 please 微微往上揚。"
+            },
+            "guide": [[0,0.35,0.35,1],[0.14,0.46,0.54,1],[0.24,0.32,0.34,1],[0.37,0.80,0.96,1],[0.52,0.44,0.50,1],[0.73,0.86,1.00,1],[0.86,0.50,0.64,1],[0.97,0.70,0.56,1]]
           },
           {
-            id: 'gq-03', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '情緒表達',
-            start: 98, end: 102,
-            text: 'I was inches away from it.',
-            prosody: 'I was **IN**ches‿a**WAY** from‿it.',
-            zh: '我差一點點就想到了／就答對了。',
-            note: 'inches 字尾 s 滑進 away；from 弱讀成 /frəm/ 幾乎不發滿母音，整串當成一口氣滑過去。',
-            guide: [[0,0.32,0.30,1],[0.15,0.34,0.36,1],[0.28,0.84,0.98,1],[0.45,0.50,0.54,1],[0.64,0.88,1.00,1],[0.80,0.42,0.44,1],[0.96,0.24,0.26,1]]
+            "id": "gq-03",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "情緒表達",
+            "start": 98,
+            "end": 102,
+            "updatedAt": 1735540000000,
+            "text": "I was inches away from it.",
+            "prosody": "I was **IN**ches‿a**WAY** from‿it.",
+            "zh": "我差一點點就想到了／就答對了。",
+            "note": "inches 字尾 s 滑進 away；from 弱讀成 /frəm/ 幾乎不發滿母音，整串當成一口氣滑過去。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "台灣學生表達「差一點點」通常只會用 almost，但美國人很愛用距離感加強畫面，像 inches away from it（差幾英吋就到了）聽起來超生動！",
+              "caution": "",
+              "alternatives": [
+                "I was SO close!（最萬用日常版：我差一點點就中了！）",
+                "It's on the tip of my tongue.（就在嘴邊但一時想不起來）"
+              ],
+              "drill": "整句只有 IN 和 WAY 兩個高峰，最後 from it 要輕輕掉下去念成「frə-mɪt」，千萬別把 from 念太重。"
+            },
+            "guide": [[0,0.32,0.30,1],[0.15,0.34,0.36,1],[0.28,0.84,0.98,1],[0.45,0.50,0.54,1],[0.64,0.88,1.00,1],[0.80,0.42,0.44,1],[0.96,0.24,0.26,1]]
           },
           {
-            id: 'gq-04', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '幽默圓場',
-            start: 126, end: 133,
-            text: 'I just want to get in here; I want to be a part of this.',
-            prosody: 'I just wanna **GET**‿in **HERE**; I wanna be‿a **PART**‿of **THIS**.',
-            zh: '我只是想刷個存在感／加入大家聊一下。',
-            note: 'want to → wanna；get in 產生美式彈音 /ɡɛdɪn/；part of 連成 par-dəv，停頓只放在 here 後面。',
-            guide: [[0,0.34,0.34,1],[0.14,0.42,0.48,1],[0.26,0.74,0.86,1],[0.40,0.80,0.94,1],[0.49,0.32,0.06,0],[0.59,0.34,0.36,1],[0.71,0.40,0.42,1],[0.82,0.86,1.00,1],[0.96,0.62,0.74,1]]
+            "id": "gq-04",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "幽默圓場",
+            "start": 126,
+            "end": 133,
+            "updatedAt": 1735540000000,
+            "text": "I just want to get in here; I want to be a part of this.",
+            "prosody": "I just wanna **GET**‿in **HERE**; I wanna be‿a **PART**‿of **THIS**.",
+            "zh": "我只是想刷個存在感／加入大家聊一下。",
+            "note": "want to → wanna；get in 產生美式彈音 /ɡɛdɪn/；part of 連成 par-dəv，停頓只放在 here 後面。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "這句的「語音訓練價值」大於句型本身：一口氣包辦 wanna、get in 的彈音（Flap T）與 part of 連音，非常適合拿來打開美式語流耳朵。",
+              "caution": "這句在聚會開玩笑很自然；如果是在美商正式會議想插話發表意見，建議改用下方的 jump in / chime in 更專業。",
+              "alternatives": [
+                "Can I jump in here for a second?（職場開會插話神器）",
+                "I'd love to be a part of this project.（面試／團隊表態：我很想參與這個專案）"
+              ],
+              "drill": "分號前 HERE 稍微停半拍，其他地方全部連成一大串氣流，重點感受 get in 念成「ge-din」的輕快彈舌感。"
+            },
+            "guide": [[0,0.34,0.34,1],[0.14,0.42,0.48,1],[0.26,0.74,0.86,1],[0.40,0.80,0.94,1],[0.49,0.32,0.06,0],[0.59,0.34,0.36,1],[0.71,0.40,0.42,1],[0.82,0.86,1.00,1],[0.96,0.62,0.74,1]]
           },
           {
-            id: 'gq-05', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '稱讚慣語',
-            start: 158, end: 164,
-            text: "I'm really impressed. The tide is turning.",
-            prosody: "I'm **REAL**ly‿im**PRESSED**. The **TIDE**‿is **TURN**ing.",
-            zh: '我真的很佩服！局勢要逆轉了。',
-            note: 'really impressed 兩字母音自然滑接；The tide is turning 是超道地慣用語「風向變了／局勢翻轉」。',
-            guide: [[0,0.36,0.38,1],[0.18,0.78,0.90,1],[0.36,0.82,0.96,1],[0.48,0.30,0.06,0],[0.58,0.40,0.42,1],[0.72,0.78,0.92,1],[0.86,0.72,0.84,1],[0.97,0.30,0.34,1]]
+            "id": "gq-05",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "稱讚慣語",
+            "start": 158,
+            "end": 164,
+            "updatedAt": 1735540000000,
+            "text": "I'm really impressed. The tide is turning.",
+            "prosody": "I'm **REAL**ly‿im**PRESSED**. The **TIDE**‿is **TURN**ing.",
+            "zh": "我真的很佩服！局勢要逆轉了。",
+            "note": "really impressed 兩字母音自然滑接；The tide is turning 是超道地慣用語「風向變了／局勢翻轉」。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "前半句 I'm really impressed. 是美國人誇獎同事或朋友表現超棒的必備句（比 You're so good! 更有誠意）；後半句 The tide is turning 則常見於球賽、新聞與專案翻盤，能聽懂就好、不必硬套。",
+              "caution": "",
+              "alternatives": [
+                "I'm genuinely impressed with how you handled that.（職場高情商讚美）",
+                "Things are finally turning around.（更日常的說法：情況終於好轉了）"
+              ],
+              "drill": "impressed 結尾的 -ed 發清音 /t/，不要多念出一個音節；tide is 連成「ti-diz」。"
+            },
+            "guide": [[0,0.36,0.38,1],[0.18,0.78,0.90,1],[0.36,0.82,0.96,1],[0.48,0.30,0.06,0],[0.58,0.40,0.42,1],[0.72,0.78,0.92,1],[0.86,0.72,0.84,1],[0.97,0.30,0.34,1]]
           },
           {
-            id: 'gq-06', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '美式自嘲',
-            start: 175, end: 181,
-            text: "God, that's embarrassing. I'm pretty numerically challenged.",
-            prosody: "**GOD**, that's‿em**BAR**rassing. I'm pretty nu**MER**ically **CHAL**lenged.",
-            zh: '天啊好丟臉，我對數字真的很沒概念。',
-            note: '「副詞 + challenged」是美式幽默自嘲公式（例：technologically challenged 對科技不在行）。',
-            guide: [[0,0.80,0.94,1],[0.16,0.46,0.52,1],[0.32,0.82,0.96,1],[0.47,0.30,0.06,0],[0.60,0.46,0.50,1],[0.76,0.78,0.90,1],[0.90,0.68,0.82,1],[0.98,0.28,0.30,1]]
+            "id": "gq-06",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "美式自嘲",
+            "start": 175,
+            "end": 181,
+            "updatedAt": 1735540000000,
+            "text": "God, that's embarrassing. I'm pretty numerically challenged.",
+            "prosody": "**GOD**, that's‿em**BAR**rassing. I'm pretty nu**MER**ically **CHAL**lenged.",
+            "zh": "天啊好丟臉，我對數字真的很沒概念。",
+            "note": "「副詞 + challenged」是美式幽默自嘲公式（例：technologically challenged 對科技不在行）。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣人尷尬時常只會笑笑說 sorry，但美國文化非常吃「幽默自嘲」！記住「副詞 + challenged」這個黃金公式，出包時一句話就能把氣氛變輕鬆。",
+              "caution": "這個用法拿來「自嘲」最討喜；拿來形容別人時要確認交情夠熟、純開玩笑，避免冒犯。",
+              "alternatives": [
+                "I'm pretty directionally challenged.（我是個大路痴）",
+                "I'm a bit technologically challenged.（我對 3C 科技不太在行）"
+              ],
+              "drill": "pretty 在這裡當「蠻、頗」講，不是漂亮，語速要快且輕帶過，把音高拉到 MER 跟 CHAL。"
+            },
+            "guide": [[0,0.80,0.94,1],[0.16,0.46,0.52,1],[0.32,0.82,0.96,1],[0.47,0.30,0.06,0],[0.60,0.46,0.50,1],[0.76,0.78,0.90,1],[0.90,0.68,0.82,1],[0.98,0.28,0.30,1]]
           },
           {
-            id: 'gq-07', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '日常高頻',
-            start: 188, end: 194,
-            text: "Well, it's a trick question, 'cause I'm not caught up.",
-            prosody: "Well, it's‿a **TRICK** **QUES**tion, 'cause I'm **NOT** **CAUGHT**‿up.",
-            zh: '這根本是陷阱題，因為我還沒追上進度。',
-            note: 'because 縮成 ’cause /kəz/；caught up 連音＋美式 Flap T 聽起來像 /kɔːdʌp/，追劇或工作進度沒跟上都能用。',
-            guide: [[0,0.40,0.44,1],[0.18,0.76,0.90,1],[0.36,0.70,0.84,1],[0.52,0.36,0.40,1],[0.68,0.72,0.86,1],[0.84,0.86,0.98,1],[0.96,0.28,0.34,1]]
+            "id": "gq-07",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "日常高頻",
+            "start": 188,
+            "end": 194,
+            "updatedAt": 1735540000000,
+            "text": "Well, it's a trick question, 'cause I'm not caught up.",
+            "prosody": "Well, it's‿a **TRICK** **QUES**tion, 'cause I'm **NOT** **CAUGHT**‿up.",
+            "zh": "這根本是陷阱題，因為我還沒追上進度。",
+            "note": "because 縮成 ’cause /kəz/；caught up 連音＋美式 Flap T 聽起來像 /kɔːdʌp/，追劇或工作進度沒跟上都能用。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣學生常把「沒跟上進度」直譯成 I didn't catch up the progress（超不自然）。美國人不管是追劇、看信、還是休假回來補工作進度，全部都用 be caught up！",
+              "caution": "",
+              "alternatives": [
+                "Give me a day to get caught up on emails.（給我一天把信件進度補齊）",
+                "Let's catch up soon!（好久不見，改天約出來敘舊更新近況！）"
+              ],
+              "drill": "caught up 的 t 夾在兩個母音中間會變美式彈音 /d/，大膽念成「CAW-dup」，不要把 t 爆破出來。"
+            },
+            "guide": [[0,0.40,0.44,1],[0.18,0.76,0.90,1],[0.36,0.70,0.84,1],[0.52,0.36,0.40,1],[0.68,0.72,0.86,1],[0.84,0.86,0.98,1],[0.96,0.28,0.34,1]]
           },
           {
-            id: 'gq-08', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '反駁搶話',
-            start: 269, end: 277,
-            text: 'Yes, he did! ... Can I finish?',
-            prosody: '**YES**, he **DID**! ... Can‿I **FIN**ish?',
-            zh: '有啦，他有！……我可以講完嗎？',
-            note: '英文反駁會把重音狠狠砸在助動詞 did 上；被不斷插話時用 Can I finish? 禮貌又有力量地搶回話語權。',
-            guide: [[0,0.82,0.96,1],[0.16,0.44,0.44,1],[0.30,0.94,1.00,1],[0.48,0.28,0.05,0],[0.64,0.48,0.48,1],[0.82,0.80,0.92,1],[0.96,0.68,0.62,1]]
+            "id": "gq-08",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "反駁搶話",
+            "start": 269,
+            "end": 277,
+            "updatedAt": 1735540000000,
+            "text": "Yes, he did! ... Can I finish?",
+            "prosody": "**YES**, he **DID**! ... Can‿I **FIN**ish?",
+            "zh": "有啦，他有！……我可以講完嗎？",
+            "note": "英文反駁會把重音狠狠砸在助動詞 did 上；被不斷插話時用 Can I finish? 禮貌又有力量地搶回話語權。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣人講英文最常被說「聽起來平平的沒情緒」，這句是練「助動詞重音反駁（he DID!）」的絕佳範本：在英文裡強調事實，重音不是放在名詞，而是狠狠砸在 did / do / is 上！",
+              "caution": "⚠️ Can I finish? 在美國屬於語氣偏硬的反擊！跟朋友鬥嘴很痛快，但若是在公司開會被同事插話，建議改用下方較柔和的說法，才不會讓會議氣氛結冰。",
+              "alternatives": [
+                "Hang on, let me just finish my thought.（美商開會高情商版：等一下，讓我把這個想法講完）",
+                "Actually, we DID send that over yesterday.（職場禮貌反駁：把重音放在 DID）"
+              ],
+              "drill": "看音調疊圖時，刻意把 DID 的橘線拉成全句最高點，比平常講英文誇張 1.5 倍就對了！"
+            },
+            "guide": [[0,0.82,0.96,1],[0.16,0.44,0.44,1],[0.30,0.94,1.00,1],[0.48,0.28,0.05,0],[0.64,0.48,0.48,1],[0.82,0.80,0.92,1],[0.96,0.68,0.62,1]]
           },
           {
-            id: 'gq-09', videoId: 'cVbY5vGhJ7U', round: '開場＆R1', category: '口語提問',
-            start: 354, end: 360,
-            text: "How come every time I buzz, somebody's got something to say?",
-            prosody: "**HOW** come **EV**ery time‿I **BUZZ**, somebody's got **SOME**thing to **SAY**?",
-            zh: '為什麼每次我一按鈴，就有人要講話吐槽？',
-            note: 'How come = Why，但後面直接接正常肯定句語序（不倒裝），是母語者口語極高頻用法！',
-            guide: [[0,0.78,0.90,1],[0.16,0.64,0.76,1],[0.36,0.82,0.94,1],[0.49,0.34,0.10,0],[0.62,0.52,0.60,1],[0.78,0.76,0.88,1],[0.94,0.68,0.78,1]]
+            "id": "gq-09",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "開場＆R1",
+            "category": "口語提問",
+            "start": 354,
+            "end": 360,
+            "updatedAt": 1735540000000,
+            "text": "How come every time I buzz, somebody's got something to say?",
+            "prosody": "**HOW** come **EV**ery time‿I **BUZZ**, somebody's got **SOME**thing to **SAY**?",
+            "zh": "為什麼每次我一按鈴，就有人要講話吐槽？",
+            "note": "How come = Why，但後面直接接正常肯定句語序（不倒裝），是母語者口語極高頻用法！",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "How come 絕對是台灣人一定要撿起來用的口語神詞！它比 Why 更像在聊天吐槽，而且後面「不用倒裝」（不用想 do/does/did），對非母語者超級友善。",
+              "caution": "buzz（按搶答鈴）偏節目情境，但整個骨架「How come every time I ___, somebody's got something to say?」超實用，換掉動詞就能天天用。",
+              "alternatives": [
+                "How come nobody told me about this?（怎麼都沒人跟我說這件事？）",
+                "How come every time I take a day off, everything breaks?（怎麼每次我一請假，系統就出事？）"
+              ],
+              "drill": "every 在美式口語常壓縮成兩音節「EV-ry」，time I 連成「ti-maɪ」，節奏才不會拖泥帶水。"
+            },
+            "guide": [[0,0.78,0.90,1],[0.16,0.64,0.76,1],[0.36,0.82,0.94,1],[0.49,0.34,0.10,0],[0.62,0.52,0.60,1],[0.78,0.76,0.88,1],[0.94,0.68,0.78,1]]
           },
           {
-            id: 'gq-10', videoId: 'cVbY5vGhJ7U', round: 'R2 猜台詞', category: '互動競爭',
-            start: 390, end: 396,
-            text: "What's the score? I'm in the lead. I don't trust you; you're not keeping score.",
-            prosody: "**WHAT'S** the **SCORE**? I'm‿in the **LEAD**. You're **NOT** keeping **SCORE**.",
-            zh: '現在幾分？我領先喔。我才不信你，你根本沒在記分。',
-            note: "in the lead（領先）、keep score（計分）；I'm in 連音成 I-min，玩遊戲或聊比賽進度都很實用。",
-            guide: [[0,0.74,0.86,1],[0.18,0.82,0.94,1],[0.30,0.32,0.08,0],[0.42,0.44,0.48,1],[0.54,0.86,0.96,1],[0.66,0.30,0.08,0],[0.80,0.76,0.90,1],[0.95,0.44,0.54,1]]
+            "id": "gq-10",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R2 猜台詞",
+            "category": "互動競爭",
+            "start": 390,
+            "end": 396,
+            "updatedAt": 1735540000000,
+            "text": "What's the score? I'm in the lead. I don't trust you; you're not keeping score.",
+            "prosody": "**WHAT'S** the **SCORE**? I'm‿in the **LEAD**. You're **NOT** keeping **SCORE**.",
+            "zh": "現在幾分？我領先喔。我才不信你，你根本沒在記分。",
+            "note": "in the lead（領先）、keep score（計分）；I'm in 連音成 I-min，玩遊戲或聊比賽進度都很實用。",
+            "coach": {
+              "tier": "B",
+              "taiwanTip": "整句偏遊戲／球賽鬥嘴情境，優先度比不上日常與職場句；但其中 in the lead（領先）與延伸用法 keep track（追蹤紀錄）在商務討論也很常見，當作連珠砲快節奏聽力調劑很棒。",
+              "caution": "",
+              "alternatives": [
+                "Are you keeping track of the expenses?（職場／旅遊實用延伸：你有在記帳嗎？）",
+                "We're still in the lead for this deal.（這個案子我們目前還是領先的）"
+              ],
+              "drill": "三句連發時注意句跟句之間只留極短換氣，重點壓在 SCORE、LEAD、NOT 三個重音字。"
+            },
+            "guide": [[0,0.74,0.86,1],[0.18,0.82,0.94,1],[0.30,0.32,0.08,0],[0.42,0.44,0.48,1],[0.54,0.86,0.96,1],[0.66,0.30,0.08,0],[0.80,0.76,0.90,1],[0.95,0.44,0.54,1]]
           },
           {
-            id: 'gq-11', videoId: 'cVbY5vGhJ7U', round: 'R2 猜台詞', category: '經典慣語',
-            start: 443, end: 448,
-            text: "I'll do you one better.",
-            prosody: "I'll **DO** you **ONE** **BET**ter.",
-            zh: '我出一個更絕的／我來個更勝一籌的。',
-            note: 'do someone one better 是超道地美式口語（聊天互相比誰更誇張、或提出更好的點子時直接脫口而出）。',
-            guide: [[0,0.36,0.40,1],[0.24,0.68,0.80,1],[0.48,0.76,0.88,1],[0.74,0.88,0.98,1],[0.95,0.34,0.38,1]]
+            "id": "gq-11",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R2 猜台詞",
+            "category": "經典慣語",
+            "start": 443,
+            "end": 448,
+            "updatedAt": 1735540000000,
+            "text": "I'll do you one better.",
+            "prosody": "I'll **DO** you **ONE** **BET**ter.",
+            "zh": "我出一個更絕的／我來個更勝一籌的。",
+            "note": "do someone one better 是超道地美式口語（聊天互相比誰更誇張、或提出更好的點子時直接脫口而出）。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣課本幾乎不會教這句，但美國人超級愛用！不管是朋友比誰的故事更扯，或是開會時「你那個方案不錯，我給你一個更好的」，一句 I'll do you one better 直接贏得全場注目。",
+              "caution": "",
+              "alternatives": [
+                "I'll do you one better—let's automate the whole thing.（我出個更讚的：乾脆整個自動化吧）",
+                "Can't top that!（回應對方超絕點子：你這招我贏不了！）"
+              ],
+              "drill": "better 的 tt 發美式彈音 /d/（像 BE-der），三個重音 DO → ONE → BET 像上樓梯一樣節奏分明。"
+            },
+            "guide": [[0,0.36,0.40,1],[0.24,0.68,0.80,1],[0.48,0.76,0.88,1],[0.74,0.88,0.98,1],[0.95,0.34,0.38,1]]
           },
           {
-            id: 'gq-12', videoId: 'cVbY5vGhJ7U', round: 'R2 猜台詞', category: '語氣弱讀',
-            start: 449, end: 456,
-            text: 'Just slow down, bud. This is supposed to be fun.',
-            prosody: 'Just **SLOW** **DOWN**, bud. This‿is sup**POSED**‿to be **FUN**.',
-            zh: '放慢點啦老兄，這遊戲本來應該是好玩的啊。',
-            note: 'supposed to 尾音 d/t 融合弱讀成 /səˈpoʊstə/；this is 連音成 thi-siz，表達「本來應該……」時每天都用得到！',
-            guide: [[0,0.42,0.46,1],[0.18,0.78,0.92,1],[0.34,0.62,0.74,1],[0.48,0.30,0.06,0],[0.60,0.42,0.46,1],[0.76,0.76,0.90,1],[0.94,0.86,0.96,1]]
+            "id": "gq-12",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R2 猜台詞",
+            "category": "語氣弱讀",
+            "start": 449,
+            "end": 456,
+            "updatedAt": 1735540000000,
+            "text": "Just slow down, bud. This is supposed to be fun.",
+            "prosody": "Just **SLOW** **DOWN**, bud. This‿is sup**POSED**‿to be **FUN**.",
+            "zh": "放慢點啦老兄，這遊戲本來應該是好玩的啊。",
+            "note": "supposed to 尾音 d/t 融合弱讀成 /səˈpoʊstə/；this is 連音成 thi-siz，表達「本來應該……」時每天都用得到！",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "be supposed to（本來應該／預計要）在美國每天出現十幾次，但台灣人常把它念成「sup-posed—to」導致聽不懂母語者超快的 /səˈpoʊstə/！",
+              "caution": "⚠️ 美國文化避雷針：對不熟的人或同事千萬別隨便叫 bud / buddy！在美國這詞對陌生人常帶有「上對下、微嗆或不耐煩」的味道，只限熟朋友間開玩笑使用。",
+              "alternatives": [
+                "It's supposed to rain tomorrow.（聽說／預報說明天會下雨）",
+                "We're supposed to wrap up by five.（我們預計五點前要收尾）"
+              ],
+              "drill": "supposed to 直接念成「sə-POUS-tə」，d 完全吞掉跟 t 融合，把最後的 FUN 音調拉亮。"
+            },
+            "guide": [[0,0.42,0.46,1],[0.18,0.78,0.92,1],[0.34,0.62,0.74,1],[0.48,0.30,0.06,0],[0.60,0.42,0.46,1],[0.76,0.76,0.90,1],[0.94,0.86,0.96,1]]
           },
           {
-            id: 'gq-13', videoId: 'cVbY5vGhJ7U', round: 'R3 填空接話', category: '生活片語',
-            start: 469, end: 475,
-            text: 'You could just make up something, and maybe you would be right.',
-            prosody: 'You could just **MAKE**‿up **SOME**thing, and **MAY**be you would be **RIGHT**.',
-            zh: '你可以隨便編一個，說不定還真給你猜對。',
-            note: 'make up（編造、胡謅）連音成 may-kup；could 與 would 在口語裡都非常輕，把重音留給 MAKE、SOME、MAY、RIGHT。',
-            guide: [[0,0.32,0.32,1],[0.20,0.74,0.88,1],[0.38,0.68,0.82,1],[0.52,0.36,0.38,1],[0.68,0.76,0.88,1],[0.84,0.44,0.46,1],[0.96,0.82,0.94,1]]
+            "id": "gq-13",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R3 填空接話",
+            "category": "生活片語",
+            "start": 469,
+            "end": 475,
+            "updatedAt": 1735540000000,
+            "text": "You could just make up something, and maybe you would be right.",
+            "prosody": "You could just **MAKE**‿up **SOME**thing, and **MAY**be you would be **RIGHT**.",
+            "zh": "你可以隨便編一個，說不定還真給你猜對。",
+            "note": "make up（編造、胡謅）連音成 may-kup；could 與 would 在口語裡都非常輕，把重音留給 MAKE、SOME、MAY、RIGHT。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "台灣人聽力最容易漏掉的不是難字，而是像這句裡的 could 和 would——母語者會把助動詞壓輕到幾乎剩氣音，這句就是練「抓大放小」節奏的經典練習。",
+              "caution": "口語微調：make up something 文法完全正確，但美國人平常更常把受詞放中間，講成 make something up（例如 Just make something up.）。",
+              "alternatives": [
+                "Are you making this up?（你這是在瞎編的吧？）",
+                "Let me make it up to you.（超常用另一義：讓我補償你！）"
+              ],
+              "drill": "前面 You could just 三個字像一顆球快速滾過去，直到 MAKE 才真正踩下重拍。"
+            },
+            "guide": [[0,0.32,0.32,1],[0.20,0.74,0.88,1],[0.38,0.68,0.82,1],[0.52,0.36,0.38,1],[0.68,0.76,0.88,1],[0.84,0.44,0.46,1],[0.96,0.82,0.94,1]]
           },
           {
-            id: 'gq-14', videoId: 'cVbY5vGhJ7U', round: 'R3 填空接話', category: '發表觀點',
-            start: 587, end: 593,
-            text: "As far as I'm concerned...",
-            prosody: "As **FAR**‿as I'm con**CERNED**...",
-            zh: '就我而言／在我看來……',
-            note: '工作開會、旅遊討論、多益口說與日常表達立場的黃金開頭！注意 far as 連成 fa-rəz，as 弱化成輕音 /əz/。',
-            guide: [[0,0.34,0.34,1],[0.26,0.78,0.92,1],[0.48,0.44,0.48,1],[0.76,0.84,0.98,1],[0.95,0.48,0.52,1]]
+            "id": "gq-14",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R3 填空接話",
+            "category": "發表觀點",
+            "start": 587,
+            "end": 593,
+            "updatedAt": 1735540000000,
+            "text": "As far as I'm concerned...",
+            "prosody": "As **FAR**‿as I'm con**CERNED**...",
+            "zh": "就我而言／在我看來……",
+            "note": "工作開會、旅遊討論、多益口說與日常表達立場的黃金開頭！注意 far as 連成 fa-rəz，as 弱化成輕音 /əz/。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "台灣學生發表意見 10 次有 9 次講 In my opinion...（其實在美國口語偏像寫作文）。換成 As far as I'm concerned... 立刻道地一個檔次！",
+              "caution": "⚠️ 語氣提醒：As far as I'm concerned 帶有一點「我不管別人怎麼說，反正對我而言…」的堅定立場；如果只是想溫和分享看法，改用下方的 The way I see it 會更柔和。",
+              "alternatives": [
+                "The way I see it...（最自然溫和的「以我看來…」）",
+                "As far as I know...（超好用孿生句：據我所知…）"
+              ],
+              "drill": "兩個 as 都不要念成滿音 /æz/，通通弱化成 /əz/，整句唸成「əz-FAR-əz I'm con-CERNED」。"
+            },
+            "guide": [[0,0.34,0.34,1],[0.26,0.78,0.92,1],[0.48,0.44,0.48,1],[0.76,0.84,0.98,1],[0.95,0.48,0.52,1]]
           },
           {
-            id: 'gq-15', videoId: 'cVbY5vGhJ7U', round: 'R4 看圖猜地點', category: '日常態度',
-            start: 604, end: 609,
-            text: 'Second place is good enough for me.',
-            prosody: '**SEC**ond **PLACE**‿is **GOOD**‿e**NOUGH** for **ME**.',
-            zh: '拿第二名對我來說已經夠好了。',
-            note: 'place is 連成 play-siz；good enough 連成 goo-di-nuff；for 弱讀成 /fər/，講「這樣對我夠了」超自然。',
-            guide: [[0,0.76,0.88,1],[0.22,0.82,0.94,1],[0.42,0.44,0.46,1],[0.60,0.78,0.92,1],[0.78,0.42,0.44,1],[0.95,0.62,0.72,1]]
+            "id": "gq-15",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R4 看圖猜地點",
+            "category": "日常態度",
+            "start": 604,
+            "end": 609,
+            "updatedAt": 1735540000000,
+            "text": "Second place is good enough for me.",
+            "prosody": "**SEC**ond **PLACE**‿is **GOOD**‿e**NOUGH** for **ME**.",
+            "zh": "拿第二名對我來說已經夠好了。",
+            "note": "place is 連成 play-siz；good enough 連成 goo-di-nuff；for 弱讀成 /fər/，講「這樣對我夠了」超自然。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "good enough for me 是美式生活與職場「務實妥協」的超高頻句型（吃什麼餐廳、方案定案、時間協調都能用），不用每次都講 It's okay for me。",
+              "caution": "",
+              "alternatives": [
+                "That's good enough for me!（這樣對我就很夠了／我沒意見！）",
+                "Works for me.（更精簡道地：我 OK、配合你）"
+              ],
+              "drill": "good enough 連成「goo-di-NUFF」，for 縮成幾乎聽不見的「fər」，最後 ME 穩穩收尾。"
+            },
+            "guide": [[0,0.76,0.88,1],[0.22,0.82,0.94,1],[0.42,0.44,0.46,1],[0.60,0.78,0.92,1],[0.78,0.42,0.44,1],[0.95,0.62,0.72,1]]
           },
           {
-            id: 'gq-16', videoId: 'cVbY5vGhJ7U', round: 'R4 看圖猜地點', category: '高頻連音',
-            start: 622, end: 626,
-            text: "I'm going to get it wrong.",
-            prosody: "I'm gonna **GET**‿it **WRONG**.",
-            zh: '我一定會答錯／搞錯的。',
-            note: 'going to → gonna；get it 產生美式彈音 /ɡɛdɪt/（像 ge-dit），是一句短短 5 秒卻藏滿連音精髓的必練句！',
-            guide: [[0,0.36,0.38,1],[0.26,0.42,0.46,1],[0.54,0.76,0.88,1],[0.82,0.86,0.98,1],[0.96,0.30,0.34,1]]
+            "id": "gq-16",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R4 看圖猜地點",
+            "category": "高頻連音",
+            "start": 622,
+            "end": 626,
+            "updatedAt": 1735540000000,
+            "text": "I'm going to get it wrong.",
+            "prosody": "I'm gonna **GET**‿it **WRONG**.",
+            "zh": "我一定會答錯／搞錯的。",
+            "note": "going to → gonna；get it 產生美式彈音 /ɡɛdɪt/（像 ge-dit），是一句短短 5 秒卻藏滿連音精髓的必練句！",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "整份清單「最推薦拿來當第一句打底」的連音魔王句！每個單字國小都背過，但母語者唸成 I'm gonna ge-dit wrong，練通這一句就能瞬間聽懂大量美劇裡的 get it / got it / did it。",
+              "caution": "",
+              "alternatives": [
+                "Don't get me wrong, I love the idea.（高頻必學：別誤會我，我很喜歡這點子）",
+                "I totally got it wrong.（我完全搞錯了）"
+              ],
+              "drill": "先把 get it 獨立練五次「ge-dit、ge-dit」，舌尖輕點上顎彈過去，再接回整句一口氣唸完！"
+            },
+            "guide": [[0,0.36,0.38,1],[0.26,0.42,0.46,1],[0.54,0.76,0.88,1],[0.82,0.86,0.98,1],[0.96,0.30,0.34,1]]
           },
           {
-            id: 'gq-17', videoId: 'cVbY5vGhJ7U', round: 'R5 無限手套', category: '職場溝通',
-            start: 738, end: 744,
-            text: 'Can you guys tell me what your thought process was on this?',
-            prosody: 'Can you guys **TELL** me what your **THOUGHT** **PRO**cess was‿on **THIS**?',
-            zh: '你們可以分享一下這件事的思考脈絡嗎？',
-            note: 'thought process（思考過程／決策邏輯）是外商開會、面試與多益職場超高頻片語；was on 連成 wa-zon。',
-            guide: [[0,0.34,0.36,1],[0.18,0.44,0.50,1],[0.32,0.72,0.84,1],[0.48,0.42,0.46,1],[0.64,0.86,0.98,1],[0.78,0.68,0.82,1],[0.95,0.62,0.72,1]]
+            "id": "gq-17",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R5 無限手套",
+            "category": "職場溝通",
+            "start": 738,
+            "end": 744,
+            "updatedAt": 1735540000000,
+            "text": "Can you guys tell me what your thought process was on this?",
+            "prosody": "Can you guys **TELL** me what your **THOUGHT** **PRO**cess was‿on **THIS**?",
+            "zh": "你們可以分享一下這件事的思考脈絡嗎？",
+            "note": "thought process（思考過程／決策邏輯）是外商開會、面試與多益職場超高頻片語；was on 連成 wa-zon。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "矽谷與美商會議室的五星級神句！台灣人開會常不小心問 Why did you do this?（聽起來像在質疑究責），美國主管與同事都問 What was your thought process on this?，專業又有建設性。",
+              "caution": "在超正式場合或跨性別敏感度高的美商公司，you guys 可視情況替換成 everyone 或 you all。",
+              "alternatives": [
+                "Walk me through your thought process on this.（外商面試／簡報必考：帶我走一遍你的思考脈絡）",
+                "What's the thinking behind this?（更精簡的職場問法：這背後的考量是什麼？）"
+              ],
+              "drill": "what your 在快速美語常黏成「wə-tʃər」，was on 連成「wa-zon」，重音牢牢釘在 TELL、THOUGHT、PRO。"
+            },
+            "guide": [[0,0.34,0.36,1],[0.18,0.44,0.50,1],[0.32,0.72,0.84,1],[0.48,0.42,0.46,1],[0.64,0.86,0.98,1],[0.78,0.68,0.82,1],[0.95,0.62,0.72,1]]
           },
           {
-            id: 'gq-18', videoId: 'cVbY5vGhJ7U', round: 'R5 無限手套', category: '生活職場',
-            start: 762, end: 768,
-            text: 'I swapped the blue and the yellow last minute.',
-            prosody: 'I **SWAPPED** the **BLUE**‿and the **YEL**low **LAST** **MIN**ute.',
-            zh: '我在最後一刻把藍色跟黃色對調了。',
-            note: 'swap（交換／調換）比 exchange 更口語；last minute（臨時／最後一刻）在出國改班機、改行程超常用。',
-            guide: [[0,0.34,0.36,1],[0.18,0.78,0.90,1],[0.36,0.80,0.92,1],[0.54,0.74,0.88,1],[0.74,0.84,0.96,1],[0.94,0.34,0.40,1]]
+            "id": "gq-18",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "R5 無限手套",
+            "category": "生活職場",
+            "start": 762,
+            "end": 768,
+            "updatedAt": 1735540000000,
+            "text": "I swapped the blue and the yellow last minute.",
+            "prosody": "I **SWAPPED** the **BLUE**‿and the **YEL**low **LAST** **MIN**ute.",
+            "zh": "我在最後一刻把藍色跟黃色對調了。",
+            "note": "swap（交換／調換）比 exchange 更口語；last minute（臨時／最後一刻）在出國改班機、改行程超常用。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "兩個台灣人最常講太書面的字一次矯正：口語「交換／調班／換位子」美國人 99% 講 swap（不講 exchange）；「臨時／最後一刻」直接講 last minute，連 at the 都可以省掉！",
+              "caution": "",
+              "alternatives": [
+                "Sorry for the last-minute change!（職場臨時改期必用：抱歉臨時更動！）",
+                "Could we swap seats / shifts?（搭飛機換位子／上班調班超自然問法）"
+              ],
+              "drill": "swapped 的 -ed 念清音 /t/；last minute 的 t 幾乎消音停頓一下，唸成「las(t) MI-nit」。"
+            },
+            "guide": [[0,0.34,0.36,1],[0.18,0.78,0.90,1],[0.36,0.80,0.92,1],[0.54,0.74,0.88,1],[0.74,0.84,0.96,1],[0.94,0.34,0.40,1]]
           },
           {
-            id: 'gq-19', videoId: 'cVbY5vGhJ7U', round: '加碼＆收尾', category: '會議結算',
-            start: 798, end: 804,
-            text: "Now we're going to tally it all up and see where we're at.",
-            prosody: "Now we're gonna **TAL**ly‿it‿all **UP** and **SEE** where we're **AT**.",
-            zh: '現在我們來加總結算，看看大家目前分數到哪了。',
-            note: "tally up（統計加總）、see where we're at（檢視目前進度／落點）；tally it all up 四字一口氣滑過去超流暢。",
-            guide: [[0,0.48,0.54,1],[0.18,0.38,0.40,1],[0.34,0.80,0.92,1],[0.54,0.84,0.96,1],[0.72,0.74,0.86,1],[0.94,0.46,0.56,1]]
+            "id": "gq-19",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "加碼＆收尾",
+            "category": "會議結算",
+            "start": 798,
+            "end": 804,
+            "updatedAt": 1735540000000,
+            "text": "Now we're going to tally it all up and see where we're at.",
+            "prosody": "Now we're gonna **TAL**ly‿it‿all **UP** and **SEE** where we're **AT**.",
+            "zh": "現在我們來加總結算，看看大家目前分數到哪了。",
+            "note": "tally up（統計加總）、see where we're at（檢視目前進度／落點）；tally it all up 四字一口氣滑過去超流暢。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "後半句 see where we're at 是美商開會每週都在講的進度確認句（比 Let's check our current status 自然一百倍！），tally up 在聚餐分帳、統計投票數也超好用。",
+              "caution": "",
+              "alternatives": [
+                "Let's check in and see where we're at on this.（來對一下這件事目前的進度到哪了）",
+                "Where are we at with the budget?（預算現在進度如何？）"
+              ],
+              "drill": "這句是練「四字連環滑音」的王牌：tally it all up 念成「TA-ly-yi-dɔl-UP」，中間不要斷氣。"
+            },
+            "guide": [[0,0.48,0.54,1],[0.18,0.38,0.40,1],[0.34,0.80,0.92,1],[0.54,0.84,0.96,1],[0.72,0.74,0.86,1],[0.94,0.46,0.56,1]]
           },
           {
-            id: 'gq-20', videoId: 'cVbY5vGhJ7U', round: '加碼＆收尾', category: '暖心社交',
-            start: 822, end: 839,
-            text: "I think you guys should be flattered, because I grew up watching you guys... that's really all that matters.",
-            prosody: "You guys should be **FLAT**tered, 'cause I **GREW**‿up **WATCH**ing you guys... that's really **ALL** that **MAT**ters.",
-            zh: '我覺得你們應該要感到榮幸，因為我是看你們長大的……這才是最重要的。',
-            note: 'be flattered（受寵若驚）、grew up + V-ing（從小……長大，grew up 連音）、all that matters（唯一重要的事）。',
-            guide: [[0,0.40,0.44,1],[0.18,0.82,0.94,1],[0.32,0.34,0.10,0],[0.46,0.76,0.88,1],[0.60,0.72,0.84,1],[0.72,0.30,0.08,0],[0.84,0.84,0.96,1],[0.96,0.36,0.44,1]]
+            "id": "gq-20",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "加碼＆收尾",
+            "category": "暖心社交",
+            "start": 822,
+            "end": 839,
+            "updatedAt": 1735540000000,
+            "text": "I think you guys should be flattered, because I grew up watching you guys... that's really all that matters.",
+            "prosody": "You guys should be **FLAT**tered, 'cause I **GREW**‿up **WATCH**ing you guys... that's really **ALL** that **MAT**ters.",
+            "zh": "我覺得你們應該要感到榮幸，因為我是看你們長大的……這才是最重要的。",
+            "note": "be flattered（受寵若驚）、grew up + V-ing（從小……長大，grew up 連音）、all that matters（唯一重要的事）。",
+            "coach": {
+              "tier": "A",
+              "taiwanTip": "台灣人被誇獎常謙虛說 No, no, I'm not good（美國人聽了會覺得奇怪）。學起來直接說 I'm flattered!（我受寵若驚／你過獎了！），優雅又落落大方；grew up + V-ing 也是聊童年必備句型。",
+              "caution": "",
+              "alternatives": [
+                "Aw, I'm flattered! Thank you!（被稱讚時最得體的美式回應）",
+                "I grew up eating night-market food in Taiwan.（向美國朋友介紹台灣：我是吃夜市美食長大的）"
+              ],
+              "drill": "長句最怕講到後面沒氣音調掉光，記得在 you guys 後面自然換一口氣，再穩穩把 ALL that MATters 推出來。"
+            },
+            "guide": [[0,0.40,0.44,1],[0.18,0.82,0.94,1],[0.32,0.34,0.10,0],[0.46,0.76,0.88,1],[0.60,0.72,0.84,1],[0.72,0.30,0.08,0],[0.84,0.84,0.96,1],[0.96,0.36,0.44,1]]
           }
         ],
-        progress: {}
+        "progress": {}
       };
 
       // --- State ---
@@ -2335,6 +2770,7 @@
       let folderFilter = '全部';
       let folderSearch = '';
       let isBlind = true;
+      let coachPeeked = false;
 
       let vizMode = 'pitch';
       let alignRange = true;
@@ -2494,6 +2930,19 @@
       const addClipModal = $('addClipModal');
       const toastStack = $('toastStack');
 
+      const coachTierBadge = $('coachTierBadge');
+      const toggleCoachPeekBtn = $('toggleCoachPeekBtn');
+      const coachBlindBanner = $('coachBlindBanner');
+      const coachRevealBtn = $('coachRevealBtn');
+      const coachBody = $('coachBody');
+      const coachGrid = $('coachGrid');
+      const editCoachTier = $('editCoachTier');
+      const editCoachTaiwanTip = $('editCoachTaiwanTip');
+      const editCoachCaution = $('editCoachCaution');
+      const editCoachAlts = $('editCoachAlts');
+      const editCoachDrill = $('editCoachDrill');
+      const saveCoachEditBtn = $('saveCoachEditBtn');
+
       // --- Theme Engine ---
       const SUN_ICON = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
       const MOON_ICON = '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
@@ -2535,6 +2984,15 @@
         }, 2800);
       }
 
+      function backfillDefaultCoach(lib) {
+        if (!lib || !Array.isArray(lib.clips)) return;
+        const defMap = new Map(DEFAULT_LIBRARY.clips.map(c => [c.id, c]));
+        lib.clips.forEach(c => {
+          const d = defMap.get(c.id);
+          if (d && d.coach && !c.coach) c.coach = JSON.parse(JSON.stringify(d.coach));
+        });
+      }
+
       // --- Storage & Migration ---
       function loadLibrary() {
         try {
@@ -2543,6 +3001,7 @@
             const p = JSON.parse(raw);
             if (p && Array.isArray(p.videos) && Array.isArray(p.clips)) {
               if (!p.progress) p.progress = {};
+              backfillDefaultCoach(p);
               return p;
             }
           }
@@ -2641,6 +3100,9 @@
             changed = true;
           } else if ((c.updatedAt || 0) > (cur.updatedAt || 0)) {
             Object.assign(cur, c);
+            changed = true;
+          } else if (!cur.coach && c.coach) {
+            cur.coach = JSON.parse(JSON.stringify(c.coach));
             changed = true;
           }
         });
@@ -3930,7 +4392,7 @@
         };
 
         // Build wrapped filter chips with exact counts
-        const roundOrder = ['全部', '未熟練'];
+        const roundOrder = ['全部', 'S 必背神句', '未熟練'];
         vClips.forEach(c => {
           const r = c.round || c.category || '精選';
           if (!roundOrder.includes(r)) roundOrder.push(r);
@@ -3939,12 +4401,14 @@
 
         const countFor = (r) => {
           if (r === '全部') return vClips.length;
+          if (r === 'S 必背神句') return vClips.filter(c => c.coach && c.coach.tier === 'S').length;
           if (r === '未熟練') return vClips.filter(c => !getProgress(c.id).completed).length;
           return vClips.filter(c => (c.round || c.category || '精選') === r).length;
         };
 
         folderFilterBar.innerHTML = '';
         roundOrder.forEach(r => {
+          if (r === 'S 必背神句' && countFor(r) === 0) return;
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'filter-chip' + (r === folderFilter ? ' active' : '');
@@ -3955,10 +4419,12 @@
 
         const q = folderSearch.trim().toLowerCase();
         const filtered = vClips.filter(c => {
+          if (folderFilter === 'S 必背神句' && !(c.coach && c.coach.tier === 'S')) return false;
           if (folderFilter === '未熟練' && getProgress(c.id).completed) return false;
-          if (folderFilter !== '全部' && folderFilter !== '未熟練' && (c.round || c.category || '精選') !== folderFilter) return false;
+          if (folderFilter !== '全部' && folderFilter !== '未熟練' && folderFilter !== 'S 必背神句' && (c.round || c.category || '精選') !== folderFilter) return false;
           if (q) {
-            const hay = `${c.text || ''} ${c.zh || ''} ${c.note || ''} ${c.category || ''} ${c.round || ''}`.toLowerCase();
+            const cText = c.coach ? `${c.coach.taiwanTip || ''} ${c.coach.caution || ''} ${(c.coach.alternatives || []).join(' ')} ${c.coach.drill || ''}` : '';
+            const hay = `${c.text || ''} ${c.zh || ''} ${c.note || ''} ${c.category || ''} ${c.round || ''} ${cText}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -3986,11 +4452,16 @@
           item.className = 'clip-folder-item';
           const numStr = String(origIdx + 1).padStart(2, '0');
           const numCls = prog.completed ? 'mastered' : (isPracticed ? 'done' : '');
+          const tier = c.coach && c.coach.tier;
+          const tierTag = tier === 'S'
+            ? '<span class="tier-badge tier-s">★ S 必背</span>'
+            : (tier === 'A' ? '<span class="tier-badge tier-a">A 實用</span>' : (tier === 'B' ? '<span class="tier-badge tier-b">B 調劑</span>' : ''));
           item.innerHTML = `
             <div class="clip-num ${numCls}">${prog.completed ? '★' : (isPracticed ? '✓' : numStr)}</div>
             <div class="clip-body">
               <div class="clip-top-row">
                 <div class="row wrap" style="gap:5px;">
+                  ${tierTag}
                   ${c.round ? `<span class="badge blue">${escapeHtml(c.round)}</span>` : ''}
                   <span class="badge gray">${formatTime(c.start)}–${formatTime(c.end)}</span>
                   ${c.category ? `<span class="badge orange">${escapeHtml(c.category)}</span>` : ''}
@@ -4065,8 +4536,11 @@
         editNote.value = clip.note || '';
 
         refreshMasteryBar();
+        coachPeeked = false;
         setBlindMode(true);
         setVideoMask(false);
+        populateCoachForm(clip);
+        renderCoachSection(clip);
 
         clearRecState(userRec);
         clearRecState(refRec);
@@ -4132,11 +4606,98 @@
         stereoMixBtn.disabled = !(refRec.buffer && userRec.buffer);
       }
 
+      function getTierMeta(tier) {
+        if (tier === 'S') return { label: '★ S 必背神句', cls: 'tier-badge tier-s' };
+        if (tier === 'A') return { label: 'A 實用加分', cls: 'tier-badge tier-a' };
+        if (tier === 'B') return { label: 'B 情境調劑', cls: 'tier-badge tier-b' };
+        return { label: '自訂重點', cls: 'tier-badge tier-b' };
+      }
+
+      function populateCoachForm(clip) {
+        const ch = (clip && clip.coach) || {};
+        editCoachTier.value = ch.tier || 'A';
+        editCoachTaiwanTip.value = ch.taiwanTip || '';
+        editCoachCaution.value = ch.caution || '';
+        editCoachAlts.value = Array.isArray(ch.alternatives) ? ch.alternatives.join('\n') : '';
+        editCoachDrill.value = ch.drill || '';
+      }
+
+      function renderCoachSection(clip) {
+        const ch = (clip && clip.coach) || null;
+        const tm = getTierMeta(ch && ch.tier);
+        coachTierBadge.textContent = tm.label;
+        coachTierBadge.className = tm.cls;
+
+        const showBody = !isBlind || coachPeeked;
+        coachBlindBanner.style.display = showBody ? 'none' : 'flex';
+        coachBody.style.display = showBody ? 'flex' : 'none';
+        toggleCoachPeekBtn.style.display = isBlind ? 'inline-flex' : 'none';
+        toggleCoachPeekBtn.textContent = coachPeeked ? '收起防劇透' : '先看重點';
+
+        if (!ch || (!ch.taiwanTip && !ch.caution && !(ch.alternatives && ch.alternatives.length) && !ch.drill)) {
+          coachGrid.innerHTML = `
+            <div class="coach-box full">
+              <div class="coach-box-head" style="color:var(--muted);">尚未填寫此片段的家教學習重點</div>
+              <p class="coach-box-text" style="color:var(--muted);">可點下方「編輯／補充此句的 C 學習重點」寫入自己的中英對照、語氣提醒與延伸替換句，或透過 AI 匯入自動生成！</p>
+            </div>
+          `;
+          return;
+        }
+
+        const blocks = [];
+        if (ch.taiwanTip) {
+          blocks.push(`
+            <div class="coach-box taiwan${!ch.caution && !(ch.alternatives && ch.alternatives.length) && !ch.drill ? ' full' : ''}">
+              <div class="coach-box-head">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span>台灣人痛點對比</span>
+              </div>
+              <p class="coach-box-text">${escapeHtml(ch.taiwanTip)}</p>
+            </div>
+          `);
+        }
+        if (ch.caution) {
+          blocks.push(`
+            <div class="coach-box caution">
+              <div class="coach-box-head">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span>美國文化語氣提醒</span>
+              </div>
+              <p class="coach-box-text">${escapeHtml(ch.caution)}</p>
+            </div>
+          `);
+        }
+        if (Array.isArray(ch.alternatives) && ch.alternatives.length) {
+          blocks.push(`
+            <div class="coach-box alts">
+              <div class="coach-box-head">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>職場／日常延伸替換句</span>
+              </div>
+              <ul class="coach-alt-list">${ch.alternatives.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
+            </div>
+          `);
+        }
+        if (ch.drill) {
+          blocks.push(`
+            <div class="coach-box drill">
+              <div class="coach-box-head">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                <span>實戰跟讀發音口訣</span>
+              </div>
+              <p class="coach-box-text">${escapeHtml(ch.drill)}</p>
+            </div>
+          `);
+        }
+        coachGrid.innerHTML = blocks.join('');
+      }
+
       function setBlindMode(on) {
         isBlind = on;
         scriptBox.classList.toggle('blind', on);
         toggleBlindBtn.textContent = on ? '顯示原文' : '隱藏（盲聽）';
         renderWordStrip(getActiveClip());
+        renderCoachSection(getActiveClip());
       }
       function setVideoMask(on) {
         videoMask.classList.toggle('on', on);
@@ -4642,8 +5203,8 @@
       });
 
       function buildPromptForVideo(url) {
-        return `請幫我分析這支 YouTube 影片的全時段英文對話：${url || '[請在此貼上YouTube網址]'}
-挑出 12 到 20 句最值得練習「美式連音、弱讀、日常與職場高頻互動」的精彩句子（避開無意義廢話），並嚴格只輸出一段純 JSON（不要其他多餘說明），格式如下：
+        return `請以一位旅居美國 20 年的台灣專業英文家教身分，幫我分析這支 YouTube 影片的全時段英文對話：${url || '[請在此貼上YouTube網址]'}
+挑出 12 到 20 句最值得台灣人學習「美式連音、弱讀、日常與職場高頻互動」的精彩句子（避開無意義廢話），並嚴格只輸出一段純 JSON（不要其他多餘說明），格式如下：
 {
   "video": {
     "videoId": "11碼YouTube影片ID",
@@ -4659,11 +5220,18 @@
       "text": "Can I get the question one more time, please?",
       "prosody": "Can‿I get the **QUES**tion one more **TIME**, **please**?",
       "zh": "不好意思，問題可以再重複一次嗎？",
-      "note": "連音、弱讀與使用情境說明（繁體中文）"
+      "note": "連音、弱讀與使用情境說明（繁體中文）",
+      "coach": {
+        "tier": "S（必背）或 A（實用）或 B（調劑）",
+        "taiwanTip": "台灣人常見中式英文對比與母語者真實用法（繁體中文）",
+        "caution": "美國文化語氣提醒或地雷（無則留空字串）",
+        "alternatives": ["延伸替換句1（中文說明）", "延伸替換句2（中文說明）"],
+        "drill": "實戰跟讀發音口訣（繁體中文）"
+      }
     }
   ]
 }
-注意：prosody 用 **大寫** 標示重音音節、用 ‿ 標示連音位置；start 與 end 請給精準秒數（數字）。`;
+注意：prosody 用 **大寫** 標示重音音節、用 ‿ 標示連音位置；start 與 end 請給精準秒數（數字）；tier 只能是 "S"、"A" 或 "B"。`;
       }
 
       $('copyAiPromptBtn').addEventListener('click', async () => {
@@ -4718,6 +5286,13 @@
               prosody: String(c.prosody || c.text || ''),
               zh: String(c.zh || ''),
               note: String(c.note || ''),
+              coach: c.coach && typeof c.coach === 'object' ? {
+                tier: ['S', 'A', 'B'].includes(String(c.coach.tier || '').toUpperCase()) ? String(c.coach.tier).toUpperCase() : 'A',
+                taiwanTip: String(c.coach.taiwanTip || ''),
+                caution: String(c.coach.caution || ''),
+                alternatives: Array.isArray(c.coach.alternatives) ? c.coach.alternatives.map(String).filter(Boolean) : [],
+                drill: String(c.coach.drill || '')
+              } : undefined,
               guide: Array.isArray(c.guide) ? c.guide : undefined,
               updatedAt: now
             });
@@ -4758,8 +5333,8 @@
         $('runGeminiGenBtn').disabled = true;
 
         try {
-          const promptText = `你是一位專攻美式語流連音與英語聽說的教練。請從以下 YouTube 影片（videoId: ${vid}，標題：${$('apiVideoTitleInput').value.trim() || '未命名影片'}）的字幕中，挑出 10 到 16 句最值得練習日常對話、職場溝通與連音弱讀的句子，回傳純 JSON：\n` +
-            `{"video":{"videoId":"${vid}","title":"...","channel":"AI 自動精選"},"clips":[{"round":"段落","category":"分類","start":秒數,"end":秒數,"text":"英文","prosody":"用**大寫**標重音、用‿標連音","zh":"繁體中文","note":"連音與用法說明"}]}\n\n字幕內容：\n${transcript.slice(0, 24000)}`;
+          const promptText = `你是一位旅居美國 20 年的台灣專業英文家教，專攻美式語流連音與英語聽說。請從以下 YouTube 影片（videoId: ${vid}，標題：${$('apiVideoTitleInput').value.trim() || '未命名影片'}）的字幕中，挑出 10 到 16 句最值得台灣人練習日常對話、職場溝通與連音弱讀的句子，回傳純 JSON：\n` +
+            `{"video":{"videoId":"${vid}","title":"...","channel":"AI 自動精選"},"clips":[{"round":"段落","category":"分類","start":秒數,"end":秒數,"text":"英文","prosody":"用**大寫**標重音、用‿標連音","zh":"繁體中文","note":"連音與用法說明","coach":{"tier":"S或A或B","taiwanTip":"台灣人痛點對比","caution":"語氣地雷提醒或空字串","alternatives":["替換句1（中文）","替換句2（中文）"],"drill":"跟讀發音口訣"}}]}\n\n字幕內容：\n${transcript.slice(0, 24000)}`;
 
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
@@ -4865,6 +5440,24 @@
       unmaskBtn.addEventListener('click', () => setVideoMask(false));
       toggleBlindBtn.addEventListener('click', () => setBlindMode(!isBlind));
       revealOverlayBtn.addEventListener('click', () => setBlindMode(false));
+      toggleCoachPeekBtn.addEventListener('click', () => { coachPeeked = !coachPeeked; renderCoachSection(getActiveClip()); });
+      coachRevealBtn.addEventListener('click', () => { coachPeeked = true; renderCoachSection(getActiveClip()); });
+      saveCoachEditBtn.addEventListener('click', () => {
+        const clip = getActiveClip();
+        if (!clip) return;
+        const alts = editCoachAlts.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        clip.coach = {
+          tier: editCoachTier.value || 'A',
+          taiwanTip: editCoachTaiwanTip.value.trim(),
+          caution: editCoachCaution.value.trim(),
+          alternatives: alts,
+          drill: editCoachDrill.value.trim()
+        };
+        clip.updatedAt = Date.now();
+        persistLibrary(true);
+        renderCoachSection(clip);
+        showToast('已儲存 C 學習重點並排程雲端同步', 'success');
+      });
 
       document.querySelectorAll('[data-nudge]').forEach((b) => {
         b.addEventListener('click', () => {
