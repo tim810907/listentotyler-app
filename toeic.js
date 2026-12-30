@@ -12,6 +12,9 @@
   'use strict';
 
   const STORAGE_KEY = 'toeic_audio_srs_v1';
+  const YT_CACHE_KEY = 'toeic_yt_examples_v1';
+  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz1_DvryMQwzUDQLqYuQKsqyX0BDK345rGfb6xVRB1cFT1aZKc6qHrv1ayFGtUkSpU/exec';
+  const DEFAULT_SHEET_USER = 'Tyler';
   const SRS_INTERVALS = [1, 3, 7, 14];
   const PAGE_SIZE = 60;
 
@@ -95,6 +98,9 @@
       dailyDone: {},
       checkIns: [],
       isSimulatedDate: false,
+      gasUrl: DEFAULT_GAS_URL,
+      userName: DEFAULT_SHEET_USER,
+      userToken: '',
       updatedAt: 0
     };
   }
@@ -102,12 +108,82 @@
   let state = defaultState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state = { ...defaultState(), ...JSON.parse(raw) };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...defaultState(), ...parsed };
+      if (!state.gasUrl || !String(state.gasUrl).startsWith('https://script.google.com/')) state.gasUrl = DEFAULT_GAS_URL;
+      if (!state.userName || !String(state.userName).trim()) state.userName = DEFAULT_SHEET_USER;
+    }
+  } catch (e) {}
+
+  // Support 1-tap cross-device magic sync link (?tsync=<token>[&tuser=<sheetName>])
+  try {
+    const sp = new URLSearchParams(location.search);
+    const tsync = (sp.get('tsync') || '').trim();
+    const tuser = (sp.get('tuser') || '').trim();
+    if (tsync && tsync.length >= 8) {
+      state.userToken = tsync;
+      if (tuser) state.userName = tuser;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      sp.delete('tsync');
+      sp.delete('tuser');
+      const cleanQs = sp.toString();
+      const cleanUrl = location.pathname + (cleanQs ? '?' + cleanQs : '') + (location.hash || '');
+      history.replaceState(null, '', cleanUrl);
+    }
   } catch (e) {}
 
   const realToday = getLocalDateStr(0);
   if (!state.isSimulatedDate && (!state.virtualDate || state.virtualDate < realToday)) {
     state.virtualDate = realToday;
+  }
+
+  // --- Google Sheets (Apps Script) Sync State ---
+  let sheetStatus = { kind: 'idle', text: '載入試算表與 YouTube 例句中…' };
+  let pushDebounce = null;
+  let hasPendingPush = false;
+  let isPushing = false;
+  let queuedPushAfterCurrent = false;
+  const dirtyWordIds = new Set();
+
+  function markWordDirty(wordId) {
+    if (wordId) dirtyWordIds.add(Number(wordId));
+  }
+
+  function getYtExampleCount() {
+    return Object.keys(YT_EXAMPLES || {}).length;
+  }
+
+  function updateSheetStatusUI() {
+    const ytCnt = getYtExampleCount();
+    const pill = $('toeicSheetStatusPill');
+    const dot = $('toeicSheetDot');
+    const txt = $('toeicSheetStatusText');
+    const modalMsg = $('toeicSheetsModalStatus');
+    const ytBadge = $('toeicYtCountBadge');
+    if (ytBadge) ytBadge.textContent = `${ytCnt} 則 YT 原音例句`;
+    if (txt) txt.textContent = sheetStatus.text;
+    if (dot) {
+      dot.style.background = sheetStatus.kind === 'ok'
+        ? 'var(--brand-bright)'
+        : (sheetStatus.kind === 'syncing' ? 'var(--amber)' : (sheetStatus.kind === 'warn' ? 'var(--user-orange)' : 'var(--muted)'));
+    }
+    if (pill) pill.title = `目前共 ${ytCnt} 則 YouTube 真人原音例句・點擊同步或設定`;
+    if (modalMsg) modalMsg.textContent = `${sheetStatus.text}（目前共 ${ytCnt} 則 YouTube 原音例句）`;
+    if ($('toeicSheetTokenInput') && document.activeElement !== $('toeicSheetTokenInput')) {
+      $('toeicSheetTokenInput').value = state.userToken || '';
+    }
+    if ($('toeicGasUrlInput') && document.activeElement !== $('toeicGasUrlInput')) {
+      $('toeicGasUrlInput').value = state.gasUrl || DEFAULT_GAS_URL;
+    }
+    if ($('toeicSheetUserInput') && document.activeElement !== $('toeicSheetUserInput')) {
+      $('toeicSheetUserInput').value = state.userName || DEFAULT_SHEET_USER;
+    }
+  }
+
+  function setSheetStatus(kind, text) {
+    sheetStatus = { kind, text };
+    updateSheetStatusUI();
   }
 
   function notifyHost(triggerCloud) {
@@ -127,6 +203,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     updateStats();
     notifyHost(triggerCloud);
+    if (triggerCloud) schedulePushToSheets();
   }
 
   // --- Data Loader ---
@@ -138,6 +215,13 @@
     RAW_WORDS = data.RAW_WORDS || [];
     WORD_EXAMPLES = data.WORD_EXAMPLES || {};
     YT_EXAMPLES = data.YT_EXAMPLES || {};
+    try {
+      const cachedYt = localStorage.getItem(YT_CACHE_KEY);
+      if (cachedYt) {
+        const parsedYt = JSON.parse(cachedYt);
+        if (parsedYt && typeof parsedYt === 'object') Object.assign(YT_EXAMPLES, parsedYt);
+      }
+    } catch (_) {}
     SHUFFLED_ORDER = data.SHUFFLED_ORDER || [];
 
     VOCAB = RAW_WORDS.map((item) => ({
@@ -156,7 +240,209 @@
     loaded = true;
     populateLetterFilter();
     updateStats();
+    updateSheetStatusUI();
   }
+
+  // --- Google Sheets Bidirectional Sync + Auto 3-Day YouTube Examples Pull ---
+  function mergeYtExamples(remoteMap) {
+    if (!remoteMap || typeof remoteMap !== 'object') return 0;
+    const before = getYtExampleCount();
+    Object.assign(YT_EXAMPLES, remoteMap);
+    try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify(YT_EXAMPLES)); } catch (_) {}
+    return Math.max(0, getYtExampleCount() - before);
+  }
+
+  function buildIncrementalUpdates(ids) {
+    const statusMap = { learning: '學習中', wrong: '錯題', mastered: '已精熟' };
+    const updates = [];
+    ids.forEach((id) => {
+      const p = state.progress[id];
+      if (!p) return;
+      updates.push([
+        id,
+        statusMap[p.status] || '學習中',
+        p.box || 0,
+        p.wrongCount || 0,
+        p.nextReview || '',
+        p.lastPracticed || ''
+      ]);
+    });
+    return updates;
+  }
+
+  async function pullYtExamplesOnly() {
+    if (!state.gasUrl) return false;
+    try {
+      const res = await fetch(state.gasUrl, { redirect: 'follow', cache: 'no-store' });
+      const json = await res.json();
+      if (json && json.ytExamples && typeof json.ytExamples === 'object') {
+        mergeYtExamples(json.ytExamples);
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function pullFromSheets(silent = false) {
+    if (!state.gasUrl) return false;
+    setSheetStatus('syncing', '同步 Google 試算表與 YouTube 例句中…');
+    const user = (state.userName || DEFAULT_SHEET_USER).trim();
+    const token = (state.userToken || '').trim();
+
+    try {
+      // If user hasn't configured their Sheet sync token yet on this device, still pull all YouTube examples!
+      if (!token) {
+        const gotYt = await pullYtExamplesOnly();
+        const cnt = getYtExampleCount();
+        setSheetStatus(gotYt ? 'warn' : 'idle', gotYt ? `已同步 ${cnt} 則 YT 原音例句（點此綁定試算表進度）` : '尚未綁定試算表同步碼');
+        if (!silent) toast(`已更新 ${cnt} 則 YouTube 原音例句；貼上試算表同步碼即可同步個人進度`);
+        return gotYt;
+      }
+
+      const uParam = `?user=${encodeURIComponent(user)}&token=${encodeURIComponent(token)}`;
+      const res = await fetch(state.gasUrl + uParam, { redirect: 'follow', cache: 'no-store' });
+      const json = await res.json();
+
+      if (json && (json.error === 'unauthorized' || json.error === 'invite_required' || json.error === 'invalid_user')) {
+        await pullYtExamplesOnly();
+        const cnt = getYtExampleCount();
+        setSheetStatus('warn', `已更新 ${cnt} 則 YT 例句（同步碼不符，請點設定檢查）`);
+        if (!silent) toast('試算表同步碼不符（YouTube 例句已更新），請在設定確認原本的同步碼', 'error');
+        return false;
+      }
+
+      if (!json || !json.ok || !Array.isArray(json.rows)) throw new Error('試算表回傳格式異常');
+
+      const revStatus = { '學習中': 'learning', '錯題': 'wrong', '已精熟': 'mastered' };
+      const remoteProg = {};
+      json.rows.forEach((r) => {
+        const id = Number(r[0]);
+        const st = String(r[4] || '').trim();
+        if (id >= 1 && id <= (VOCAB.length || 929) && st && st !== '未學') {
+          remoteProg[id] = {
+            status: revStatus[st] || 'learning',
+            box: Number(r[5]) || 0,
+            wrongCount: Number(r[6]) || 0,
+            nextReview: r[7] ? String(r[7]).slice(0, 10) : state.virtualDate,
+            lastPracticed: r[8] ? String(r[8]).slice(0, 10) : state.virtualDate
+          };
+        }
+      });
+
+      // Merge remote rows into state (prefer newer lastPracticed or higher box)
+      Object.keys(remoteProg).forEach((idStr) => {
+        const a = state.progress[idStr];
+        const b = remoteProg[idStr];
+        if (!a || (b.lastPracticed || '') > (a.lastPracticed || '') || (b.box || 0) > (a.box || 0)) {
+          state.progress[idStr] = { ...b };
+        }
+      });
+
+      if ((!Array.isArray(state.checkIns) || state.checkIns.length === 0) && Object.keys(remoteProg).length > 0) {
+        const byDate = {};
+        Object.entries(remoteProg).forEach(([idStr, info]) => {
+          const d = info.lastPracticed || state.virtualDate;
+          if (!byDate[d]) byDate[d] = [];
+          byDate[d].push(Number(idStr));
+        });
+        const sortedDates = Object.keys(byDate).sort();
+        state.checkIns = sortedDates.map((d, i) => ({ date: d, dayNum: i + 1, wordIds: byDate[d] }));
+        sortedDates.forEach((d) => { state.dailyDone[d] = [...byDate[d]]; });
+      }
+
+      if (json.ytExamples && typeof json.ytExamples === 'object') {
+        mergeYtExamples(json.ytExamples);
+      }
+
+      saveState(false);
+      if (activeSubTab === 'learn') renderLearn();
+      if (activeSubTab === 'quiz') { if (!quizQueue.length) startQuiz(false); else renderQuiz(); }
+      if (activeSubTab === 'library') renderLibrary(false);
+
+      const hhmm = new Date().toTimeString().slice(0, 5);
+      const cnt = getYtExampleCount();
+      setSheetStatus('ok', `試算表已同步 ${hhmm} · ${cnt} 則 YT 原音例句`);
+      if (!silent) toast(`Google 試算表同步完成！已載入 ${cnt} 則 YouTube 原音例句`, 'success');
+      return true;
+    } catch (e) {
+      await pullYtExamplesOnly();
+      const cnt = getYtExampleCount();
+      setSheetStatus('warn', `離線或連線異常（本機快取 ${cnt} 則 YT 例句）`);
+      if (!silent) toast('讀取 Google 試算表失敗，請確認網路與同步設定', 'error');
+      return false;
+    }
+  }
+
+  function schedulePushToSheets() {
+    if (!state.gasUrl || !state.userToken) return;
+    hasPendingPush = true;
+    clearTimeout(pushDebounce);
+    pushDebounce = setTimeout(() => pushToSheets(true, false), 3000);
+  }
+
+  async function pushToSheets(silent = false, forceFull = false) {
+    if (!state.gasUrl) return false;
+    if (!state.userToken) {
+      if (!silent) toast('請先在設定貼上 Google 試算表同步碼，才能寫回雲端試算表', 'error');
+      return false;
+    }
+    if (isPushing) { queuedPushAfterCurrent = true; return false; }
+    isPushing = true;
+    hasPendingPush = false;
+    setSheetStatus('syncing', '寫入 Google 試算表中…');
+    const user = (state.userName || DEFAULT_SHEET_USER).trim();
+    try {
+      const useIncremental = !forceFull && dirtyWordIds.size > 0 && dirtyWordIds.size < 100;
+      const sentIds = useIncremental ? new Set(dirtyWordIds) : null;
+      const bodyObj = useIncremental
+        ? { action: 'updateRows', user, token: state.userToken, updates: buildIncrementalUpdates(sentIds) }
+        : { action: 'update', user, token: state.userToken, rows: buildExportRows().slice(1) };
+
+      const res = await fetch(state.gasUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(bodyObj)
+      });
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch (_) {}
+      if (json && json.ok) {
+        if (sentIds) sentIds.forEach(id => dirtyWordIds.delete(id));
+        else dirtyWordIds.clear();
+        const hhmm = new Date().toTimeString().slice(0, 5);
+        setSheetStatus('ok', `試算表已同步 ${hhmm} · ${getYtExampleCount()} 則 YT 原音例句`);
+        if (!silent) toast('已成功將多益進度寫回 Google 試算表！', 'success');
+        return true;
+      }
+      throw new Error((json && json.error) || 'sync_failed');
+    } catch (e) {
+      setSheetStatus('warn', `試算表寫入失敗（${e.message || '請確認同步碼'}）`);
+      if (!silent) toast('試算表寫入失敗：' + (e.message === 'unauthorized' ? '同步碼不符，請確認設定' : e.message), 'error');
+      return false;
+    } finally {
+      isPushing = false;
+      if (queuedPushAfterCurrent) {
+        queuedPushAfterCurrent = false;
+        schedulePushToSheets();
+      }
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && hasPendingPush && state.gasUrl && state.userToken) {
+      const user = (state.userName || DEFAULT_SHEET_USER).trim();
+      const useIncremental = dirtyWordIds.size > 0 && dirtyWordIds.size < 100;
+      const bodyObj = useIncremental
+        ? { action: 'updateRows', user, token: state.userToken, updates: buildIncrementalUpdates(dirtyWordIds) }
+        : { action: 'update', user, token: state.userToken, rows: buildExportRows().slice(1) };
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(state.gasUrl, new Blob([JSON.stringify(bodyObj)], { type: 'text/plain;charset=utf-8' }));
+        hasPendingPush = false;
+        dirtyWordIds.clear();
+      }
+    }
+  });
 
   // --- Audio Playback (Per-play fallback; never permanently locks MP3s!) ---
   function getToeicSpeed() {
@@ -359,6 +645,7 @@
       lastPracticed: today,
       wrongCount: isKnown ? prev.wrongCount : (prev.wrongCount || 0) + 1
     };
+    markWordDirty(wordId);
     saveState(true);
   }
 
@@ -753,6 +1040,7 @@
         wrongCount: (prev.wrongCount || 0) + 1
       };
     }
+    markWordDirty(cur.id);
     saveState(true);
 
     if (quizMode === 'meaning') {
@@ -1178,6 +1466,8 @@
       bindEvents();
       try {
         await loadVocabData();
+        // Automatically pull latest 3-day YouTube examples + Google Sheet progress
+        pullFromSheets(true);
       } catch (e) {
         toast('多益字庫載入失敗，請透過伺服器或網站開啟', 'error');
       }
@@ -1187,18 +1477,55 @@
       await loadVocabData();
       switchSubTab(subTab || activeSubTab || 'learn');
       updateStats();
+      updateSheetStatusUI();
     },
     leave() {
       stopAudio();
       closeExampleModal();
     },
     getSummary,
+    getSheetConfig() {
+      return {
+        gasUrl: state.gasUrl || DEFAULT_GAS_URL,
+        userName: state.userName || DEFAULT_SHEET_USER,
+        userToken: state.userToken || '',
+        ytCount: getYtExampleCount(),
+        status: sheetStatus
+      };
+    },
+    async saveAndSyncSheets({ userToken, gasUrl, userName }) {
+      if (typeof userToken === 'string') state.userToken = userToken.trim();
+      if (typeof gasUrl === 'string' && gasUrl.trim().startsWith('https://script.google.com/')) state.gasUrl = gasUrl.trim();
+      if (typeof userName === 'string' && userName.trim()) state.userName = userName.trim();
+      saveState(false);
+      const ok = await pullFromSheets(false);
+      if (ok && state.userToken && Object.keys(state.progress || {}).length > 0) {
+        await pushToSheets(true, false);
+      }
+      return ok;
+    },
+    async forcePushSheets() {
+      return pushToSheets(false, true);
+    },
+    async refreshSheets(silent = false) {
+      return pullFromSheets(silent);
+    },
+    buildMagicSyncLink() {
+      if (!state.userToken) return '';
+      const base = location.origin + location.pathname;
+      const qs = new URLSearchParams({ tsync: state.userToken });
+      if (state.userName && state.userName !== DEFAULT_SHEET_USER) qs.set('tuser', state.userName);
+      return `${base}?${qs.toString()}#/toeic/learn`;
+    },
     exportState() {
       return JSON.parse(JSON.stringify(state));
     },
     mergeState(remote) {
       if (!remote || typeof remote !== 'object') return false;
       let changed = false;
+      if (remote.userToken && !state.userToken) { state.userToken = remote.userToken; changed = true; }
+      if (remote.userName && state.userName === DEFAULT_SHEET_USER && remote.userName !== DEFAULT_SHEET_USER) { state.userName = remote.userName; changed = true; }
+      if (remote.gasUrl && remote.gasUrl.startsWith('https://script.google.com/') && state.gasUrl === DEFAULT_GAS_URL) { state.gasUrl = remote.gasUrl; changed = true; }
       if (remote.progress && typeof remote.progress === 'object') {
         Object.keys(remote.progress).forEach(id => {
           const a = state.progress[id];

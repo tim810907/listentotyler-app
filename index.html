@@ -206,6 +206,15 @@
         </select>
       </div>
 
+      <!-- Google 試算表與每 3 天 YouTube 例句同步列 -->
+      <div class="row" style="justify-content:space-between;gap:8px;padding:0 2px;">
+        <button type="button" id="toeicSheetStatusPill" class="btn-ghost btn-xs" style="border-radius:999px;max-width:100%;overflow:hidden;">
+          <span id="toeicSheetDot" style="width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0;"></span>
+          <span id="toeicSheetStatusText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">同步試算表與 YouTube 例句中…</span>
+        </button>
+        <span id="toeicYtCountBadge" class="badge" style="flex-shrink:0;">YT 原音例句</span>
+      </div>
+
       <!-- 三大子分頁 -->
       <div class="toeic-subtabs" id="toeicSubTabs">
         <button type="button" class="toeic-tab-btn active" data-ttab="learn">
@@ -995,8 +1004,33 @@
         </div>
       </div>
 
+      <!-- 多益單字：Google 試算表（雲端 Excel）＋ 每 3 天 YouTube 原音例句自動更新 -->
+      <div class="step-box" style="display:flex;flex-direction:column;gap:9px;border-color:var(--brand-border);">
+        <div class="row" style="justify-content:space-between;gap:8px;">
+          <strong>多益 Google 試算表同步（雲端 Excel）</strong>
+          <span class="badge">每 3 天自動更新 YT 例句</span>
+        </div>
+        <p class="hint-line" style="margin:0;">
+          已自動連結你的 Google Apps Script 試算表（<strong>免填暱稱、免邀請碼</strong>）：開啟會自動拉取每 3 天新增的 <strong>YouTube 真人原音例句</strong>；貼上你的個人同步碼即可跨裝置把 929 字進度寫回原本的雲端試算表。
+        </p>
+        <input id="toeicSheetTokenInput" type="password" placeholder="貼上原本試算表的個人同步碼（Token）" autocomplete="off" />
+        <div id="toeicSheetsModalStatus" class="hint-line" style="color:var(--brand);font-weight:700;"></div>
+        <div class="row wrap" style="gap:6px;">
+          <button type="button" id="btnSaveSyncSheets" class="btn-brand btn-sm grow">儲存並同步試算表</button>
+          <button type="button" id="btnCopyToeicMagicLink" class="btn-ghost btn-sm">複製跨裝置連結</button>
+          <button type="button" id="btnForcePushSheets" class="btn-ghost btn-sm">全量上傳</button>
+        </div>
+        <details style="border-top:1px solid var(--border);padding-top:8px;">
+          <summary><span>進階：Apps Script 網址與工作表名稱</span><span>▾</span></summary>
+          <div class="form-stack">
+            <input id="toeicGasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            <input id="toeicSheetUserInput" type="text" placeholder="試算表分頁名稱（預設：Tyler）" />
+          </div>
+        </details>
+      </div>
+
       <div class="step-box">
-        <strong>跨裝置雲端同步（GitHub Private Gist・同時備份多益單字＋影片進度）：</strong><br />
+        <strong>影片聽力跨裝置同步（GitHub Private Gist・選配）：</strong><br />
         1. 登入 GitHub → <code>Settings → Developer settings → Tokens (classic)</code><br />
         2. 只勾選 <strong><code>gist</code></strong> 權限產生 <code>ghp_...</code> 金鑰貼在下方，按「<strong>儲存並立即同步</strong>」。
       </div>
@@ -4469,6 +4503,13 @@
         $('ghGistIdInput').value = cloudCfg.gistId || '';
         $('pasteSyncCodeInput').value = '';
         $('cloudModalMsg').textContent = cloudCfg.gistId ? `目前 Gist ID：${cloudCfg.gistId}` : '';
+        if (window.ToeicModule && typeof window.ToeicModule.getSheetConfig === 'function') {
+          const sc = window.ToeicModule.getSheetConfig();
+          if ($('toeicSheetTokenInput')) $('toeicSheetTokenInput').value = sc.userToken || '';
+          if ($('toeicGasUrlInput')) $('toeicGasUrlInput').value = sc.gasUrl || '';
+          if ($('toeicSheetUserInput')) $('toeicSheetUserInput').value = sc.userName || 'Tyler';
+          if ($('toeicSheetsModalStatus')) $('toeicSheetsModalStatus').textContent = `${sc.status.text}（目前共 ${sc.ytCount} 則 YouTube 原音例句）`;
+        }
         cloudModal.classList.add('open');
       }
       openCloudBtn.addEventListener('click', openCloudModal);
@@ -5302,6 +5343,46 @@
       $('btnSetToeicReset')?.addEventListener('click', () => {
         if (!confirm('確定要清除多益單字本機學習進度與錯題紀錄嗎？')) return;
         if (window.ToeicModule) window.ToeicModule.resetProgress();
+      });
+
+      // Multi-device Google Sheets Sync controls (Zero nickname/invite popup!)
+      $('toeicSheetStatusPill')?.addEventListener('click', () => {
+        const cfg = window.ToeicModule && window.ToeicModule.getSheetConfig();
+        if (cfg && cfg.userToken) {
+          window.ToeicModule.refreshSheets(false);
+        } else {
+          openCloudModal();
+        }
+      });
+      $('btnSaveSyncSheets')?.addEventListener('click', async () => {
+        if (!window.ToeicModule) return;
+        $('btnSaveSyncSheets').disabled = true;
+        try {
+          await window.ToeicModule.saveAndSyncSheets({
+            userToken: $('toeicSheetTokenInput')?.value || '',
+            gasUrl: $('toeicGasUrlInput')?.value || '',
+            userName: $('toeicSheetUserInput')?.value || 'Tyler'
+          });
+        } finally {
+          $('btnSaveSyncSheets').disabled = false;
+        }
+      });
+      $('btnForcePushSheets')?.addEventListener('click', async () => {
+        if (!window.ToeicModule) return;
+        $('btnForcePushSheets').disabled = true;
+        try { await window.ToeicModule.forcePushSheets(); }
+        finally { $('btnForcePushSheets').disabled = false; }
+      });
+      $('btnCopyToeicMagicLink')?.addEventListener('click', async () => {
+        if (!window.ToeicModule) return;
+        const link = window.ToeicModule.buildMagicSyncLink();
+        if (!link) { showToast('請先填入並儲存試算表同步碼', 'error'); return; }
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast('已複製跨裝置專屬連結！傳到 LINE／備忘錄，換手機點開即自動同步', 'success');
+        } catch (e) {
+          prompt('請複製這條跨裝置同步連結：', link);
+        }
       });
 
       function syncFromHash() {
