@@ -5,1595 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="看影片學聽力" />
-  <meta name="theme-color" content="#2563eb" />
-  <title>看影片學聽力｜雲端同步與音調疊圖跟讀</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <style>
-    :root {
-      --bg: #f4f7fc;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 42%), radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.06), transparent 36%);
-      --card: #ffffff;
-      --card-soft: #f7f9fd;
-      --card-hover: #f0f5ff;
-      --glass: rgba(244, 247, 252, 0.88);
-      --text: #0f172a;
-      --text-2: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-
-      --ref-blue: #2563eb;
-      --ref-blue-hover: #1d4ed8;
-      --ref-blue-soft: #eff6ff;
-      --ref-blue-border: #bfdbfe;
-
-      --user-orange: #ea580c;
-      --user-orange-hover: #c2410c;
-      --user-orange-soft: #fff7ed;
-      --user-orange-border: #fed7aa;
-
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-
-      --rose: #dc2626;
-      --rose-soft: #fef2f2;
-      --rose-border: #fecaca;
-
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-
-      --purple: #7c3aed;
-      --purple-soft: #f5f3ff;
-      --purple-border: #ddd6fe;
-
-      --canvas-bg-top: #f8fbff;
-      --canvas-bg-bot: #ffffff;
-      --canvas-grid: #e6ecf5;
-      --canvas-axis: #64748b;
-      --canvas-playhead: #0f172a;
-
-      --radius: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.14);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-grad: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 45%), radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.10), transparent 38%);
-      --card: #111b2e;
-      --card-soft: #17233a;
-      --card-hover: #1d2c48;
-      --glass: rgba(11, 17, 32, 0.88);
-      --text: #f1f5f9;
-      --text-2: #cbd5e1;
-      --muted: #94a3b8;
-      --border: #22304a;
-      --border-strong: #334569;
-
-      --ref-blue: #3b82f6;
-      --ref-blue-hover: #60a5fa;
-      --ref-blue-soft: rgba(59, 130, 246, 0.16);
-      --ref-blue-border: rgba(59, 130, 246, 0.35);
-
-      --user-orange: #f97316;
-      --user-orange-hover: #fb923c;
-      --user-orange-soft: rgba(249, 115, 22, 0.16);
-      --user-orange-border: rgba(249, 115, 22, 0.35);
-
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.16);
-      --emerald-border: rgba(16, 185, 129, 0.35);
-
-      --rose: #ef4444;
-      --rose-soft: rgba(239, 68, 68, 0.16);
-      --rose-border: rgba(239, 68, 68, 0.35);
-
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --amber-border: rgba(245, 158, 11, 0.35);
-
-      --purple: #a78bfa;
-      --purple-soft: rgba(139, 92, 246, 0.16);
-      --purple-border: rgba(139, 92, 246, 0.35);
-
-      --canvas-bg-top: #0f192d;
-      --canvas-bg-bot: #111b2e;
-      --canvas-grid: #22304a;
-      --canvas-axis: #94a3b8;
-      --canvas-playhead: #f8fafc;
-
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
-      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-      overflow-x: clip;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    body {
-      padding: 0 14px calc(76px + env(safe-area-inset-bottom));
-    }
-
-    .app {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (min-width: 960px) {
-      body { padding: 0 24px 64px; }
-      .app { max-width: 1180px; gap: 18px; }
-    }
-
-    .view {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeSlide 0.18s ease-out;
-    }
-    .view.active { display: flex; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Inline SVG icons */
-    .ico {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .ico-sm { width: 15px; height: 15px; }
-    .ico-fill { fill: currentColor; stroke: none; }
-
-    /* Sticky Top Headers */
-    .home-header, .nav-bar {
-      position: sticky;
-      top: 0;
-      z-index: 45;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: calc(12px + env(safe-area-inset-top)) 4px 11px;
-      margin: 0 -4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-      flex-shrink: 0;
-    }
-    .brand-mark svg { width: 24px; height: 24px; }
-
-    .home-header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      line-height: 1.2;
-    }
-    @media (min-width: 640px) {
-      .home-header h1 { font-size: 22px; }
-    }
-    .home-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-title {
-      flex: 1;
-      min-width: 0;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid var(--emerald-border);
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-    .badge.blue { background: var(--ref-blue-soft); color: var(--ref-blue); border-color: var(--ref-blue-border); }
-    .badge.orange { background: var(--user-orange-soft); color: var(--user-orange); border-color: var(--user-orange-border); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
-    .badge.purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
-    .badge.gray { background: var(--card-soft); color: var(--muted); border-color: var(--border); }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .card-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .card-title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .section-pill.a { background: var(--ref-blue-soft); color: var(--ref-blue); border: 1px solid var(--ref-blue-border); }
-    .section-pill.b { background: var(--user-orange-soft); color: var(--user-orange); border: 1px solid var(--user-orange-border); }
-    .section-pill.c { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
-
-    /* Tier Badges (S / A / B) */
-    .tier-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      letter-spacing: 0.01em;
-    }
-    .tier-s { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25); }
-    .tier-a { background: var(--ref-blue-soft); color: var(--ref-blue); border: 1px solid var(--ref-blue-border); }
-    .tier-b { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
-
-    /* Section C: Coach Highlights */
-    .coach-card { gap: 13px; }
-    .coach-blind-bar {
-      background: var(--card-soft);
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .coach-blind-bar p { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
-    .coach-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-    }
-    @media (min-width: 820px) {
-      .coach-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; }
-    }
-    .coach-box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .coach-box.full { grid-column: 1 / -1; }
-    .coach-box.taiwan { background: var(--ref-blue-soft); border-color: var(--ref-blue-border); }
-    .coach-box.caution { background: var(--amber-soft); border-color: var(--amber-border); }
-    .coach-box.alts { background: var(--emerald-soft); border-color: var(--emerald-border); }
-    .coach-box.drill { background: var(--purple-soft); border-color: var(--purple-border); }
-    .coach-box-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-    }
-    .coach-box.taiwan .coach-box-head { color: var(--ref-blue); }
-    .coach-box.caution .coach-box-head { color: var(--amber); }
-    .coach-box.alts .coach-box-head { color: var(--emerald); }
-    .coach-box.drill .coach-box-head { color: var(--purple); }
-    .coach-box-text {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .coach-alt-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13.5px;
-      color: var(--text);
-      line-height: 1.55;
-    }
-    .coach-select {
-      width: 100%;
-      font-size: 14.5px;
-      font-family: inherit;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      outline: none;
-    }
-
-    .notice {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-top: calc(10px + env(safe-area-inset-top));
-    }
-
-    /* Inputs & Buttons */
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    input[type="search"],
-    textarea {
-      width: 100%;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--text);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-    input:focus, textarea:focus {
-      border-color: var(--ref-blue);
-      background: var(--card);
-      box-shadow: 0 0 0 3px var(--ref-blue-soft);
-    }
-    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.75; }
-    textarea { min-height: 76px; resize: vertical; }
-
-    button {
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      min-height: 44px;
-      padding: 8px 14px;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      color: var(--text);
-    }
-    button:active:not(:disabled) { transform: scale(0.975); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; }
-    button:focus-visible { outline: 2px solid var(--ref-blue); outline-offset: 2px; }
-
-    .btn-blue { background: var(--ref-blue); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24); }
-    .btn-blue:hover:not(:disabled) { background: var(--ref-blue-hover); }
-    .btn-blue-soft { background: var(--ref-blue-soft); color: var(--ref-blue); border-color: var(--ref-blue-border); }
-    .btn-blue-soft:hover:not(:disabled) { filter: brightness(0.96); }
-
-    .btn-orange { background: var(--user-orange); color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24); }
-    .btn-orange:hover:not(:disabled) { background: var(--user-orange-hover); }
-    .btn-orange-soft { background: var(--user-orange-soft); color: var(--user-orange); border-color: var(--user-orange-border); }
-
-    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22); }
-    .btn-emerald-soft { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
-
-    .btn-rose { background: var(--rose); color: #fff; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.26); }
-    .btn-rose.recording { animation: pulseRec 1.15s infinite ease-in-out; }
-    .btn-blue-soft.recording { background: var(--ref-blue); color: #fff; border-color: var(--ref-blue); animation: pulseBlue 1.15s infinite ease-in-out; }
-
-    .btn-ghost { background: var(--card-soft); color: var(--text-2); border-color: var(--border); }
-    .btn-ghost:hover:not(:disabled) { background: var(--card-hover); border-color: var(--border-strong); }
-    .btn-active { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-    @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42); }
-      50% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0); }
-    }
-    @keyframes pulseBlue {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.42); }
-      50% { box-shadow: 0 0 0 11px rgba(37, 99, 235, 0); }
-    }
-
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 13px; border-radius: 10px; }
-    .btn-xs { min-height: 32px; padding: 4px 9px; font-size: 12px; border-radius: 9px; }
-    .btn-icon { min-width: 38px; min-height: 38px; padding: 0; border-radius: 10px; }
-
-    .row { display: flex; gap: 8px; align-items: center; }
-    .grow { flex: 1; min-width: 0; }
-    .wrap { flex-wrap: wrap; }
-
-    /* Cloud & Theme Pills */
-    .cloud-btn {
-      min-height: 36px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
-    }
-    .cloud-btn.synced { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
-    .cloud-btn.syncing { background: var(--ref-blue-soft); border-color: var(--ref-blue-border); color: var(--ref-blue); }
-    .cloud-btn.err { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
-
-    /* Home: Overview Stats & Quick Resume */
-    .home-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 960px) {
-      .home-hero-grid { grid-template-columns: 1.15fr 1fr; }
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .stat-tile {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .stat-num {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-    .stat-num.blue { color: var(--ref-blue); }
-    .stat-num.emerald { color: var(--emerald); }
-    .stat-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-
-    .resume-card {
-      background: linear-gradient(135deg, var(--ref-blue), #1e40af);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.25);
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .resume-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32); }
-    .resume-card:active { transform: scale(0.99); }
-    .resume-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .resume-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.35;
-      color: #fff;
-    }
-    .resume-meta {
-      margin: 0;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.4;
-    }
-    .resume-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      padding: 7px 13px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    /* Home: Video Folder Grid */
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 2px 0;
-    }
-    .section-heading h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 640px) {
-      .video-grid.multi { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .video-grid { grid-template-columns: repeat(2, 1fr); }
-      .video-grid.many { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .video-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .video-card:hover { transform: translateY(-2px); border-color: var(--ref-blue-border); box-shadow: var(--shadow-lg); }
-    .video-card:active { transform: scale(0.988); }
-
-    .thumb-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb 65%, #38bdf8);
-      overflow: hidden;
-    }
-    .thumb-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.06) 35%, rgba(15, 23, 42, 0.65) 100%);
-      pointer-events: none;
-    }
-    .thumb-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .video-card:hover .thumb-wrap img { transform: scale(1.03); }
-    .thumb-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      padding: 18px;
-      text-align: center;
-      gap: 6px;
-    }
-    .play-pill {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      z-index: 2;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .folder-pill {
-      position: absolute;
-      right: 12px;
-      top: 12px;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0f172a;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-    }
-
-    .video-info {
-      padding: 15px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
-    }
-    .video-channel { font-size: 12px; font-weight: 700; color: var(--ref-blue); margin: 0; }
-    .video-title { font-size: 16.5px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.38; }
-    .video-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .progress-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .progress-track {
-      flex: 1;
-      height: 7px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--ref-blue), var(--emerald));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-    .progress-pct {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 34px;
-      text-align: right;
-    }
-
-    .add-folder-card {
-      border: 2px dashed var(--border-strong);
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 14.5px;
-      cursor: pointer;
-      width: 100%;
-      min-height: 54px;
-    }
-    .add-folder-card:hover { background: var(--card-hover); border-color: var(--ref-blue); color: var(--ref-blue); }
-
-    .empty-state {
-      background: var(--card);
-      border: 1px dashed var(--border-strong);
-      border-radius: 18px;
-      padding: 28px 18px;
-      text-align: center;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      grid-column: 1 / -1;
-    }
-    .empty-state strong { color: var(--text); font-size: 15px; }
-
-    /* Folder Detail (View 2) */
-    .folder-hero {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    @media (min-width: 720px) {
-      .folder-hero {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-    .folder-banner { display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0; }
-    .mini-thumb {
-      width: 118px;
-      height: 68px;
-      border-radius: 12px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #1d3557, #2563eb);
-      border: 1px solid var(--border);
-    }
-    .mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .folder-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    @media (min-width: 760px) {
-      .folder-controls {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-    .search-wrap {
-      position: relative;
-      width: 100%;
-    }
-    @media (min-width: 760px) {
-      .search-wrap { max-width: 280px; }
-    }
-    .search-wrap .ico {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-    .search-wrap input { padding-left: 36px; min-height: 40px; font-size: 14px; }
-
-    /* Wrapped filter chips — zero offscreen clipping on desktop or mobile! */
-    .filter-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-    .filter-chip {
-      min-height: 34px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      white-space: nowrap;
-      gap: 5px;
-    }
-    .filter-chip:hover { border-color: var(--border-strong); color: var(--text); }
-    .filter-chip.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
-    }
-    .chip-cnt {
-      font-size: 11px;
-      opacity: 0.72;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .clip-folder-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-    }
-    @media (min-width: 820px) {
-      .clip-folder-list { grid-template-columns: repeat(2, 1fr); gap: 13px; }
-    }
-
-    .clip-folder-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .clip-folder-item:hover { border-color: var(--ref-blue-border); box-shadow: var(--shadow); transform: translateY(-1px); }
-    .clip-folder-item:active { transform: scale(0.988); }
-
-    .clip-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--ref-blue-soft);
-      color: var(--ref-blue);
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .clip-num.done { background: var(--emerald-soft); color: var(--emerald); }
-    .clip-num.mastered { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-
-    .clip-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .clip-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .clip-en-preview { font-size: 15px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.4; }
-    .clip-en-preview.masked {
-      color: var(--muted);
-      background: var(--card-soft);
-      border: 1px dashed var(--border-strong);
-      padding: 4px 10px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      width: fit-content;
-    }
-    .clip-zh-preview { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.4; }
-    .clip-arrow { color: var(--muted); opacity: 0.55; align-self: center; flex-shrink: 0; }
-
-    .del-tiny {
-      background: transparent;
-      color: var(--muted);
-      min-height: 30px;
-      min-width: 30px;
-      padding: 0;
-      border-radius: 8px;
-      opacity: 0.65;
-    }
-    .del-tiny:hover { opacity: 1; background: var(--rose-soft); color: var(--rose); }
-
-    /* ==========================================
-       Practice Studio (View 3) — Responsive 2-Col
-       ========================================== */
-    .practice-top-strip {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    @media (min-width: 960px) {
-      .practice-top-strip {
-        flex-direction: row;
-        align-items: stretch;
-      }
-      .practice-top-strip .status-bar { flex: 1.4; }
-      .practice-top-strip .mastery-bar { flex: 1; }
-    }
-
-    .status-bar {
-      font-size: 13.5px;
-      color: var(--ref-blue);
-      background: var(--ref-blue-soft);
-      border: 1px solid var(--ref-blue-border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-weight: 700;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .status-bar.rec { color: var(--rose); background: var(--rose-soft); border-color: var(--rose-border); }
-    .status-bar.playb { color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
-    .status-bar.refrec { color: var(--ref-blue); background: var(--ref-blue-soft); border-color: var(--ref-blue); }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
-    }
-    .status-bar.rec .status-dot,
-    .status-bar.refrec .status-dot { animation: blinkDot 0.9s infinite; }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-
-    .mastery-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-size: 13px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .practice-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (min-width: 960px) {
-      .practice-grid {
-        grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
-        gap: 18px;
-      }
-    }
-
-    .player-wrap {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0f172a;
-      border: 1px solid var(--border);
-    }
-    .player-wrap iframe, #ytPlayer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .video-mask {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(30, 58, 138, 0.94), rgba(15, 23, 42, 0.97));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #f8fafc;
-      text-align: center;
-      padding: 20px;
-      z-index: 10;
-    }
-    .video-mask.on { display: flex; }
-    .video-mask p { margin: 0; font-size: 13px; color: #cbd5e1; max-width: 280px; }
-    .mask-waves {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      height: 28px;
-      margin-bottom: 2px;
-    }
-    .mask-waves span {
-      width: 4px;
-      border-radius: 99px;
-      background: #60a5fa;
-      animation: waveBar 1.2s ease-in-out infinite;
-    }
-    .mask-waves span:nth-child(1) { height: 12px; animation-delay: 0s; }
-    .mask-waves span:nth-child(2) { height: 24px; animation-delay: 0.15s; }
-    .mask-waves span:nth-child(3) { height: 18px; animation-delay: 0.3s; }
-    .mask-waves span:nth-child(4) { height: 28px; animation-delay: 0.45s; }
-    .mask-waves span:nth-child(5) { height: 14px; animation-delay: 0.6s; }
-    @keyframes waveBar {
-      0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
-      50% { transform: scaleY(1.1); opacity: 1; }
-    }
-
-    .player-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: -6px;
-    }
-    .yt-ext-link {
-      color: var(--ref-blue);
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
-    .yt-ext-link:hover { text-decoration: underline; }
-
-    .action-grid-3 { display: grid; grid-template-columns: 1.3fr 1fr 0.72fr; gap: 8px; }
-    .speed-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .speed-group {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      padding: 3px;
-      border-radius: 11px;
-    }
-    .speed-group button {
-      min-height: 30px;
-      padding: 3px 10px;
-      font-size: 12.5px;
-      border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-    }
-    .speed-group button.btn-active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .time-drawer {
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: var(--card-soft);
-      padding: 10px 12px;
-    }
-    .time-drawer summary {
-      color: var(--text-2);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 0;
-    }
-    .time-drawer .drawer-caret::after { content: "展開 ▾"; }
-    .time-drawer[open] .drawer-caret::after { content: "收合 ▴"; }
-    .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .time-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .time-label { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .time-input { text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; padding: 7px 6px !important; }
-    .nudge-row { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 5px; }
-    .nudge-row button { min-height: 34px; padding: 4px; font-size: 12px; border-radius: 8px; }
-
-    /* Blind Script Box — FIXED inline prosody without word splitting! */
-    .script-box {
-      position: relative;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 126px;
-      justify-content: center;
-    }
-    .script-content {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      transition: filter 0.22s ease, opacity 0.22s ease;
-    }
-    .script-box.blind .script-content {
-      filter: blur(10px);
-      user-select: none;
-      -webkit-user-select: none;
-      pointer-events: none;
-      opacity: 0.28;
-    }
-    .script-overlay-btn {
-      display: none;
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: fit-content;
-      height: fit-content;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 14px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-lg);
-    }
-    .script-box.blind .script-overlay-btn { display: inline-flex; }
-
-    .prosody-line {
-      margin: 0;
-      font-size: 17px;
-      line-height: 2.25;
-      color: var(--text);
-      font-weight: 500;
-      word-spacing: 2px;
-    }
-    .p-word-wrap {
-      display: inline;
-    }
-    .p-word-weak {
-      font-size: 15px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-    .p-stress {
-      display: inline-block;
-      position: relative;
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--ref-blue);
-      letter-spacing: 0.01em;
-      line-height: 1.15;
-    }
-    .p-stress::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ref-blue);
-    }
-    .p-link {
-      color: var(--user-orange);
-      font-weight: 900;
-      font-size: 15px;
-      margin: 0 1px;
-      vertical-align: -1px;
-    }
-    .zh-line { font-size: 14.5px; color: var(--text-2); margin: 0; font-weight: 500; }
-    .note-line {
-      font-size: 13px;
-      color: var(--ref-blue);
-      background: var(--ref-blue-soft);
-      border: 1px solid var(--ref-blue-border);
-      padding: 9px 12px;
-      border-radius: 11px;
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    /* Section B: Recording & Overlay */
-    .rec-panel {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .rec-top { display: flex; align-items: center; gap: 12px; }
-    .rec-timer {
-      font-variant-numeric: tabular-nums;
-      font-weight: 900;
-      font-size: 17px;
-      min-width: 54px;
-      text-align: center;
-      color: var(--text);
-    }
-    .meter-wrap {
-      flex: 1;
-      height: 12px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #10b981, #f59e0b 65%, #ef4444);
-      border-radius: 999px;
-      transition: width 0.05s linear;
-    }
-
-    .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
-    .toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ref-blue); cursor: pointer; }
-
-    .ref-bar {
-      background: var(--ref-blue-soft);
-      border: 1px solid var(--ref-blue-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ref-bar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--ref-blue);
-      font-weight: 600;
-      line-height: 1.4;
-    }
-    .ref-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .seg-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 13px;
-    }
-    .seg-tab {
-      min-height: 36px;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      border: 0;
-    }
-    .seg-tab.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .legend-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-2);
-    }
-    .legend-items { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .legend-dot { display: inline-flex; align-items: center; gap: 6px; }
-    .swatch { width: 18px; height: 4.5px; border-radius: 99px; display: inline-block; }
-    .swatch.ref { background: var(--ref-blue); }
-    .swatch.ref.dashed { background: repeating-linear-gradient(90deg, var(--ref-blue) 0 5px, transparent 5px 8px); }
-    .swatch.user { background: var(--user-orange); }
-
-    .opt-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill-toggle {
-      min-height: 30px;
-      padding: 4px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--muted);
-    }
-    .pill-toggle.on {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-
-    .overlay-stage {
-      position: relative;
-      background: linear-gradient(180deg, var(--canvas-bg-top) 0%, var(--canvas-bg-bot) 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px 4px 4px;
-      overflow: hidden;
-    }
-    #overlayCanvas { width: 100%; height: 228px; display: block; touch-action: pan-y; cursor: crosshair; }
-
-    .scrub-tooltip {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.92);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      pointer-events: none;
-      display: none;
-      font-variant-numeric: tabular-nums;
-      z-index: 5;
-      box-shadow: var(--shadow-sm);
-    }
-    .scrub-tooltip.show { display: block; }
-
-    /* Wrapped wordStrip — zero horizontal scrollbar / zero clipping on mobile! */
-    .word-strip {
-      padding: 9px 14px 7px;
-      min-height: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 4px 9px;
-      border-top: 1px dashed var(--border);
-      line-height: 1.45;
-    }
-    .word-strip.blind-strip {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-    .ws-tok { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .ws-tok strong { font-weight: 900; color: var(--ref-blue); }
-    .ws-tok .ws-link { color: var(--user-orange); font-weight: 900; }
-
-    .diag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .diag-card {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-align: center;
-    }
-    .diag-label { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .diag-val { font-size: 16px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
-    .diag-msg { font-size: 11px; font-weight: 600; line-height: 1.35; color: var(--muted); }
-    .diag-card.good { background: var(--emerald-soft); border-color: var(--emerald-border); }
-    .diag-card.good .diag-val, .diag-card.good .diag-msg { color: var(--emerald); }
-    .diag-card.warn { background: var(--amber-soft); border-color: var(--amber-border); }
-    .diag-card.warn .diag-val, .diag-card.warn .diag-msg { color: var(--amber); }
-
-    .diag-summary-line {
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      line-height: 1.5;
-      font-weight: 600;
-    }
-    .diag-summary-line.good { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
-    .diag-summary-line.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-
-    .compare-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .guide-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.65; }
-    .guide-list strong { color: var(--text); }
-
-    details { border-top: 1px solid var(--border); padding-top: 10px; }
-    .time-drawer { border-top: 1px solid var(--border); }
-    summary {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      user-select: none;
-    }
-    summary::-webkit-details-marker { display: none; }
-    .form-stack { margin-top: 10px; display: flex; flex-direction: column; gap: 9px; }
-    .hint-line { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
-
-    .kbd-hint {
-      display: none;
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    @media (min-width: 960px) {
-      .kbd-hint { display: flex; }
-    }
-    kbd {
-      background: var(--card-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 1px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Modals — Bottom Sheet on Mobile, Centered Dialog on Desktop */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 12px;
-    }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 24px; }
-    }
-    .modal-backdrop.open { display: flex; animation: fadeIn 0.14s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .modal-sheet h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
-    .modal-tab-panel { display: none; flex-direction: column; gap: 10px; }
-    .modal-tab-panel.active { display: flex; }
-
-    .step-box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .step-box strong { color: var(--text); }
-    .step-box code {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-size: 11.5px;
-      color: var(--ref-blue);
-    }
-
-    /* Toast Notification */
-    .toast-stack {
-      position: fixed;
-      left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: min(92vw, 420px);
-      pointer-events: none;
-    }
-    .toast {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 11px 16px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: toastIn 0.18s ease-out;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    [data-theme="dark"] .toast { background: #1e293b; }
-    .toast.success { background: #065f46; color: #ecfdf5; }
-    .toast.error { background: #991b1b; color: #fef2f2; }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    audio#myAudio { width: 100%; height: 38px; border-radius: 10px; }
-    .hidden-input { display: none; }
-    .footer-tip { font-size: 12px; color: var(--muted); text-align: center; padding: 6px 10px; line-height: 1.5; }
-  </style>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tyler機長" />
+  <meta name="application-name" content="Tyler機長" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Tyler 機長英語航廈｜多益單字 × 影片聽力</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
+  <link rel="shortcut icon" href="./favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app">
@@ -1603,21 +26,311 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- VIEW 1: 首頁「看影片學聽力」                  -->
+    <!-- VIEW 0: TYLER 機長統一入口（Spotify × Netflix）-->
     <!-- ========================================== -->
-    <main id="viewHome" class="view active">
+    <main id="viewHub" class="view active">
+      <header class="home-header">
+        <div class="captain-bar">
+          <div class="captain-avatar" id="hubCaptainAvatar" title="Tyler 機長"><img src="./icon-192.png" alt="Tyler 機長" /></div>
+          <div style="min-width:0;">
+            <h1 id="hubGreetingTitle">Tyler 機長好！</h1>
+            <p class="home-sub" id="hubGreetingSub">今日英語航程已就緒・多益單字 × 影片跟讀</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button type="button" id="hubThemeToggleBtn" class="btn-ghost btn-icon" aria-label="切換深淺色模式" title="切換深淺色模式"></button>
+          <button type="button" id="hubCloudBtn" class="cloud-btn">雲端同步</button>
+        </div>
+      </header>
+
+      <!-- Spotify 風格頂部快速篩選膠囊 -->
+      <div class="spotify-pills" id="hubFilterPills">
+        <button type="button" class="sp-pill active" data-hfilter="all">所有</button>
+        <button type="button" class="sp-pill" data-hfilter="toeic">多益單字</button>
+        <button type="button" class="sp-pill" data-hfilter="video">影片聽力</button>
+        <button type="button" class="sp-pill" data-hfilter="review">錯題與複習</button>
+      </div>
+
+      <!-- Spotify 風格 2×2 快捷入口方塊格 -->
+      <section class="hub-quick-grid" id="hubQuickGrid">
+        <div class="quick-tile" id="qtToeicNew" role="button" tabindex="0">
+          <div class="quick-art g-green">10</div>
+          <div class="quick-meta">
+            <span class="quick-title">今日多益 10 字</span>
+            <span class="quick-sub" id="qtToeicNewSub">簽到領取新字</span>
+          </div>
+        </div>
+        <div class="quick-tile" id="qtToeicQuiz" role="button" tabindex="0">
+          <div class="quick-art g-warm">複</div>
+          <div class="quick-meta">
+            <span class="quick-title">隔天測驗與錯題</span>
+            <span class="quick-sub" id="qtToeicQuizSub">0 題待複習</span>
+          </div>
+        </div>
+        <div class="quick-tile" id="qtVideoTop" role="button" tabindex="0">
+          <div class="quick-art g-gold"><img id="qtVideoThumb" alt="" /></div>
+          <div class="quick-meta">
+            <span class="quick-title" id="qtVideoTitle">復仇者聯盟問答</span>
+            <span class="quick-sub" id="qtVideoSub">20 句精選盲聽</span>
+          </div>
+        </div>
+        <div class="quick-tile" id="qtToeicLib" role="button" tabindex="0">
+          <div class="quick-art g-violet">929</div>
+          <div class="quick-meta">
+            <span class="quick-title">929 字聽力總覽</span>
+            <span class="quick-sub" id="qtToeicLibSub">A–W 真人音檔庫</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Netflix 主視覺焦點卡 ＋ Spotify 暖銅色推薦卡 -->
+      <section class="hub-hero-row" id="hubHeroSection">
+        <article class="netflix-hero">
+          <img id="hubHeroPoster" class="netflix-hero-bg" src="https://i.ytimg.com/vi/cVbY5vGhJ7U/hqdefault.jpg" alt="" />
+          <div class="netflix-hero-inner">
+            <div class="hero-kicker">
+              <span class="hero-n-mark">T</span>
+              <span>TYLER FLIGHT DECK · 今日精選航程</span>
+            </div>
+            <h2 class="hero-headline" id="hubHeroTitle">看影片學聽力 × 多益 929</h2>
+            <div class="hero-tags">
+              <span>先音後形</span><span class="hero-dot">•</span>
+              <span>真人發音盲測</span><span class="hero-dot">•</span>
+              <span>旅美家教精解</span><span class="hero-dot">•</span>
+              <span id="hubHeroStats">0 字已學 · 0 句熟練</span>
+            </div>
+            <div class="hero-cta-row">
+              <button type="button" id="hubHeroPrimaryBtn" class="btn-hero-white">
+                <svg class="ico ico-sm ico-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span id="hubHeroPrimaryLabel">開始今日多益</span>
+              </button>
+              <button type="button" id="hubHeroSecondaryBtn" class="btn-hero-glass">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <span>進入影片聽力</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="spotify-spotlight" id="hubSpotlightCard">
+          <div>
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.04em;opacity:0.8;margin-bottom:10px;">下一站等你來聽</div>
+            <div class="spot-top">
+              <div class="spot-cover" id="hubSpotCover">
+                <img id="hubSpotImg" src="https://i.ytimg.com/vi/cVbY5vGhJ7U/hqdefault.jpg" alt="" />
+              </div>
+              <div class="grow">
+                <h3 class="spot-title" id="hubSpotTitle">繼續你的影片盲聽跟讀</h3>
+                <p class="spot-sub" id="hubSpotSub">片段 1/20 · 開場＆R1</p>
+              </div>
+            </div>
+          </div>
+          <p class="spot-desc" id="hubSpotDesc">先遮蔽畫面盲聽原音，用聽寫測出你聽懂幾％，再對照重音連音與旅美家教重點！</p>
+          <div class="spot-footer">
+            <button type="button" id="hubSpotAltBtn" class="spot-pill">查看全部 20 句</button>
+            <button type="button" id="hubSpotPlayBtn" class="spot-play-circle" aria-label="立即開始">
+              <svg class="ico ico-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Netflix 風格分區標題：兩大學習模組海報牆 -->
+      <div class="editorial-heading">
+        <h2 id="hubShelfHeading">Tyler 機長，請選擇今日訓練</h2>
+        <span>2 大核心模組</span>
+      </div>
+
+      <section class="module-shelf" id="hubModuleShelf">
+        <!-- 模組一：多益聽力單字本 -->
+        <article class="module-poster" id="hubCardToeic" role="button" tabindex="0">
+          <div class="module-banner toeic-bg">
+            <span class="module-tag">MODULE 01 · 真人 MP3 音檔</span>
+            <h3>多益聽力優先單字本</h3>
+          </div>
+          <div class="module-body">
+            <p class="module-desc">929 個 A–W 高頻多益單字、18 支真人發音 MP3。每日簽到領 10 字先聽後拼，搭配 1→3→7→14 天間隔複習與 YouTube 原片例句。</p>
+            <div class="module-stats-row">
+              <span class="badge" id="hubToeicLearnedBadge">已學 0 / 929</span>
+              <span class="badge orange" id="hubToeicDueBadge">待複習 0</span>
+              <span class="badge gray" id="hubToeicMasteredBadge">精熟 0</span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-track"><div id="hubToeicBar" class="progress-bar" style="width:0%"></div></div>
+              <span id="hubToeicPct" class="progress-pct">0%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 模組二：看影片學聽力 -->
+        <article class="module-poster" id="hubCardVideo" role="button" tabindex="0">
+          <div class="module-banner video-bg">
+            <img src="https://i.ytimg.com/vi/cVbY5vGhJ7U/hqdefault.jpg" alt="" />
+            <span class="module-tag">MODULE 02 · 盲聽聽寫 × 音調跟讀</span>
+            <h3>看影片學聽力 Studio</h3>
+          </div>
+          <div class="module-body">
+            <p class="module-desc">YouTube 毫秒級區間單句循環、AI 一鍵擴充新片段、盲聽聽寫百分比即時評分、錄音語調分析與 20 年旅美家教 C 學習重點。</p>
+            <div class="module-stats-row">
+              <span class="badge" id="hubVideoCountBadge">1 部影片 · 20 片段</span>
+              <span class="badge blue" id="hubVideoPracticedBadge">已練 0</span>
+              <span class="badge purple" id="hubVideoMasteredBadge">熟練 0</span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-track"><div id="hubVideoBar" class="progress-bar" style="width:0%"></div></div>
+              <span id="hubVideoPct" class="progress-pct">0%</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: 多益聽力優先單字本（929 字修復強化版）   -->
+    <!-- ========================================== -->
+    <main id="viewToeic" class="view">
+      <audio id="toeicAudioEl" preload="auto"></audio>
+
+      <div class="nav-bar">
+        <button type="button" id="toeicBackHubBtn" class="btn-ghost btn-sm">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          航廈
+        </button>
+        <div class="nav-title">多益聽力單字本（929 字）</div>
+        <select id="toeicSpeedSelect" aria-label="單字播音語速" style="width:auto;min-height:36px;padding:4px 10px;font-size:12.5px;font-weight:700;">
+          <option value="0.75">0.75x</option>
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </div>
+
+      <!-- 三大子分頁 -->
+      <div class="toeic-subtabs" id="toeicSubTabs">
+        <button type="button" class="toeic-tab-btn active" data-ttab="learn">
+          <span>今日新字</span>
+          <span id="toeicBadgeNew" class="toeic-tab-badge">10</span>
+        </button>
+        <button type="button" class="toeic-tab-btn" data-ttab="quiz">
+          <span>測驗與錯題</span>
+          <span id="toeicBadgeDue" class="toeic-tab-badge">0</span>
+        </button>
+        <button type="button" class="toeic-tab-btn" data-ttab="library">
+          <span>929 字總覽</span>
+        </button>
+      </div>
+
+      <!-- SUB-TAB 1: 今日新字 -->
+      <div id="toeicTabLearn" style="display:flex;flex-direction:column;gap:14px;">
+        <section id="toeicLearnCard" class="card toeic-stage"></section>
+
+        <section class="card" style="padding:12px 14px;">
+          <div class="row wrap" style="justify-content:space-between;">
+            <div>
+              <strong id="toeicLearnHeader" style="font-size:13.5px;">每日簽到領取 10 字</strong>
+              <span id="toeicLearnSub" class="hint-line" style="margin-left:6px;"></span>
+            </div>
+            <div class="row wrap" style="gap:10px;">
+              <label class="toggle-row" style="font-size:12.5px;">
+                <input type="checkbox" id="toeicAutoPlayChk" checked />
+                <span>換題自動播音</span>
+              </label>
+              <button type="button" id="btnToeicToggleLog" class="btn-ghost btn-xs">簽到紀錄</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="toeicCheckInPanel" class="card" style="display:none;gap:8px;">
+          <div class="card-title">
+            <span>歷史簽到與單字領取明細</span>
+            <span class="badge gray">跳天不漏字</span>
+          </div>
+          <div id="toeicCheckInList" style="max-height:260px;overflow-y:auto;"></div>
+        </section>
+      </div>
+
+      <!-- SUB-TAB 2: 隔天測驗與錯題 -->
+      <div id="toeicTabQuiz" style="display:none;flex-direction:column;gap:14px;">
+        <section class="card" style="padding:12px 14px;">
+          <div class="row wrap" style="justify-content:space-between;">
+            <div class="seg-tabs two-col" style="min-width:190px;">
+              <button type="button" id="toeicModeMeaningBtn" class="seg-tab active">聽音選義</button>
+              <button type="button" id="toeicModeSpellingBtn" class="seg-tab">聽音拼字</button>
+            </div>
+            <div class="row wrap" style="gap:6px;">
+              <button type="button" id="btnToeicReshuffle" class="btn-ghost btn-xs">重新穿插</button>
+              <button type="button" id="btnToeicSimQuiz" class="btn-orange-soft btn-xs">立即模擬測驗</button>
+            </div>
+          </div>
+        </section>
+        <section id="toeicQuizCard" class="card toeic-stage"></section>
+      </div>
+
+      <!-- SUB-TAB 3: 929 字總覽與錯題本 -->
+      <div id="toeicTabLibrary" style="display:none;flex-direction:column;gap:12px;">
+        <section class="card" style="gap:10px;padding:13px 14px;">
+          <div class="filter-wrap" id="toeicLibFilters">
+            <button type="button" class="filter-chip active" data-lfilter="all">全部 929</button>
+            <button type="button" class="filter-chip" data-lfilter="wrong">錯題 / 不熟</button>
+            <button type="button" class="filter-chip" data-lfilter="learning">學習中</button>
+            <button type="button" class="filter-chip" data-lfilter="mastered">已精熟</button>
+          </div>
+          <div class="row wrap">
+            <select id="toeicLetterFilter" style="width:auto;min-width:130px;font-size:13px;padding:8px 10px;"></select>
+            <input id="toeicLibSearch" type="search" class="grow" placeholder="搜尋單字或中文…" style="font-size:13.5px;padding:8px 12px;" />
+          </div>
+          <div class="row wrap" style="justify-content:space-between;">
+            <label class="toggle-row" style="font-size:12.5px;">
+              <input type="checkbox" id="toeicBlindListChk" />
+              <span>隱藏拼字與中文（純聽力清單）</span>
+            </label>
+            <div class="row" style="gap:8px;">
+              <span id="toeicLibCountLabel" class="hint-line"></span>
+              <button type="button" id="btnToeicCsv" class="btn-emerald-soft btn-xs">匯出 CSV</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="padding:0;overflow:hidden;">
+          <div id="toeicLibList" class="toeic-lib-list" style="max-height:62vh;overflow-y:auto;"></div>
+        </section>
+      </div>
+
+      <!-- 4格統計列 -->
+      <section class="stats-strip-4">
+        <div class="stat-tile">
+          <span class="stat-label">目前進度</span>
+          <span id="toeicStatDay" class="stat-num">簽到 0 天</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">已學單字 / 929</span>
+          <span id="toeicStatLearned" class="stat-num blue">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">錯題待加強</span>
+          <span id="toeicStatWrong" class="stat-num orange">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">已精熟</span>
+          <span id="toeicStatMastered" class="stat-num emerald">0</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: 影片庫首頁「看影片學聽力」              -->
+    <!-- ========================================== -->
+    <main id="viewHome" class="view">
       <header class="home-header">
         <div class="brand-lockup">
-          <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M5 17C8.5 17 9.5 10 13 10C16.5 10 17.5 19.5 21 19.5C24 19.5 25 12.5 27.5 12.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M5 21.5C8.5 21.5 9.8 14.8 13.2 14.8C16.6 14.8 17.8 23 21.2 23C24 23 25.2 16.8 27.5 16.8" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="13" cy="6.2" r="1.9" fill="#fde047"/>
-            </svg>
-          </div>
+          <button type="button" id="videoBackHubBtn" class="btn-ghost btn-sm">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            航廈
+          </button>
           <div style="min-width:0;">
             <h1>看影片學聽力</h1>
-            <p class="home-sub">先音後形・音調疊圖跟讀與雲端同步</p>
+            <p class="home-sub">先音後形・盲聽聽寫 × 語調跟讀</p>
           </div>
         </div>
         <div class="nav-actions">
@@ -1828,65 +541,123 @@
             <a id="openYtExternal" class="yt-ext-link" href="#" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
           </div>
 
-          <div class="action-grid-3">
+          <!-- 單排四鍵播放控制（大圖示＋小字體：播放/繼續、暫停、停止、單句循環） -->
+          <div class="action-grid-4">
             <button type="button" id="playOnceBtn" class="btn-blue">
-              <svg class="ico ico-sm ico-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              播放原音 A
+              <svg class="ico ico-lg ico-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span id="playOnceLabel">播放</span>
+            </button>
+            <button type="button" id="pauseYtBtn" class="btn-ghost">
+              <svg class="ico ico-lg ico-fill" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <span>暫停</span>
+            </button>
+            <button type="button" id="stopAllBtn" class="btn-ghost">
+              <svg class="ico ico-lg ico-fill" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              <span>停止</span>
             </button>
             <button type="button" id="loopBtn" class="btn-blue-soft">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-              單句循環
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              <span>單句循環</span>
             </button>
-            <button type="button" id="stopAllBtn" class="btn-ghost">停止</button>
           </div>
 
-          <div class="speed-row">
-            <span style="font-size:13px;font-weight:700;color:var(--muted);">原音語速</span>
-            <div class="speed-group" id="ytSpeedGroup">
-              <button type="button" data-speed="0.5">0.5x</button>
-              <button type="button" data-speed="0.75">0.75x</button>
-              <button type="button" class="btn-active" data-speed="1">1.0x</button>
-              <button type="button" data-speed="1.25">1.25x</button>
+          <!-- 並排：播放速度滑桿（0.25x ~ 1.25x）＋ 微調起訖秒數（毫秒） -->
+          <div class="speed-time-row">
+            <div class="speed-panel">
+              <div class="speed-compact-head">
+                <span class="speed-panel-label">播放速度</span>
+                <span id="ytSpeedReadout" class="speed-readout">1.00x</span>
+              </div>
+              <div class="speed-compact-row">
+                <button type="button" id="ytSpeedMinusBtn" class="speed-step-btn" aria-label="減少 0.25 倍速">−</button>
+                <div class="speed-range-wrap">
+                  <input type="range" id="ytSpeedSlider" class="speed-slider" min="0.25" max="1.25" step="0.25" value="1" aria-label="播放速度滑桿" />
+                  <div class="speed-ticks">
+                    <span>0.25</span><span>0.75</span><span>1.25</span>
+                  </div>
+                </div>
+                <button type="button" id="ytSpeedPlusBtn" class="speed-step-btn" aria-label="增加 0.25 倍速">＋</button>
+              </div>
             </div>
+
+            <button type="button" id="timeToggleBtn" class="time-toggle-card" aria-expanded="false">
+              <span class="time-toggle-head">
+                <span>微調起訖秒數</span>
+                <span id="timeToggleCaret">展開 ▾</span>
+              </span>
+              <span id="timeRangeBadge" class="time-toggle-range">0:34.000 – 0:39.000</span>
+            </button>
           </div>
 
-          <!-- 收合式時間微調抽屜（畫面更清爽，點開即調） -->
-          <details class="time-drawer" id="timeDrawer">
-            <summary>
-              <span class="row" style="gap:6px;">
-                <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                <span>微調起訖秒數</span>
-                <span id="timeRangeBadge" class="badge blue">0:34 – 0:39</span>
-              </span>
-              <span class="drawer-caret" style="font-size:12px;color:var(--muted);"></span>
-            </summary>
-            <div class="time-grid">
+          <!-- 全寬展開式毫秒微調面板 -->
+          <div id="timeEditorPanel" class="time-editor-panel">
+            <div class="time-grid" style="margin-top:0;">
               <div class="time-box">
                 <div class="time-label">
                   <span>起點 Start</span>
-                  <span id="startSecLabel">0.0s</span>
+                  <span id="startSecLabel">34.000s</span>
                 </div>
-                <input id="startInput" class="time-input" type="text" value="0:34" aria-label="起點時間" />
+                <input id="startInput" class="time-input" type="text" value="0:34.000" aria-label="起點時間（毫秒）" />
                 <div class="nudge-row">
                   <button type="button" class="btn-ghost" data-nudge="start:-0.5">-0.5</button>
+                  <button type="button" class="btn-ghost" data-nudge="start:-0.1">-0.1</button>
+                  <button type="button" class="btn-ghost" data-nudge="start:0.1">+0.1</button>
                   <button type="button" class="btn-ghost" data-nudge="start:0.5">+0.5</button>
-                  <button type="button" id="setStartNowBtn" class="btn-blue-soft">抓目前</button>
                 </div>
+                <button type="button" id="setStartNowBtn" class="btn-blue-soft btn-xs" style="width:100%;">抓目前（毫秒）</button>
               </div>
               <div class="time-box">
                 <div class="time-label">
                   <span>終點 End</span>
-                  <span id="endSecLabel">0.0s</span>
+                  <span id="endSecLabel">39.000s</span>
                 </div>
-                <input id="endInput" class="time-input" type="text" value="0:39" aria-label="終點時間" />
+                <input id="endInput" class="time-input" type="text" value="0:39.000" aria-label="終點時間（毫秒）" />
                 <div class="nudge-row">
                   <button type="button" class="btn-ghost" data-nudge="end:-0.5">-0.5</button>
+                  <button type="button" class="btn-ghost" data-nudge="end:-0.1">-0.1</button>
+                  <button type="button" class="btn-ghost" data-nudge="end:0.1">+0.1</button>
                   <button type="button" class="btn-ghost" data-nudge="end:0.5">+0.5</button>
-                  <button type="button" id="setEndNowBtn" class="btn-blue-soft">抓目前</button>
                 </div>
+                <button type="button" id="setEndNowBtn" class="btn-blue-soft btn-xs" style="width:100%;">抓目前（毫秒）</button>
               </div>
             </div>
-          </details>
+            <button type="button" id="createClipFromRangeBtn" class="btn-emerald-soft btn-sm" style="width:100%;margin-top:10px;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              用此時間區間另存新片段（支援 AI 一鍵生成聽寫／連音／C 學習重點）
+            </button>
+          </div>
+
+          <!-- 盲聽聽寫練習（位於原文與連音筆記上方） -->
+          <div class="dictation-box">
+            <div class="card-title">
+              <span class="row" style="gap:7px;">
+                <svg class="ico ico-sm" style="color:var(--ref-blue);" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>盲聽聽寫</span>
+              </span>
+              <span id="dictationPctBadge" class="badge gray">尚未作答</span>
+            </div>
+
+            <div class="dictation-progress-wrap">
+              <div class="dictation-track">
+                <div id="dictationProgressBar" class="dictation-bar"></div>
+              </div>
+              <span id="dictationPctNum" class="dictation-pct-num">0%</span>
+            </div>
+
+            <textarea id="dictationInput" class="dictation-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="邊盲聽原音 A，邊打下你聽到的英文（忽略大小寫與標點，支援 gonna / wanna / 'cause；Ctrl+Space 可重播原音）…"></textarea>
+
+            <div class="dictation-actions">
+              <div class="row wrap" style="gap:6px;">
+                <button type="button" id="dictationCheckBtn" class="btn-blue btn-sm">對答案</button>
+                <button type="button" id="dictationHintBtn" class="btn-blue-soft btn-sm">提示一字</button>
+                <button type="button" id="dictationClearBtn" class="btn-ghost btn-sm">清空</button>
+              </div>
+              <span id="dictationBestLabel" class="hint-line" style="font-weight:700;"></span>
+            </div>
+
+            <div id="dictationChips" class="dictation-chips" aria-live="polite"></div>
+            <div id="dictationSummary" class="dictation-meta"></div>
+          </div>
 
           <!-- 原文與連音筆記 -->
           <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
@@ -1924,14 +695,14 @@
           </div>
         </section>
 
-        <!-- RIGHT COLUMN: B｜跟讀錄音與平滑雙軌頻率疊圖比對 -->
+        <!-- RIGHT COLUMN: B｜跟讀錄音與即時語調分析 -->
         <section class="card">
           <div class="card-title">
             <span class="card-title-left">
               <span class="section-pill b">B</span>
-              <span>跟讀錄音與音調疊圖</span>
+              <span>跟讀錄音與語調分析</span>
             </span>
-            <span id="compareModeBadge" class="badge purple">參考示意＋實測</span>
+            <span id="compareModeBadge" class="badge orange">錄音實測</span>
           </div>
 
           <div class="rec-panel">
@@ -1951,47 +722,31 @@
             </label>
           </div>
 
-          <!-- 升級真實雙軌：匯入或錄製範本音 A -->
-          <div class="ref-bar">
-            <div class="ref-bar-top">
-              <span id="refStatusText">藍虛線為「語調重音示意」（可匯入原音檔或請家教錄範本升級真實疊圖）</span>
-              <span id="refDurBadge" class="badge blue" style="display:none;"></span>
-            </div>
-            <div class="ref-bar-actions">
-              <button type="button" id="importRefBtn" class="btn-blue-soft btn-xs">匯入原音檔 A（真實疊圖）</button>
-              <button type="button" id="recordRefBtn" class="btn-blue-soft btn-xs">錄製範本 A（家教示範）</button>
-              <button type="button" id="playRefLocalBtn" class="btn-ghost btn-xs" style="display:none;">▶ 播放範本 A</button>
-              <button type="button" id="removeRefBtn" class="btn-ghost btn-xs" style="display:none;color:var(--rose);">移除 A</button>
-              <input type="file" id="importRefInput" class="hidden-input" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg" />
-            </div>
+          <!-- 兩種實用檢視模式切換 -->
+          <div class="seg-tabs two-col" id="vizTabs">
+            <button type="button" class="seg-tab active" data-viz="pitch">音調起伏曲線</button>
+            <button type="button" class="seg-tab" data-viz="energy">重音強弱波形</button>
           </div>
 
-          <!-- 三種檢視模式切換 -->
-          <div class="seg-tabs" id="vizTabs">
-            <button type="button" class="seg-tab active" data-viz="pitch">音調＋重音疊圖</button>
-            <button type="button" class="seg-tab" data-viz="energy">重音強弱疊圖</button>
-            <button type="button" class="seg-tab" data-viz="spec">上下頻率熱圖</button>
-          </div>
-
-          <!-- 圖例與對齊設定 -->
+          <!-- 圖例與顯示設定 -->
           <div class="legend-bar">
             <div class="legend-items">
               <span class="legend-dot">
-                <span id="refSwatch" class="swatch ref dashed"></span>
-                <span id="refLegendText">原音 A（示意）</span>
+                <span class="swatch ref"></span>
+                <span>原音 A（參考曲線）</span>
               </span>
               <span class="legend-dot">
                 <span class="swatch user"></span>
-                <span>你的錄音 B</span>
+                <span>你的錄音 B（實測曲線）</span>
               </span>
             </div>
             <div class="opt-pills" id="pitchOpts">
-              <button type="button" id="optAlignRange" class="pill-toggle on">對齊音域</button>
-              <button type="button" id="optNormalizeTime" class="pill-toggle on">拉齊長度</button>
+              <button type="button" id="optAlignRange" class="pill-toggle on">相對音域</button>
+              <button type="button" id="optNormalizeTime" class="pill-toggle on">滿版顯示</button>
             </div>
           </div>
 
-          <!-- 疊圖主畫布 -->
+          <!-- 錄音實測主畫布 -->
           <div class="overlay-stage">
             <div id="scrubTooltip" class="scrub-tooltip"></div>
             <canvas id="overlayCanvas"></canvas>
@@ -2018,7 +773,7 @@
           </div>
 
           <div id="diagSummary" class="diag-summary-line">
-            按下「開始錄音」跟著唸一遍，系統會以平滑曲線呈現你的語調、重音與連音落差！
+            按下「開始錄音」跟著唸一遍，系統會即時分析你的語速、音調起伏與連音停頓！
           </div>
 
           <!-- 播放比對按鈕 -->
@@ -2034,12 +789,12 @@
             <div class="row" style="gap:8px;">
               <span style="font-size:12px;font-weight:700;color:var(--muted);">回放語速</span>
               <div class="speed-group" id="recSpeedGroup">
+                <button type="button" data-rspeed="0.5">0.5x</button>
                 <button type="button" data-rspeed="0.75">0.75x</button>
                 <button type="button" class="btn-active" data-rspeed="1">1.0x</button>
               </div>
             </div>
             <div class="row" style="gap:6px;">
-              <button type="button" id="stereoMixBtn" class="btn-ghost btn-xs" disabled title="需有範本 A 與錄音 B，建議戴耳機">雙耳疊聽 A+B</button>
               <button type="button" id="shareRecBtn" class="btn-ghost btn-xs" disabled>分享 / 存檔</button>
             </div>
           </div>
@@ -2048,14 +803,14 @@
 
           <details>
             <summary>
-              <span>怎麼一眼看懂這張疊圖？（3 秒學會）</span>
+              <span>怎麼一眼看懂綠線與橘線？（3 秒學會）</span>
               <span>▾</span>
             </summary>
             <ul class="guide-list">
-              <li><strong>看高低（音調）：</strong>線越靠上代表音調越高（重音字、疑問句尾上揚）；橘線貼著藍線起伏最自然。</li>
-              <li><strong>看粗細／山峰（重音）：</strong>切到「重音強弱疊圖」，橘峰高過藍峰代表虛詞唸太重；重音字則要跟藍峰一樣高。</li>
-              <li><strong>看斷點（連音）：</strong>已自動橋接正常子音的極短氣音（≤0.15 秒）；圖上只有在「真的停頓換氣」時才會斷開並標出橘色虛線，與下方「連音流暢」卡片完全一致。</li>
-              <li><strong>手指滑動檢查：</strong>在圖上左右滑動，右上角會即時顯示原音與你的半音落差！</li>
+              <li><strong>看高低（音調起伏）：</strong>綠線是原音的重音語調起伏，橘線是你的實測錄音；只要橘線在關鍵重音處跟著綠線一起往上拉、句尾一起下降，聽起來就很道地！</li>
+              <li><strong>看山峰（重音強弱）：</strong>切到「重音強弱波形」，對照綠／橘兩條山峰高度，重音字山峰要明顯，虛詞（the / to / of）壓低帶過。</li>
+              <li><strong>看斷點（連音流暢）：</strong>系統已自動橋接正常子音的極短氣音（≤0.15 秒）；圖上標出「停頓」虛線的位置代表真的中斷換氣，可以試著一口氣連唸過去。</li>
+              <li><strong>用耳朵驗收：</strong>搭配下方 <strong>0.5x / 0.75x 回放語速</strong> 與 <strong>A → B 連續比對</strong>，最容易聽出自己跟原音的細節落差！</li>
             </ul>
           </details>
         </section>
@@ -2121,8 +876,99 @@
     </p>
   </div>
 
+  <!-- 懸浮毛玻璃底部導覽列（Spotify × Netflix 風格） -->
+  <nav class="bottom-dock-wrap" aria-label="主要導覽">
+    <div class="bottom-dock" id="bottomDock">
+      <button type="button" class="dock-btn active" data-dock="hub">
+        <svg class="ico" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>首頁</span>
+      </button>
+      <button type="button" class="dock-btn" data-dock="toeic">
+        <span id="dockToeicDot" class="dock-dot"></span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>多益單字</span>
+      </button>
+      <button type="button" class="dock-btn" data-dock="home">
+        <svg class="ico" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon class="ico-fill" points="10 9 15 12 10 15 10 9"/></svg>
+        <span>影片聽力</span>
+      </button>
+      <button type="button" class="dock-btn" data-dock="settings">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>設定</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Toast 通知容器 -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 0: 多益單字例句與 YouTube 原音彈窗        -->
+  <!-- ========================================== -->
+  <div id="toeicExampleModal" class="modal-backdrop">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="badge">例句與原音</span>
+          <h2 id="exModalWord" style="margin-top:4px;"></h2>
+          <p id="exModalZh" class="hint-line" style="color:var(--brand);font-weight:700;font-size:14px;"></p>
+        </div>
+        <button type="button" id="btnCloseExampleTop" class="btn-ghost btn-icon" aria-label="關閉">✕</button>
+      </div>
+
+      <div id="exYtSection" style="display:none;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0a0a0c;">
+        <div style="width:100%;aspect-ratio:16/9;max-height:200px;position:relative;">
+          <div id="exYtPlayer" style="position:absolute;inset:0;width:100%;height:100%;"></div>
+        </div>
+        <div class="row" style="justify-content:space-between;padding:8px 10px;background:#16161c;color:#fff;font-size:12px;">
+          <span id="exYtSource" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">YouTube 真人原音</span>
+          <div class="row" style="gap:6px;flex-shrink:0;">
+            <button type="button" id="btnExYtPlay" class="btn-brand btn-xs">▶ 播放片段</button>
+            <button type="button" id="btnExYtReplay" class="btn-ghost btn-xs">↺</button>
+          </div>
+        </div>
+        <div style="height:4px;background:rgba(255,255,255,0.12);"><div id="exYtProgress" style="height:100%;width:0%;background:var(--brand-bright);transition:width 0.12s;"></div></div>
+      </div>
+
+      <div class="speed-panel">
+        <div class="speed-compact-head">
+          <span class="speed-panel-label">例句播放語速</span>
+          <span id="exSpeedLabel" class="speed-readout">1.0x</span>
+        </div>
+        <input id="exSpeedSlider" class="speed-slider" type="range" min="0" max="4" step="1" value="3" />
+        <div class="speed-ticks"><span>0.25x</span><span>0.5x</span><span>0.75x</span><span>1.0x</span><span>1.25x</span></div>
+      </div>
+
+      <div class="card" style="background:var(--card-soft);padding:14px;gap:10px;box-shadow:none;">
+        <div class="row wrap" style="justify-content:space-between;">
+          <span id="exBadgeLabel" class="hint-line" style="font-weight:700;">TOEIC 實戰例句</span>
+          <div class="row" style="gap:6px;">
+            <button type="button" id="btnToggleExEn" class="btn-ghost btn-xs">ENG</button>
+            <button type="button" id="btnToggleExZh" class="btn-ghost btn-xs">中文</button>
+            <button type="button" id="btnExPlayTts" class="btn-blue-soft btn-xs">
+              <span id="exPlayTtsLabel">播放例句朗讀</span>
+            </button>
+          </div>
+        </div>
+        <p id="exBlindHint" class="hint-line" style="text-align:center;padding:8px 0;">🎧 先盲聽發音，再點上方「ENG」或「中文」對照</p>
+        <p id="exEnText" style="display:none;margin:0;font-size:15.5px;font-weight:700;line-height:1.6;"></p>
+        <p id="exZhText" style="display:none;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55;"></p>
+      </div>
+
+      <div class="row" style="justify-content:space-between;font-size:12px;">
+        <span class="hint-line">更多母語者原音：</span>
+        <div class="row" style="gap:12px;">
+          <a id="exLinkYouGlish" href="#" target="_blank" rel="noopener noreferrer" class="yt-ext-link">YouGlish ↗</a>
+          <a id="exLinkYouTube" href="#" target="_blank" rel="noopener noreferrer" class="yt-ext-link">YouTube 搜尋 ↗</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <button type="button" id="btnExBack" class="btn-ghost grow">← 返回</button>
+        <button type="button" id="btnExNext" class="btn-brand grow">下一題 →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================== -->
   <!-- MODAL 1: 雲端同步設定（GitHub Private Gist）  -->
@@ -2130,23 +976,38 @@
   <div id="cloudModal" class="modal-backdrop">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
       <div class="modal-head">
-        <h2 id="cloudModalTitle">跨裝置雲端同步（GitHub Gist）</h2>
+        <h2 id="cloudModalTitle">航廈設定與雲端同步</h2>
         <button type="button" id="closeCloudXBtn" class="btn-ghost btn-icon" aria-label="關閉">✕</button>
       </div>
+
+      <!-- 機長稱呼與深淺色主題 -->
+      <div class="step-box" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>外觀風格</strong>
+          <div class="seg-tabs two-col" style="min-width:168px;">
+            <button type="button" id="setThemeDarkBtn" class="seg-tab active">深色黑曜石</button>
+            <button type="button" id="setThemeLightBtn" class="seg-tab">淺色白瓷</button>
+          </div>
+        </div>
+        <div class="row">
+          <input id="captainNameInput" type="text" maxlength="20" placeholder="機長稱呼（預設：Tyler 機長）" />
+          <button type="button" id="saveCaptainNameBtn" class="btn-brand btn-sm" style="flex-shrink:0;">更新稱呼</button>
+        </div>
+      </div>
+
       <div class="step-box">
-        <strong>免費、私密、跟 GitHub 同帳號（設定一次就自動同步）：</strong><br />
-        1. 登入 GitHub → <code>Settings → Developer settings → Personal access tokens → Tokens (classic)</code><br />
-        2. 點 <strong>Generate new token (classic)</strong>，只勾選 <strong><code>gist</code></strong> 一項權限，產生後複製 <code>ghp_...</code> 金鑰。<br />
-        3. 貼在下方按「<strong>儲存並立即同步</strong>」；首次會自動建立私人 Gist 並給你一組 <strong>Gist ID</strong>。換到電腦或另一支手機時，貼上「同步碼」就能無痛接續進度！
+        <strong>跨裝置雲端同步（GitHub Private Gist・同時備份多益單字＋影片進度）：</strong><br />
+        1. 登入 GitHub → <code>Settings → Developer settings → Tokens (classic)</code><br />
+        2. 只勾選 <strong><code>gist</code></strong> 權限產生 <code>ghp_...</code> 金鑰貼在下方，按「<strong>儲存並立即同步</strong>」。
       </div>
 
       <input id="ghTokenInput" type="password" placeholder="貼上 GitHub Token（ghp_... 僅需 gist 權限）" autocomplete="off" />
       <input id="ghGistIdInput" type="text" placeholder="Gist ID（首次使用留空，系統會自動建立私人備份）" />
 
-      <div id="cloudModalMsg" class="hint-line" style="color:var(--ref-blue);font-weight:600;"></div>
+      <div id="cloudModalMsg" class="hint-line" style="color:var(--brand);font-weight:600;"></div>
 
       <div class="row">
-        <button type="button" id="saveCloudBtn" class="btn-blue grow">儲存並立即同步</button>
+        <button type="button" id="saveCloudBtn" class="btn-brand grow">儲存並立即同步</button>
         <button type="button" id="copySyncCodeBtn" class="btn-ghost btn-sm" title="複製設定碼到其他裝置貼上">複製同步碼</button>
       </div>
 
@@ -2158,8 +1019,19 @@
         </div>
       </details>
 
+      <details>
+        <summary><span>多益單字工具（模擬隔天複習 / 匯出 / 重置）</span><span>▾</span></summary>
+        <div class="form-stack">
+          <div class="row wrap">
+            <button type="button" id="btnSetToeicNextDay" class="btn-blue-soft btn-sm grow">模擬時間 +1 天（測驗隔天複習）</button>
+            <button type="button" id="btnSetToeicCsv" class="btn-ghost btn-sm">下載多益 CSV</button>
+          </div>
+          <button type="button" id="btnSetToeicReset" class="btn-ghost btn-sm" style="color:var(--rose);">清除多益單字本機進度</button>
+        </div>
+      </details>
+
       <div class="row" style="margin-top:4px;">
-        <button type="button" id="disconnectCloudBtn" class="btn-ghost btn-sm" style="color:var(--rose);">解除此裝置雲端連結</button>
+        <button type="button" id="disconnectCloudBtn" class="btn-ghost btn-sm" style="color:var(--rose);">解除雲端連結</button>
         <button type="button" id="closeCloudBtn" class="btn-ghost grow">關閉</button>
       </div>
     </div>
@@ -2196,14 +1068,14 @@
 
       <div id="avPanelApi" class="modal-tab-panel">
         <div class="step-box">
-          <strong>選配全自動模式：</strong>貼入自己的 Gemini API Key（只存在你的瀏覽器，絕不會公開到 GitHub）與影片字幕／逐字稿，點一下直接幫你挑句、標重音連音並建資料夾！
+          <strong>全自動看片產句（免貼字幕）：</strong>貼上 YouTube 網址與 Gemini API Key，AI 會直接觀看影片並自動挑出高頻連音句、標註重音與旅美家教重點！（金鑰只存本機瀏覽器／私人 Gist，絕不公開）
         </div>
-        <input id="geminiKeyInput" type="password" placeholder="Gemini API Key（AIza...，會記在此瀏覽器）" autocomplete="off" />
+        <input id="geminiKeyInput" type="password" placeholder="Gemini API Key（AIza... 或 AQ....，會記在此瀏覽器）" autocomplete="off" />
         <input id="apiVideoUrlInput" type="url" inputmode="url" placeholder="YouTube 網址或影片 ID" />
         <input id="apiVideoTitleInput" type="text" placeholder="資料夾標題（選填）" />
-        <textarea id="apiTranscriptInput" style="min-height:105px;font-size:13px;" placeholder="貼上這部影片的字幕／逐字稿（含時間戳如 [01:20] 更準確）"></textarea>
-        <div id="apiGenStatus" class="hint-line" style="color:var(--ref-blue);font-weight:600;"></div>
-        <button type="button" id="runGeminiGenBtn" class="btn-blue">呼叫 AI 自動挑句並建資料夾</button>
+        <textarea id="apiTranscriptInput" style="min-height:86px;font-size:13px;" placeholder="選填：不需貼字幕！留空由 AI 直接看影片生成（若有自訂備註或想鎖定特定段落再填）"></textarea>
+        <div id="apiGenStatus" class="hint-line" style="color:var(--brand);font-weight:600;"></div>
+        <button type="button" id="runGeminiGenBtn" class="btn-brand">讓 AI 直接看影片並建資料夾</button>
       </div>
 
       <div id="avPanelManual" class="modal-tab-panel">
@@ -2219,35 +1091,73 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL 3: 新增單一複習片段                     -->
+  <!-- MODAL 3: 新增單一複習片段（支援 AI 一鍵生成）   -->
   <!-- ========================================== -->
   <div id="addClipModal" class="modal-backdrop">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="addClipTitle">
       <div class="modal-head">
-        <h2 id="addClipTitle">新增複習片段</h2>
+        <h2 id="addClipTitle">新增自訂複習片段</h2>
         <button type="button" id="closeAddClipXBtn" class="btn-ghost btn-icon" aria-label="關閉">✕</button>
       </div>
+
       <div class="time-grid" style="margin-top:0;">
         <div class="time-box">
-          <div class="time-label"><span>起點（例 1:20）</span></div>
+          <div class="time-label"><span>起點（例 13:41）</span></div>
           <input id="newClipStart" class="time-input" type="text" value="0:10" />
         </div>
         <div class="time-box">
-          <div class="time-label"><span>終點（例 1:25）</span></div>
+          <div class="time-label"><span>終點（例 14:00）</span></div>
           <input id="newClipEnd" class="time-input" type="text" value="0:15" />
         </div>
       </div>
-      <input id="newClipCat" type="text" placeholder="分段／分類（例如：R1 冷知識、日常高頻）" />
-      <input id="newClipText" type="text" placeholder="英文原句" />
-      <input id="newClipZh" type="text" placeholder="中文意思" />
-      <textarea id="newClipNote" placeholder="連音／重音筆記（選填）"></textarea>
-      <div class="row" style="margin-top:4px;">
-        <button type="button" id="cancelAddClipBtn" class="btn-ghost grow">取消</button>
-        <button type="button" id="confirmAddClipBtn" class="btn-blue grow">加入清單</button>
+
+      <div class="seg-tabs" id="addClipTabs">
+        <button type="button" class="seg-tab active" data-actab="ai-paste">AI 一鍵生成</button>
+        <button type="button" class="seg-tab" data-actab="ai-api">內建 API 直出</button>
+        <button type="button" class="seg-tab" data-actab="manual">手動填寫</button>
       </div>
+
+      <!-- Tab 1: AI 一鍵匯入此區間（免 API Key） -->
+      <div id="acPanelPaste" class="modal-tab-panel active">
+        <div class="step-box">
+          <strong>輸入想練的起訖時間（如 13:41 – 14:00），3 步驟自動產生全功能：</strong><br />
+          ① 點下方「複製此區間提示詞」貼給 AI（Gemini 或聊天助手）<br />
+          ② AI 自動抓出原文、標註重音連音、寫中文與 C 學習重點並輸出 JSON<br />
+          ③ 把 JSON 貼回下方按「匯入」，<strong>聽寫評分、音調曲線與家教精解</strong>立刻全部就緒！
+        </div>
+        <input id="acHintText" type="text" placeholder="選填：可貼該區間字幕，或留空讓 AI 直接依網址與秒數分析" />
+        <button type="button" id="copyClipPromptBtn" class="btn-blue-soft btn-sm">複製此區間提示詞給 AI</button>
+        <textarea id="acPasteJsonInput" style="min-height:105px;font-size:13px;" placeholder='把 AI 產出的片段 JSON（{ "start": ..., "text": "...", "prosody": "...", "coach": {...} }）貼在這裡'></textarea>
+        <button type="button" id="importClipJsonBtn" class="btn-emerald">一鍵加入片段並開啟練習</button>
+      </div>
+
+      <!-- Tab 2: 內建 Gemini API 直接看片直出（免貼字幕） -->
+      <div id="acPanelApi" class="modal-tab-panel">
+        <div class="step-box">
+          <strong>免貼字幕・AI 直接看影片指定區間：</strong>填好上方起訖時間（如 <code>13:41</code> 到 <code>14:00</code>），直接按下方按鈕，Gemini 會自己去聽這段 YouTube 原音並自動產出完整英文逐字稿、重音連音、聽寫基準、音調曲線與 C 學習重點！
+        </div>
+        <input id="acGeminiKeyInput" type="password" placeholder="Gemini API Key（AIza... 或 AQ....，會自動記憶在本機）" autocomplete="off" />
+        <textarea id="acApiSourceInput" style="min-height:72px;font-size:13px;" placeholder="選填備註（不用貼字幕！留空即可，AI 會自己看影片這段區間產出；若有特殊要求如「拆成兩句」才需填寫）"></textarea>
+        <div id="acApiStatus" class="hint-line" style="color:var(--brand);font-weight:600;"></div>
+        <button type="button" id="runClipGeminiBtn" class="btn-brand">AI 直接聽這段影片並產出學習片段</button>
+      </div>
+
+      <!-- Tab 3: 手動填寫 -->
+      <div id="acPanelManual" class="modal-tab-panel">
+        <p class="hint-line">手動填寫英文原句後，系統也會自動產生<strong>盲聽聽寫測驗</strong>與<strong>音調參考藍線</strong>。</p>
+        <input id="newClipCat" type="text" placeholder="分段／分類（例如：加碼＆收尾、日常高頻）" />
+        <input id="newClipText" type="text" placeholder="英文原句（必填，供聽寫評分比對）" />
+        <input id="newClipProsody" type="text" placeholder="選填：重音/連音標記（**大寫**重音，‿ 連音）" />
+        <input id="newClipZh" type="text" placeholder="中文意思" />
+        <textarea id="newClipNote" placeholder="連音／重音筆記（選填）"></textarea>
+        <button type="button" id="confirmAddClipBtn" class="btn-blue">加入清單並開始練習</button>
+      </div>
+
+      <button type="button" id="cancelAddClipBtn" class="btn-ghost" style="margin-top:2px;">取消</button>
     </div>
   </div>
 
+  <script src="./toeic.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2258,21 +1168,23 @@
       const CLOUD_CFG_KEY = 'yt_shadowing_cloud_cfg_v1';
       const GEMINI_KEY_STORAGE = 'yt_shadowing_gemini_key_v1';
       const THEME_STORAGE = 'yt_shadowing_theme_v1';
+      const CAPTAIN_NAME_KEY = 'tyler_captain_name_v1';
       const LAST_CLIP_KEY = 'yt_shadowing_last_clip_v1';
+      const DICTATION_DRAFT_KEY = 'yt_shadowing_dictation_drafts_v1';
       const IDB_NAME = 'yt_shadowing_media_v2';
       const IDB_STORE = 'blobs';
 
       const DEFAULT_LIBRARY = {
-        "version": 4,
-        "updatedAt": 1735540000000,
+        "version": 5,
+        "updatedAt": 1735600000000,
         "videos": [
           {
             "id": "vid-gq-avengers",
             "videoId": "cVbY5vGhJ7U",
             "title": "《復仇者聯盟：末日崛起》演員挑戰漫威問答！",
-            "channel": "GQ Taiwan｜全片 00:00–14:17 精選 20 句",
+            "channel": "GQ Taiwan｜全片 00:00–14:17 精選 21 句",
             "createdAt": 1735530000000,
-            "updatedAt": 1735540000000
+            "updatedAt": 1735600000000
           }
         ],
         "clips": [
@@ -2755,6 +1667,30 @@
               "drill": "長句最怕講到後面沒氣音調掉光，記得在 you guys 後面自然換一口氣，再穩穩把 ALL that MATters 推出來。"
             },
             "guide": [[0,0.40,0.44,1],[0.18,0.82,0.94,1],[0.32,0.34,0.10,0],[0.46,0.76,0.88,1],[0.60,0.72,0.84,1],[0.72,0.30,0.08,0],[0.84,0.84,0.96,1],[0.96,0.36,0.44,1]]
+          },
+          {
+            "id": "gq-21",
+            "videoId": "cVbY5vGhJ7U",
+            "round": "加碼挑戰",
+            "category": "高頻口語・完整段",
+            "start": 821,
+            "end": 840,
+            "updatedAt": 1735600000000,
+            "text": "I grew up a fan of these movies, so it's really... I think you guys should be flattered, because I grew up watching you guys, and it's pretty incredible that now we're in the same movie together. So this is a testament to you guys. And I beat Anthony Mackie, so that's really all that matters. How old are you? That's what matters? Okay, game on, bucko!",
+            "prosody": "I **GREW**‿up a **FAN**‿of these **MOV**ies, so it's **REAL**ly... I **THINK** you guys should be **FLAT**tered, 'cause I **GREW**‿up **WATCH**ing you guys, and it's **PRET**ty‿in**CRED**ible that **NOW** we're‿in the **SAME** **MOV**ie to**GETH**er. So **THIS**‿is a **TES**tament to **YOU** guys. And I **BEAT** Anthony **MACK**ie, so that's **REAL**ly **ALL** that **MAT**ters. How **OLD**‿are you? **THAT'S** what **MAT**ters? O**KAY**, **GAME**‿**ON**, **BUCK**o!",
+            "zh": "我從小就是這些電影的影迷，所以我真的…我覺得你們應該感到很榮幸，因為我是看著你們的電影長大的，現在竟然能一起演同一部電影，這真的很不可思議。這就是對你們最好的肯定。而且我打敗了安東尼·麥基，這才是最重要的！—「你到底幾歲啊？」—「重點是這個嗎？好啊小子，走著瞧！」",
+            "note": "grew up 連讀成 /ɡruː.wʌp/；fan of 弱化連成 /fæn.əv/；pretty incredible 的 tt 彈音並連讀為 /ˈprɪ.ɾi.ɪnˈkrɛd.ə.bəl/；we're in 縮讀成 /wɪr.ɪn/；testament to（對…的最佳證明）；句尾 Game on, bucko!（放馬過來／走著瞧，小子！）是超道地的美式幽默挑釁。",
+            "coach": {
+              "tier": "S",
+              "taiwanTip": "這 19 秒一口氣包辦四個台灣人最該升級的道地表達：① grew up + V-ing / 名詞（不要講成 grew up to watch）；② be flattered（被稱讚或肯定時優雅說受寵若驚）；③ a testament to...（美商簡報與感言超高級字：對…的最佳證明）；④ Game on!（生活與職場接受挑戰超帥金句）。",
+              "caution": "bucko（小子／老兄）帶有老派美式幽默與挑釁感，只適合平輩熟人互相開玩笑，對長輩或正式商業對象千萬別用。",
+              "alternatives": [
+                "This result is a testament to the team's hard work.（外商高階簡報必背：這成果是團隊努力的最佳證明）",
+                "Challenge accepted — game on!（輕鬆接受挑戰：接受挑戰，放馬過來！）"
+              ],
+              "drill": "這段較長，分三口氣跟讀：① GREW‿up a FAN‿of these MOVies → ② PRETty‿inCREDible that NOW we're‿in the SAME MOVie toGETHer → ③ GAME‿ON, BUCKo! 尾句俐落收尾。"
+            },
+            "guide": [[0,0.42,0.48,1],[0.08,0.78,0.90,1],[0.16,0.72,0.84,1],[0.24,0.82,0.92,1],[0.32,0.34,0.12,0],[0.40,0.76,0.88,1],[0.50,0.84,0.95,1],[0.60,0.68,0.82,1],[0.68,0.32,0.10,0],[0.76,0.80,0.92,1],[0.84,0.86,0.96,1],[0.91,0.74,0.88,1],[0.97,0.88,0.98,1]]
           }
         ],
         "progress": {}
@@ -2763,7 +1699,7 @@
       // --- State ---
       let library = loadLibrary();
       let cloudCfg = loadCloudCfg();
-      let currentView = 'home';
+      let currentView = 'hub';
       let activeVideoId = null;
       let activeClipId = null;
       let folderBlind = true;
@@ -2771,6 +1707,8 @@
       let folderSearch = '';
       let isBlind = true;
       let coachPeeked = false;
+      let dictationRevealed = false;
+      let dictationHintCount = 0;
 
       let vizMode = 'pitch';
       let alignRange = true;
@@ -2783,6 +1721,8 @@
       let ytSpeed = 1;
       let recSpeed = 1;
       let segmentMode = 'idle';
+      let pausedSegmentMode = 'idle';
+      let isYtPaused = false;
       let monitorTimer = null;
       let lastSeekTime = 0;
       let abTimeout = null;
@@ -2814,8 +1754,12 @@
       const envBadge = $('envBadge');
       const httpsWarn = $('httpsWarn');
       const openCloudBtn = $('openCloudBtn');
+      const hubCloudBtn = $('hubCloudBtn');
       const cloudSubLabel = $('cloudSubLabel');
       const themeToggleBtn = $('themeToggleBtn');
+      const hubThemeToggleBtn = $('hubThemeToggleBtn');
+      const viewHub = $('viewHub');
+      const viewToeic = $('viewToeic');
       const viewHome = $('viewHome');
       const viewFolder = $('viewFolder');
       const viewPractice = $('viewPractice');
@@ -2865,13 +1809,32 @@
       const endSecLabel = $('endSecLabel');
       const setStartNowBtn = $('setStartNowBtn');
       const setEndNowBtn = $('setEndNowBtn');
-      const ytSpeedGroup = $('ytSpeedGroup');
+      const createClipFromRangeBtn = $('createClipFromRangeBtn');
+      const timeToggleBtn = $('timeToggleBtn');
+      const timeToggleCaret = $('timeToggleCaret');
+      const timeEditorPanel = $('timeEditorPanel');
+      const ytSpeedSlider = $('ytSpeedSlider');
+      const ytSpeedReadout = $('ytSpeedReadout');
+      const ytSpeedMinusBtn = $('ytSpeedMinusBtn');
+      const ytSpeedPlusBtn = $('ytSpeedPlusBtn');
       const playOnceBtn = $('playOnceBtn');
+      const playOnceLabel = $('playOnceLabel');
       const loopBtn = $('loopBtn');
+      const pauseYtBtn = $('pauseYtBtn');
       const stopAllBtn = $('stopAllBtn');
 
       const toggleBlindBtn = $('toggleBlindBtn');
       const revealOverlayBtn = $('revealOverlayBtn');
+      const dictationPctBadge = $('dictationPctBadge');
+      const dictationProgressBar = $('dictationProgressBar');
+      const dictationPctNum = $('dictationPctNum');
+      const dictationInput = $('dictationInput');
+      const dictationCheckBtn = $('dictationCheckBtn');
+      const dictationHintBtn = $('dictationHintBtn');
+      const dictationClearBtn = $('dictationClearBtn');
+      const dictationBestLabel = $('dictationBestLabel');
+      const dictationChips = $('dictationChips');
+      const dictationSummary = $('dictationSummary');
       const scriptBox = $('scriptBox');
       const dispProsody = $('dispProsody');
       const dispZh = $('dispZh');
@@ -2889,17 +1852,8 @@
       const recTimer = $('recTimer');
       const meterFill = $('meterFill');
       const autoPauseYtChk = $('autoPauseYtChk');
-      const refStatusText = $('refStatusText');
-      const refDurBadge = $('refDurBadge');
-      const importRefBtn = $('importRefBtn');
-      const recordRefBtn = $('recordRefBtn');
-      const playRefLocalBtn = $('playRefLocalBtn');
-      const removeRefBtn = $('removeRefBtn');
-      const importRefInput = $('importRefInput');
 
       const vizTabs = $('vizTabs');
-      const refSwatch = $('refSwatch');
-      const refLegendText = $('refLegendText');
       const pitchOpts = $('pitchOpts');
       const optAlignRange = $('optAlignRange');
       const optNormalizeTime = $('optNormalizeTime');
@@ -2921,7 +1875,6 @@
       const playRecBtn = $('playRecBtn');
       const abCompareBtn = $('abCompareBtn');
       const recSpeedGroup = $('recSpeedGroup');
-      const stereoMixBtn = $('stereoMixBtn');
       const shareRecBtn = $('shareRecBtn');
       const myAudio = $('myAudio');
 
@@ -2943,32 +1896,52 @@
       const editCoachDrill = $('editCoachDrill');
       const saveCoachEditBtn = $('saveCoachEditBtn');
 
-      // --- Theme Engine ---
+      // --- Theme Engine (Default Dark Obsidian for Spotify × Netflix vibe, Light Porcelain 1-tap away) ---
       const SUN_ICON = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
       const MOON_ICON = '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 
       function applyTheme(theme) {
         const isDark = theme === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        themeToggleBtn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
-        themeToggleBtn.title = isDark ? '切換為淺色模式' : '切換為深色模式';
+        [themeToggleBtn, hubThemeToggleBtn].forEach(btn => {
+          if (!btn) return;
+          btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+          btn.title = isDark ? '切換為淺色白瓷模式' : '切換為深色黑曜石模式';
+        });
+        if ($('setThemeDarkBtn')) $('setThemeDarkBtn').classList.toggle('active', isDark);
+        if ($('setThemeLightBtn')) $('setThemeLightBtn').classList.toggle('active', !isDark);
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#2563eb');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0a0a0c' : '#f4f4f6');
         try { localStorage.setItem(THEME_STORAGE, isDark ? 'dark' : 'light'); } catch (e) {}
         if (currentView === 'practice') renderOverlay();
       }
       function initTheme() {
         let saved = '';
         try { saved = localStorage.getItem(THEME_STORAGE) || ''; } catch (e) {}
-        if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          saved = 'dark';
-        }
-        applyTheme(saved === 'dark' ? 'dark' : 'light');
+        applyTheme(saved === 'light' ? 'light' : 'dark');
       }
-      themeToggleBtn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      [themeToggleBtn, hubThemeToggleBtn].forEach(btn => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
       });
+      $('setThemeDarkBtn')?.addEventListener('click', () => applyTheme('dark'));
+      $('setThemeLightBtn')?.addEventListener('click', () => applyTheme('light'));
+
+      function getCaptainName() {
+        try { return localStorage.getItem(CAPTAIN_NAME_KEY) || 'Tyler 機長'; } catch (e) { return 'Tyler 機長'; }
+      }
+      function updateCaptainTexts() {
+        const name = getCaptainName();
+        const hr = new Date().getHours();
+        const greet = hr < 11 ? '早安' : (hr < 18 ? '午安' : '晚安');
+        if ($('hubGreetingTitle')) $('hubGreetingTitle').textContent = `${name}好！`;
+        if ($('hubGreetingSub')) $('hubGreetingSub').textContent = `${greet}，今日英語航程已就緒・多益單字 × 影片跟讀`;
+        if ($('hubShelfHeading')) $('hubShelfHeading').textContent = `${name}，請選擇今日訓練`;
+        if ($('captainNameInput')) $('captainNameInput').value = name;
+      }
 
       // --- Toast Notification ---
       function showToast(msg, type) {
@@ -2987,6 +1960,17 @@
       function backfillDefaultCoach(lib) {
         if (!lib || !Array.isArray(lib.clips)) return;
         const defMap = new Map(DEFAULT_LIBRARY.clips.map(c => [c.id, c]));
+        // Clean up any empty/old placeholder custom clip around 13:41 (821s) so official gq-21 sits cleanly at #21
+        lib.clips = lib.clips.filter(c => !(
+          c && c.videoId === 'cVbY5vGhJ7U' &&
+          typeof c.id === 'string' && c.id.startsWith('c-') &&
+          Math.abs((Number(c.start) || 0) - 821) <= 2 &&
+          (!c.text || c.text.trim().length < 45)
+        ));
+        const d21 = defMap.get('gq-21');
+        if (d21 && !lib.clips.some(c => c.id === 'gq-21') && lib.videos.some(v => v.videoId === 'cVbY5vGhJ7U')) {
+          lib.clips.push(JSON.parse(JSON.stringify(d21)));
+        }
         lib.clips.forEach(c => {
           const d = defMap.get(c.id);
           if (d && d.coach && !c.coach) c.coach = JSON.parse(JSON.stringify(d.coach));
@@ -3121,6 +2105,7 @@
             const merged = {
               practicedCount: Math.max(a.practicedCount || 0, b.practicedCount || 0),
               bestScore: Math.max(a.bestScore || 0, b.bestScore || 0),
+              bestDictation: Math.max(a.bestDictation || 0, b.bestDictation || 0),
               completed: bNewer ? !!b.completed : (aNewer ? !!a.completed : !!(a.completed || b.completed)),
               lastPracticedAt: Math.max(a.lastPracticedAt || 0, b.lastPracticedAt || 0),
               updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0)
@@ -3134,26 +2119,36 @@
         return changed;
       }
 
-      // --- GitHub Gist Cloud Sync Engine ---
+      // --- GitHub Gist Cloud Sync Engine (Syncs BOTH Video Listening + TOEIC 929!) ---
       function updateCloudUI(stateText, cls) {
         const cloudSvg = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>';
+        const applyBtns = (html, btnCls) => {
+          [openCloudBtn, hubCloudBtn].forEach(b => {
+            if (!b) return;
+            b.innerHTML = html;
+            b.className = 'cloud-btn ' + (btnCls || '');
+          });
+        };
         if (stateText) {
-          openCloudBtn.innerHTML = cloudSvg + '<span>' + escapeHtml(stateText) + '</span>';
-          openCloudBtn.className = 'cloud-btn ' + (cls || '');
+          applyBtns(cloudSvg + '<span>' + escapeHtml(stateText) + '</span>', cls);
           return;
         }
         if (cloudCfg.token && cloudCfg.gistId) {
           const t = cloudCfg.lastSync ? new Date(cloudCfg.lastSync).toTimeString().slice(0, 5) : '';
-          openCloudBtn.innerHTML = cloudSvg + '<span>' + (t ? `已同步 ${t}` : '雲端已連結') + '</span>';
-          openCloudBtn.className = 'cloud-btn synced';
-          cloudSubLabel.textContent = t ? `已同步 ${t}` : '私人 Gist 已連結';
-          cloudSubLabel.className = 'badge';
+          applyBtns(cloudSvg + '<span>' + (t ? `已同步 ${t}` : '雲端已連結') + '</span>', 'synced');
+          if (cloudSubLabel) { cloudSubLabel.textContent = t ? `已同步 ${t}` : '私人 Gist 已連結'; cloudSubLabel.className = 'badge'; }
         } else {
-          openCloudBtn.innerHTML = cloudSvg + '<span>雲端同步</span>';
-          openCloudBtn.className = 'cloud-btn';
-          cloudSubLabel.textContent = '尚未連結雲端';
-          cloudSubLabel.className = 'badge gray';
+          applyBtns(cloudSvg + '<span>雲端同步</span>', '');
+          if (cloudSubLabel) { cloudSubLabel.textContent = '尚未連結雲端'; cloudSubLabel.className = 'badge gray'; }
         }
+      }
+
+      function buildCloudPayload() {
+        const payload = JSON.parse(JSON.stringify(library));
+        if (window.ToeicModule && typeof window.ToeicModule.exportState === 'function') {
+          payload.toeic = window.ToeicModule.exportState();
+        }
+        return payload;
       }
 
       function scheduleAutoSync() {
@@ -3180,9 +2175,9 @@
               method: 'POST',
               headers,
               body: JSON.stringify({
-                description: '看影片學聽力｜個人跨裝置學習進度與影片清單（私人備份）',
+                description: 'Tyler 機長英語航廈｜多益單字＋影片聽力個人跨裝置備份（私人）',
                 public: false,
-                files: { [filename]: { content: JSON.stringify(library, null, 2) } }
+                files: { [filename]: { content: JSON.stringify(buildCloudPayload(), null, 2) } }
               })
             });
             if (!createRes.ok) throw new Error(`建立 Gist 失敗 (${createRes.status})：請確認 Token 有勾選 gist 權限`);
@@ -3209,6 +2204,9 @@
                 mergeLibraries(library, remoteLib);
                 persistLibrary(false);
               }
+              if (remoteLib && remoteLib.toeic && window.ToeicModule) {
+                window.ToeicModule.mergeState(remoteLib.toeic);
+              }
             } catch (e) {}
           }
 
@@ -3216,19 +2214,20 @@
             method: 'PATCH',
             headers,
             body: JSON.stringify({
-              files: { [filename]: { content: JSON.stringify(library, null, 2) } }
+              files: { [filename]: { content: JSON.stringify(buildCloudPayload(), null, 2) } }
             })
           });
           if (!patchRes.ok) throw new Error(`寫入雲端失敗 (${patchRes.status})`);
 
           cloudCfg.lastSync = Date.now();
           saveCloudCfg();
-          if (currentView === 'home') renderHomeView();
+          if (currentView === 'hub') renderHubView();
+          else if (currentView === 'home') renderHomeView();
           else if (currentView === 'folder') renderFolderView();
           else if (currentView === 'practice') refreshMasteryBar();
 
           if (!silent) {
-            $('cloudModalMsg').textContent = '雙向同步完成！目前進度已備份至私人雲端。';
+            $('cloudModalMsg').textContent = '雙向同步完成！多益單字與影片進度已備份至私人雲端。';
             showToast('雲端雙向同步完成', 'success');
           }
           return true;
@@ -3346,12 +2345,44 @@
         const ss = String(s).padStart(2, '0');
         return d > 0 ? `${m}:${ss}.${d}` : `${m}:${ss}`;
       }
+      function formatTimeMs(sec) {
+        const totalMs = Math.max(0, Math.round((Number(sec) || 0) * 1000));
+        const m = Math.floor(totalMs / 60000);
+        const remMs = totalMs % 60000;
+        const s = Math.floor(remMs / 1000);
+        const ms = remMs % 1000;
+        return `${m}:${String(s).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+      }
       function getThumbUrl(videoId) { return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`; }
       function getClipsForVideo(videoId) { return library.clips.filter(c => c.videoId === videoId); }
       function getActiveClip() { return library.clips.find(c => c.id === activeClipId) || null; }
       function getActiveVideo() { return library.videos.find(v => v.videoId === activeVideoId) || null; }
       function getProgress(clipId) {
-        return (library.progress && library.progress[clipId]) || { practicedCount: 0, bestScore: 0, completed: false, lastPracticedAt: 0, updatedAt: 0 };
+        return (library.progress && library.progress[clipId]) || { practicedCount: 0, bestScore: 0, bestDictation: 0, completed: false, lastPracticedAt: 0, updatedAt: 0 };
+      }
+      function recordDictationProgress(clipId, pct) {
+        if (!clipId || !Number.isFinite(pct)) return;
+        if (!library.progress) library.progress = {};
+        const cur = getProgress(clipId);
+        if (pct > (cur.bestDictation || 0)) {
+          cur.bestDictation = pct;
+          cur.updatedAt = Date.now();
+          library.progress[clipId] = cur;
+          persistLibrary(true);
+          refreshMasteryBar();
+        }
+      }
+      function loadDictationDrafts() {
+        try { return JSON.parse(localStorage.getItem(DICTATION_DRAFT_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function saveDictationDraft(clipId, val) {
+        if (!clipId) return;
+        try {
+          const d = loadDictationDrafts();
+          if (val) d[clipId] = val;
+          else delete d[clipId];
+          localStorage.setItem(DICTATION_DRAFT_KEY, JSON.stringify(d));
+        } catch (e) {}
       }
       function saveLastClip(videoId, clipId) {
         try { localStorage.setItem(LAST_CLIP_KEY, JSON.stringify({ videoId, clipId, at: Date.now() })); } catch (e) {}
@@ -3376,21 +2407,22 @@
         refreshMasteryBar();
       }
       function getStartEnd() {
-        const s = Math.max(0, parseTime(startInput.value));
-        let e = Math.max(0, parseTime(endInput.value));
-        if (e <= s) e = s + 0.5;
+        const s = Math.round(Math.max(0, parseTime(startInput.value)) * 1000) / 1000;
+        let e = Math.round(Math.max(0, parseTime(endInput.value)) * 1000) / 1000;
+        if (e <= s) e = Math.round((s + 0.1) * 1000) / 1000;
         return { start: s, end: e };
       }
       function syncTimeLabels(keepInSync) {
-        let s = Math.max(0, parseTime(startInput.value));
-        let e = Math.max(0, parseTime(endInput.value));
+        let s = Math.round(Math.max(0, parseTime(startInput.value)) * 1000) / 1000;
+        let e = Math.round(Math.max(0, parseTime(endInput.value)) * 1000) / 1000;
         if (keepInSync && e <= s) {
-          e = s + 0.5;
-          endInput.value = formatTime(e);
+          e = Math.round((s + 0.1) * 1000) / 1000;
+          endInput.value = formatTimeMs(e);
         }
-        startSecLabel.textContent = s.toFixed(1) + 's';
-        endSecLabel.textContent = Math.max(s + 0.5, e).toFixed(1) + 's';
-        timeRangeBadge.textContent = `${formatTime(s)} – ${formatTime(Math.max(s + 0.5, e))}`;
+        const safeEnd = Math.max(Math.round((s + 0.1) * 1000) / 1000, e);
+        startSecLabel.textContent = s.toFixed(3) + 's';
+        endSecLabel.textContent = safeEnd.toFixed(3) + 's';
+        timeRangeBadge.textContent = `${formatTimeMs(s)}–${formatTimeMs(safeEnd)}`;
         updateDiagnostics();
         renderOverlay();
       }
@@ -3773,7 +2805,7 @@
         overlayCanvas.style.width = '100%';
         const rect = overlayCanvas.parentElement.getBoundingClientRect();
         const width = Math.max(240, Math.floor((rect.width || 320) - 8));
-        const height = 228;
+        const height = 220;
         const dpr = window.devicePixelRatio || 1;
         overlayCanvas.width = width * dpr;
         overlayCanvas.height = height * dpr;
@@ -3787,8 +2819,7 @@
         const plotW = width - padL - padR;
         const plotH = height - padT - padB;
 
-        if (vizMode === 'spec') drawSpectrogramView(ctx, padL, padT, plotW, plotH);
-        else if (vizMode === 'energy') drawEnergyOverlay(ctx, padL, padT, plotW, plotH);
+        if (vizMode === 'energy') drawEnergyOverlay(ctx, padL, padT, plotW, plotH);
         else drawPitchStressOverlay(ctx, padL, padT, plotW, plotH);
 
         const lineFrac = isScrubbing ? scrubNorm : (playheadActive ? currentPlayheadNorm : -1);
@@ -3929,7 +2960,7 @@
         });
         if (cur.length >= 2) rawSegs.push(cur);
         const smoothSegs = rawSegs.map(seg => resampleGuideSmooth(seg, 14, padT + 6, padT + plotH - 6));
-        drawSmoothRibbonAndLine(ctx, smoothSegs, getCssVar('--ref-blue') || '#2563eb', 'rgba(37, 99, 235, 0.14)', true);
+        drawSmoothRibbonAndLine(ctx, smoothSegs, getCssVar('--brand') || '#1ed760', 'rgba(30, 215, 96, 0.16)', true);
       }
 
       // Clean pill prompt safely contained inside plot area (never overlaps left Y-axis!)
@@ -3939,7 +2970,7 @@
         ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif`;
         const maxPillW = Math.max(120, plotW - 14);
         let msg = text;
-        if (ctx.measureText(msg).width + 20 > maxPillW) msg = '錄音後，橘線將直接疊在藍線上比對';
+        if (ctx.measureText(msg).width + 20 > maxPillW) msg = '錄音後，橘線將直接疊在綠線上比對';
         const tw = Math.min(maxPillW - 16, ctx.measureText(msg).width);
         const pillW = tw + 20;
         const pillH = 24;
@@ -3963,20 +2994,19 @@
       }
 
       function drawPitchStressOverlay(ctx, padL, padT, plotW, plotH) {
+        const clip = getActiveClip();
         const maxSec = getTimeScaleMaxSec();
         drawPitchAxes(ctx, padL, padT, plotW, plotH, maxSec);
 
-        if (refRec.features) {
-          drawFeaturePitch(ctx, refRec.features, getCssVar('--ref-blue') || '#2563eb', 'rgba(37, 99, 235, 0.16)', padL, padT, plotW, plotH, maxSec);
-        } else {
-          drawGuidePitch(ctx, getGuidePoints(getActiveClip()), padL, padT, plotW, plotH, maxSec);
-        }
+        // Always draw blue reference curve for 原音 A
+        const guidePts = getGuidePoints(clip);
+        drawGuidePitch(ctx, guidePts, padL, padT, plotW, plotH, maxSec);
 
         if (userRec.features) {
           drawPauseMarkers(ctx, userRec.features, padL, padT, plotW, plotH, maxSec);
-          drawFeaturePitch(ctx, userRec.features, getCssVar('--user-orange') || '#ea580c', 'rgba(234, 88, 12, 0.19)', padL, padT, plotW, plotH, maxSec);
+          drawFeaturePitch(ctx, userRec.features, getCssVar('--user-orange') || '#ea580c', 'rgba(234, 88, 12, 0.22)', padL, padT, plotW, plotH, maxSec);
         } else {
-          drawPromptPill(ctx, '錄音後，平滑橘線（你的音調）會直接疊在藍線上比對！', padL, padT, plotW, plotH);
+          drawPromptPill(ctx, '錄音後，橘線將直接疊在綠線上比對', padL, padT, plotW, plotH);
         }
       }
 
@@ -4007,7 +3037,7 @@
         ctx.textAlign = 'right'; ctx.fillText(normalizeTime ? '100%' : `${maxSec.toFixed(1)}s`, padL + plotW, baseY + 7);
         ctx.restore();
 
-        const drawHill = (pts, stroke, fill, dashed) => {
+        const drawHill = (pts, stroke, fill) => {
           if (pts.length < 2) return;
           ctx.save();
           ctx.beginPath();
@@ -4023,7 +3053,6 @@
           ctx.strokeStyle = stroke;
           ctx.lineWidth = 2.8;
           ctx.lineJoin = 'round';
-          if (dashed) ctx.setLineDash([6, 4]);
           ctx.stroke();
           ctx.restore();
         };
@@ -4041,28 +3070,26 @@
           return pts;
         };
 
-        const blue = getCssVar('--ref-blue') || '#2563eb';
+        const clip = getActiveClip();
+        const { start, end } = getStartEnd();
+        const guideDur = Math.max(0.5, end - start);
+        const tScale = normalizeTime ? 1 : (guideDur / maxSec);
+        const guidePts = getGuidePoints(clip);
+        const rawGuideEnergy = guidePts.map(([t, _p, e, v]) => ({
+          x: padL + Math.min(1, t * tScale) * plotW,
+          y: baseY - (v === 0 ? 0.04 : e) * (plotH - 12),
+          thick: 4
+        }));
+        const smoothGuideEnergy = resampleGuideSmooth(rawGuideEnergy, 12, padT + 8, baseY - 2);
+        const refStroke = getCssVar('--brand') || '#1ed760';
+        drawHill(smoothGuideEnergy, refStroke, 'rgba(30, 215, 96, 0.16)');
+
         const orange = getCssVar('--user-orange') || '#ea580c';
-
-        if (refRec.features) {
-          drawHill(ptsFromFeat(refRec.features), blue, 'rgba(37, 99, 235, 0.22)', false);
-        } else {
-          const { start, end } = getStartEnd();
-          const tScale = normalizeTime ? 1 : (Math.max(0.5, end - start) / maxSec);
-          const rawG = getGuidePoints(getActiveClip()).map(([t, p, e, v]) => ({
-            x: padL + Math.min(1, t * tScale) * plotW,
-            y: baseY - (v ? e * 0.88 : 0.04) * (plotH - 12),
-            thick: 4
-          }));
-          const smoothG = resampleGuideSmooth(rawG, 12, padT + 4, baseY);
-          drawHill(smoothG, blue, 'rgba(37, 99, 235, 0.16)', true);
-        }
-
         if (userRec.features) {
           drawPauseMarkers(ctx, userRec.features, padL, padT, plotW, plotH, maxSec);
-          drawHill(ptsFromFeat(userRec.features), orange, 'rgba(234, 88, 12, 0.26)', false);
+          drawHill(ptsFromFeat(userRec.features), orange, 'rgba(234, 88, 12, 0.26)');
         } else {
-          drawPromptPill(ctx, '錄音後將疊上你的重音強弱山峰', padL, padT, plotW, plotH);
+          drawPromptPill(ctx, '錄音後，橘色重音山峰將直接疊在綠線上比對', padL, padT, plotW, plotH);
         }
       }
 
@@ -4125,53 +3152,30 @@
       function updateDiagnostics() {
         const { start, end } = getStartEnd();
         const ytDur = Math.max(0.2, end - start);
-        const hasRef = !!refRec.features;
         const hasUser = !!userRec.features;
 
-        if (hasRef) {
-          compareModeBadge.textContent = '真實雙軌實測';
-          compareModeBadge.className = 'badge blue';
-          refStatusText.textContent = '已載入真實原音範本 A！兩條曲線皆為 100% 實測頻率疊圖。';
-          refDurBadge.style.display = 'inline-flex';
-          refDurBadge.textContent = `${refRec.features.coreDuration.toFixed(1)}s`;
-          refSwatch.className = 'swatch ref';
-          refLegendText.textContent = '原音 A（實測）';
-          playRefLocalBtn.style.display = 'inline-flex';
-          removeRefBtn.style.display = 'inline-flex';
-        } else {
-          compareModeBadge.textContent = '參考示意＋實測';
-          compareModeBadge.className = 'badge purple';
-          refStatusText.textContent = '藍虛線為「語調重音示意」（可匯入原音檔或請家教錄範本升級真實疊圖）';
-          refDurBadge.style.display = 'none';
-          refSwatch.className = 'swatch ref dashed';
-          refLegendText.textContent = '原音 A（示意）';
-          playRefLocalBtn.style.display = 'none';
-          removeRefBtn.style.display = 'none';
-        }
-
-        pitchOpts.style.display = vizMode === 'spec' ? 'none' : 'flex';
+        compareModeBadge.textContent = hasUser ? '已完成實測' : '錄音實測';
+        compareModeBadge.className = hasUser ? 'badge' : 'badge orange';
+        pitchOpts.style.display = 'flex';
         optAlignRange.style.display = vizMode === 'pitch' ? 'inline-flex' : 'none';
 
         if (!hasUser) {
           diagSpeedCard.className = 'diag-card';
-          diagSpeedVal.textContent = `${(hasRef ? refRec.features.coreDuration : ytDur).toFixed(1)}s`;
-          diagSpeedMsg.textContent = '目標語音時長';
+          diagSpeedVal.textContent = `${ytDur.toFixed(1)}s`;
+          diagSpeedMsg.textContent = '原音片段長度';
           diagPitchCard.className = 'diag-card';
-          diagPitchVal.textContent = hasRef ? `${refRec.features.stRange.toFixed(1)} 半音` : '--';
-          diagPitchMsg.textContent = hasRef ? '原音音調跨度' : '錄音後分析';
+          diagPitchVal.textContent = '--';
+          diagPitchMsg.textContent = '錄音後分析';
           diagLinkCard.className = 'diag-card';
-          diagLinkVal.textContent = hasRef ? `${refRec.features.pauses} 處停頓` : '--';
-          diagLinkMsg.textContent = hasRef ? '原音內部停頓' : '錄音後分析';
+          diagLinkVal.textContent = '--';
+          diagLinkMsg.textContent = '錄音後分析';
           diagSummary.className = 'diag-summary-line';
-          diagSummary.textContent = hasRef
-            ? '已就緒！按下「開始錄音」跟著範本 A 唸一遍，立即比對音調、重音與連音斷點。'
-            : '按下「開始錄音」跟著唸一遍，系統會以平滑曲線呈現你的語調、重音與連音落差！';
+          diagSummary.textContent = '按下「開始錄音」跟著唸一遍，系統會即時分析你的語速、音調起伏與連音停頓！';
           return null;
         }
 
-        const refDur = hasRef ? refRec.features.coreDuration : ytDur;
         const userDur = userRec.features.coreDuration;
-        const diff = userDur - refDur;
+        const diff = userDur - ytDur;
         diagSpeedVal.textContent = `${userDur.toFixed(1)}s`;
         if (Math.abs(diff) <= 0.7) {
           diagSpeedCard.className = 'diag-card good';
@@ -4186,89 +3190,131 @@
 
         const uRange = userRec.features.stRange;
         diagPitchVal.textContent = `${uRange.toFixed(1)} 半音`;
-        if (hasRef) {
-          const rRange = refRec.features.stRange;
-          if (uRange < rRange * 0.65 && rRange > 3) {
-            diagPitchCard.className = 'diag-card warn';
-            diagPitchMsg.textContent = `偏平（原音 ${rRange.toFixed(1)}）`;
-          } else {
-            diagPitchCard.className = 'diag-card good';
-            diagPitchMsg.textContent = `接近原音 (${rRange.toFixed(1)})`;
-          }
+        if (uRange < 4.0) {
+          diagPitchCard.className = 'diag-card warn';
+          diagPitchMsg.textContent = '語調偏平，重音拉高！';
         } else {
-          if (uRange < 4.0) {
-            diagPitchCard.className = 'diag-card warn';
-            diagPitchMsg.textContent = '語調偏平，重音拉高！';
-          } else {
-            diagPitchCard.className = 'diag-card good';
-            diagPitchMsg.textContent = '起伏有立體感！';
-          }
+          diagPitchCard.className = 'diag-card good';
+          diagPitchMsg.textContent = '起伏有立體感！';
         }
 
         const uPauses = userRec.features.pauses;
         diagLinkVal.textContent = `${uPauses} 處停頓`;
-        if (hasRef) {
-          const rPauses = refRec.features.pauses;
-          if (uPauses > rPauses + 1) {
-            diagLinkCard.className = 'diag-card warn';
-            diagLinkMsg.textContent = `原音僅 ${rPauses} 處，看橘虛線`;
-          } else {
-            diagLinkCard.className = 'diag-card good';
-            diagLinkMsg.textContent = `連貫度接近原音 (${rPauses})`;
-          }
+        if (uPauses <= 1) {
+          diagLinkCard.className = 'diag-card good';
+          diagLinkMsg.textContent = '整句連貫滑順！';
         } else {
-          if (uPauses <= 1) {
-            diagLinkCard.className = 'diag-card good';
-            diagLinkMsg.textContent = '整句連貫滑順！';
-          } else {
-            diagLinkCard.className = 'diag-card warn';
-            diagLinkMsg.textContent = '圖上「停頓」處試著連唸';
-          }
+          diagLinkCard.className = 'diag-card warn';
+          diagLinkMsg.textContent = '圖上「停頓」處試著連唸';
         }
 
-        let matchObj = null;
-        if (hasRef) {
-          matchObj = computePitchMatch(refRec.features, userRec.features);
-          if (matchObj && matchObj.pct >= 72) {
-            diagSummary.className = 'diag-summary-line good';
-            diagSummary.textContent = `音調曲線吻合度約 ${matchObj.pct}%（平均誤差 ${matchObj.mae.toFixed(1)} 半音）— 抑揚頓挫抓得很不錯！試試「雙耳疊聽」抓更細的連音時間差。`;
-          } else if (matchObj) {
-            diagSummary.className = 'diag-summary-line warn';
-            diagSummary.textContent = `音調曲線吻合度約 ${matchObj.pct}%（平均誤差 ${matchObj.mae.toFixed(1)} 半音）— 在圖上左右滑動看橘線偏離藍線的位置，通常就是重音落點或句尾語調差一點。`;
-          }
-        } else {
-          const tips = [];
-          if (uRange < 4.0) tips.push('重音字可以再刻意拉高一點');
-          if (uPauses > 1) tips.push('圖上標「停頓」的地方試著一口氣連過去');
-          if (diff > 0.7) tips.push('虛詞（the / to / from / can）輕快帶過會更自然');
-          diagSummary.className = tips.length ? 'diag-summary-line warn' : 'diag-summary-line good';
-          diagSummary.textContent = tips.length
-            ? `快速建議：${tips.join('；')}。（匯入原音檔 A 或請家教錄範本，可解鎖真實音調吻合度評分）`
-            : '語速、音調起伏與連音連貫度都不錯！按「A → B 連續比對」用耳朵再驗收一次。';
-        }
-        return matchObj ? matchObj.pct : null;
+        const tips = [];
+        if (uRange < 4.0) tips.push('重音字可以再刻意拉高一點');
+        if (uPauses > 1) tips.push('圖上標「停頓」的地方試著一口氣連過去');
+        if (diff > 0.7) tips.push('虛詞（the / to / from / can）輕快帶過會更自然');
+        diagSummary.className = tips.length ? 'diag-summary-line warn' : 'diag-summary-line good';
+        diagSummary.textContent = tips.length
+          ? `練習建議：${tips.join('；')}。可切到 0.5x / 0.75x 回放或按「A → B 連續比對」用耳朵細聽！`
+          : '語速、音調起伏與連音連貫度都很棒！按「A → B 連續比對」用耳朵再驗收一次。';
+        return null;
       }
 
       // --- Routing & View Rendering ---
+      function updateDockActive(viewName) {
+        const dockKey = viewName === 'hub' ? 'hub' : (viewName === 'toeic' ? 'toeic' : 'home');
+        document.querySelectorAll('#bottomDock button[data-dock]').forEach(b => {
+          b.classList.toggle('active', b.dataset.dock === dockKey);
+        });
+      }
+
+      let hubFilter = 'all';
+      function renderHubView() {
+        updateCaptainTexts();
+        const tSum = (window.ToeicModule && window.ToeicModule.getSummary()) || { totalWords: 929, learned: 0, wrong: 0, mastered: 0, due: 0, checkInDays: 0, remainingNew: 10, checkedInToday: false };
+        const totalClips = library.clips.length;
+        const practicedClips = library.clips.filter(c => getProgress(c.id).practicedCount > 0 || savedKeysSet.has('user:' + c.id)).length;
+        const masteredClips = library.clips.filter(c => getProgress(c.id).completed).length;
+
+        // Dock notification dot when TOEIC review due
+        if ($('dockToeicDot')) $('dockToeicDot').classList.toggle('show', tSum.due > 0);
+
+        // Quick 2x2 Spotify tiles
+        const topVid = library.videos[0] || { videoId: 'cVbY5vGhJ7U', title: '看影片學聽力' };
+        if ($('qtToeicNewSub')) $('qtToeicNewSub').textContent = tSum.checkedInToday ? `今日剩 ${tSum.remainingNew} 字` : '點擊簽到領 10 字';
+        if ($('qtToeicQuizSub')) $('qtToeicQuizSub').textContent = tSum.due > 0 ? `${tSum.due} 題待複習` : '自由複習已學字';
+        if ($('qtVideoThumb')) $('qtVideoThumb').src = getThumbUrl(topVid.videoId);
+        if ($('qtVideoTitle')) $('qtVideoTitle').textContent = topVid.title;
+        if ($('qtVideoSub')) $('qtVideoSub').textContent = `${getClipsForVideo(topVid.videoId).length} 句精選盲聽`;
+        if ($('qtToeicLibSub')) $('qtToeicLibSub').textContent = `已學 ${tSum.learned} / ${tSum.totalWords} 字`;
+
+        // Netflix Hero
+        if ($('hubHeroPoster')) $('hubHeroPoster').src = getThumbUrl(topVid.videoId);
+        if ($('hubHeroStats')) $('hubHeroStats').textContent = `多益 ${tSum.learned} 字 · 影片 ${masteredClips}/${totalClips} 熟練`;
+        if ($('hubHeroPrimaryLabel')) $('hubHeroPrimaryLabel').textContent = tSum.due > 0 ? `複習 ${tSum.due} 題錯題` : (tSum.checkedInToday ? '繼續今日 10 字' : '領今日 10 字');
+
+        // Spotify Spotlight (next video clip)
+        const last = getLastClip();
+        let nextClip = (last && library.clips.find(c => c.id === last.clipId)) || library.clips.find(c => !getProgress(c.id).completed) || library.clips[0];
+        if (nextClip) {
+          const v = library.videos.find(x => x.videoId === nextClip.videoId) || topVid;
+          const vList = getClipsForVideo(nextClip.videoId);
+          const cIdx = vList.findIndex(c => c.id === nextClip.id) + 1;
+          if ($('hubSpotImg')) $('hubSpotImg').src = getThumbUrl(nextClip.videoId);
+          if ($('hubSpotTitle')) $('hubSpotTitle').textContent = v.title;
+          if ($('hubSpotSub')) $('hubSpotSub').textContent = `片段 ${cIdx}/${vList.length} · ${nextClip.round || nextClip.category || '精選'}（${formatTime(nextClip.start)}–${formatTime(nextClip.end)}）`;
+          if ($('hubSpotDesc')) $('hubSpotDesc').textContent = nextClip.zh ? `中文預告：「${nextClip.zh}」— 點右側播放直接進入盲聽與聽寫挑戰！` : '先盲聽原音，用聽寫測出你聽懂幾％！';
+          if ($('hubSpotAltBtn')) $('hubSpotAltBtn').textContent = `查看全部 ${vList.length} 句`;
+          $('hubSpotPlayBtn').onclick = () => showView('practice', nextClip.videoId, nextClip.id, true);
+          $('hubSpotAltBtn').onclick = () => showView('folder', nextClip.videoId, null, true);
+        }
+
+        // Two-module poster cards
+        const tPct = tSum.totalWords ? Math.round((tSum.learned / tSum.totalWords) * 100) : 0;
+        const vPct = totalClips ? Math.round((Math.max(practicedClips, masteredClips) / totalClips) * 100) : 0;
+        if ($('hubToeicLearnedBadge')) $('hubToeicLearnedBadge').textContent = `已學 ${tSum.learned} / ${tSum.totalWords}`;
+        if ($('hubToeicDueBadge')) $('hubToeicDueBadge').textContent = `待複習 ${tSum.due}`;
+        if ($('hubToeicMasteredBadge')) $('hubToeicMasteredBadge').textContent = `精熟 ${tSum.mastered}`;
+        if ($('hubToeicBar')) $('hubToeicBar').style.width = `${tPct}%`;
+        if ($('hubToeicPct')) $('hubToeicPct').textContent = `${tPct}%`;
+
+        if ($('hubVideoCountBadge')) $('hubVideoCountBadge').textContent = `${library.videos.length} 部影片 · ${totalClips} 片段`;
+        if ($('hubVideoPracticedBadge')) $('hubVideoPracticedBadge').textContent = `已練 ${practicedClips}`;
+        if ($('hubVideoMasteredBadge')) $('hubVideoMasteredBadge').textContent = `熟練 ${masteredClips}`;
+        if ($('hubVideoBar')) $('hubVideoBar').style.width = `${vPct}%`;
+        if ($('hubVideoPct')) $('hubVideoPct').textContent = `${vPct}%`;
+
+        // Apply Hub filter pills cleanly
+        if ($('hubCardToeic')) $('hubCardToeic').style.display = (hubFilter === 'video') ? 'none' : 'flex';
+        if ($('hubCardVideo')) $('hubCardVideo').style.display = (hubFilter === 'toeic' || hubFilter === 'review') ? 'none' : 'flex';
+      }
+
       function showView(viewName, videoId, clipId, pushHash) {
         if (currentView === 'practice' && viewName !== 'practice') stopAllAudioAndYT();
+        if (currentView === 'toeic' && viewName !== 'toeic' && window.ToeicModule) window.ToeicModule.leave();
         currentView = viewName;
         if (videoId !== undefined) activeVideoId = videoId;
         if (clipId !== undefined) activeClipId = clipId;
 
+        viewHub.classList.toggle('active', viewName === 'hub');
+        viewToeic.classList.toggle('active', viewName === 'toeic');
         viewHome.classList.toggle('active', viewName === 'home');
         viewFolder.classList.toggle('active', viewName === 'folder');
         viewPractice.classList.toggle('active', viewName === 'practice');
+        updateDockActive(viewName);
 
         if (pushHash) {
           let h = '#/';
-          if (viewName === 'folder' && activeVideoId) h = `#/video/${activeVideoId}`;
-          if (viewName === 'practice' && activeVideoId && activeClipId) h = `#/clip/${activeVideoId}/${activeClipId}`;
+          if (viewName === 'toeic') h = `#/toeic/${videoId || 'learn'}`;
+          else if (viewName === 'home') h = '#/videos';
+          else if (viewName === 'folder' && activeVideoId) h = `#/video/${activeVideoId}`;
+          else if (viewName === 'practice' && activeVideoId && activeClipId) h = `#/clip/${activeVideoId}/${activeClipId}`;
           if (location.hash !== h) history.pushState(null, '', h);
         }
 
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (viewName === 'home') renderHomeView();
+        if (viewName === 'hub') renderHubView();
+        else if (viewName === 'toeic' && window.ToeicModule) window.ToeicModule.enter(videoId || 'learn');
+        else if (viewName === 'home') renderHomeView();
         else if (viewName === 'folder') renderFolderView();
         else if (viewName === 'practice') { openPracticeClip(); requestAnimationFrame(() => renderOverlay()); }
       }
@@ -4466,6 +3512,7 @@
                   <span class="badge gray">${formatTime(c.start)}–${formatTime(c.end)}</span>
                   ${c.category ? `<span class="badge orange">${escapeHtml(c.category)}</span>` : ''}
                   ${prog.practicedCount > 0 ? `<span class="badge">練 ${prog.practicedCount} 次</span>` : ''}
+                  ${prog.bestDictation > 0 ? `<span class="badge blue">聽寫 ${prog.bestDictation}%</span>` : ''}
                   ${hasRef ? '<span class="badge purple">實測 A</span>' : ''}
                 </div>
                 <button type="button" class="del-tiny" aria-label="刪除此片段" title="刪除此片段">✕</button>
@@ -4495,8 +3542,10 @@
         if (!clip) return;
         const prog = getProgress(clip.id);
         clipStageBadge.textContent = [clip.round, clip.category].filter(Boolean).join(' · ') || '精聽片段';
-        const scoreStr = prog.bestScore > 0 ? ` ｜ 最佳 ${prog.bestScore}%` : '';
-        clipPracticeMeta.textContent = `已練 ${prog.practicedCount || 0} 次${scoreStr}`;
+        const parts = [`已練 ${prog.practicedCount || 0} 次`];
+        if (prog.bestDictation > 0) parts.push(`聽寫最高 ${prog.bestDictation}%`);
+        if (prog.bestScore > 0) parts.push(`音調 ${prog.bestScore}%`);
+        clipPracticeMeta.textContent = parts.join(' ｜ ');
         if (prog.completed) {
           toggleMasterBtn.textContent = '★ 已熟練';
           toggleMasterBtn.className = 'btn-emerald btn-xs';
@@ -4518,11 +3567,11 @@
         prevClipBtn.disabled = idx <= 0;
         nextClipBtn.disabled = idx >= vClips.length - 1;
 
-        startInput.value = formatTime(clip.start);
-        endInput.value = formatTime(clip.end);
-        startSecLabel.textContent = clip.start.toFixed(1) + 's';
-        endSecLabel.textContent = clip.end.toFixed(1) + 's';
-        timeRangeBadge.textContent = `${formatTime(clip.start)} – ${formatTime(clip.end)}`;
+        startInput.value = formatTimeMs(clip.start);
+        endInput.value = formatTimeMs(clip.end);
+        startSecLabel.textContent = clip.start.toFixed(3) + 's';
+        endSecLabel.textContent = clip.end.toFixed(3) + 's';
+        timeRangeBadge.textContent = `${formatTimeMs(clip.start)}–${formatTimeMs(clip.end)}`;
         openYtExternal.href = `https://www.youtube.com/watch?v=${encodeURIComponent(clip.videoId)}&t=${Math.floor(clip.start)}s`;
 
         dispProsody.innerHTML = renderProsodyHTML(clip);
@@ -4537,8 +3586,16 @@
 
         refreshMasteryBar();
         coachPeeked = false;
+        dictationRevealed = false;
+        dictationHintCount = 0;
+        const drafts = loadDictationDrafts();
+        dictationInput.value = drafts[clip.id] || '';
+        evaluateDictation(false);
         setBlindMode(true);
-        setVideoMask(false);
+        setVideoMask(true);
+        pausedSegmentMode = 'idle';
+        isYtPaused = false;
+        playOnceLabel.textContent = '播放';
         populateCoachForm(clip);
         renderCoachSection(clip);
 
@@ -4547,7 +3604,6 @@
         myAudio.style.display = 'none';
         playRecBtn.disabled = true;
         abCompareBtn.disabled = true;
-        stereoMixBtn.disabled = true;
         shareRecBtn.disabled = true;
         recTimer.textContent = '0.0s';
         recordBtnLabel.textContent = '開始錄音';
@@ -4555,15 +3611,13 @@
         ensureYouTubeAPI(clip.videoId, clip.start);
 
         const reqId = clip.id;
-        const [savedRef, savedUser] = await Promise.all([idbGet('ref:' + clip.id), idbGet('user:' + clip.id)]);
-        if (activeClipId !== reqId) return;
-        if (savedRef) await hydrateTrack(refRec, savedRef, false);
+        const savedUser = await idbGet('user:' + clip.id);
         if (activeClipId !== reqId) return;
         if (savedUser) await hydrateTrack(userRec, savedUser, true);
         if (activeClipId !== reqId) return;
         updateDiagnostics();
         renderOverlay();
-        setStatus(savedUser ? '已載入你上次的錄音與平滑疊圖！可再錄一次刷新紀錄。' : '準備就緒：先盲聽原音 A，再按下錄音查看音調疊圖！');
+        setStatus(savedUser ? '已載入你上次的錄音與分析！可再錄一次刷新紀錄。' : '準備就緒：先盲聽原音，再練習聽寫或跟讀錄音！');
       }
 
       function clearRecState(track) {
@@ -4603,7 +3657,238 @@
           abCompareBtn.disabled = false;
           shareRecBtn.disabled = false;
         }
-        stereoMixBtn.disabled = !(refRec.buffer && userRec.buffer);
+      }
+
+      // --- Dictation Engine (Smart Oral Contraction Normalization + LCS Alignment) ---
+      const ORAL_EXPAND = {
+        "gonna": ["going", "to"],
+        "wanna": ["want", "to"],
+        "gotta": ["got", "to"],
+        "kinda": ["kind", "of"],
+        "sorta": ["sort", "of"],
+        "dunno": ["do", "not", "know"],
+        "cause": ["because"],
+        "cuz": ["because"],
+        "i'm": ["i", "am"],
+        "im": ["i", "am"],
+        "i'll": ["i", "will"],
+        "ill": ["i", "will"],
+        "i've": ["i", "have"],
+        "i'd": ["i", "would"],
+        "it's": ["it", "is"],
+        "its": ["it", "is"],
+        "that's": ["that", "is"],
+        "thats": ["that", "is"],
+        "what's": ["what", "is"],
+        "whats": ["what", "is"],
+        "he's": ["he", "is"],
+        "she's": ["she", "is"],
+        "there's": ["there", "is"],
+        "we're": ["we", "are"],
+        "you're": ["you", "are"],
+        "youre": ["you", "are"],
+        "they're": ["they", "are"],
+        "don't": ["do", "not"],
+        "dont": ["do", "not"],
+        "doesn't": ["does", "not"],
+        "didn't": ["did", "not"],
+        "didnt": ["did", "not"],
+        "can't": ["can", "not"],
+        "cant": ["can", "not"],
+        "won't": ["will", "not"],
+        "wont": ["will", "not"],
+        "isn't": ["is", "not"],
+        "aren't": ["are", "not"],
+        "wasn't": ["was", "not"],
+        "weren't": ["were", "not"],
+        "somebody's": ["somebody", "has"]
+      };
+
+      function cleanToken(w) {
+        return String(w || '')
+          .toLowerCase()
+          .replace(/[’‘`]/g, "'")
+          .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '')
+          .replace(/^'+|'+$/g, '');
+      }
+
+      // Expand contractions into canonical comparison tokens while keeping original display word
+      function tokenizeForDictation(str) {
+        const raw = String(str || '').replace(/[’‘`]/g, "'").replace(/—|--|\.\.\./g, ' ').split(/\s+/).filter(Boolean);
+        const out = [];
+        raw.forEach((orig) => {
+          const norm = cleanToken(orig);
+          if (!norm) return;
+          const exp = ORAL_EXPAND[norm];
+          if (exp) {
+            exp.forEach((sub, idx) => out.push({ disp: idx === 0 ? orig.replace(/^[.,?!;:"()]+|[.,?!;:"()]+$/g, '') : '', norm: sub, groupHead: idx === 0, origWord: orig.replace(/^[.,?!;:"()]+|[.,?!;:"()]+$/g, '') }));
+          } else {
+            const cleanDisp = orig.replace(/^[.,?!;:"()]+|[.,?!;:"()]+$/g, '');
+            out.push({ disp: cleanDisp, norm, groupHead: true, origWord: cleanDisp });
+          }
+        });
+        return out;
+      }
+
+      function editDist1(a, b) {
+        if (a === b) return 0;
+        if (Math.abs(a.length - b.length) > 1) return 2;
+        let i = 0, j = 0, diffs = 0;
+        while (i < a.length && j < b.length) {
+          if (a[i] === b[j]) { i++; j++; }
+          else {
+            diffs++;
+            if (diffs > 1) return 2;
+            if (a.length > b.length) i++;
+            else if (b.length > a.length) j++;
+            else { i++; j++; }
+          }
+        }
+        if (i < a.length || j < b.length) diffs++;
+        return diffs;
+      }
+
+      function isNearMatch(a, b) {
+        if (a === b) return true;
+        if (a.length >= 4 && b.length >= 4 && editDist1(a, b) === 1) return true;
+        return false;
+      }
+
+      function alignDictation(refTokens, userTokens) {
+        const m = refTokens.length, n = userTokens.length;
+        const dp = Array.from({ length: m + 1 }, () => new Float32Array(n + 1));
+        for (let i = m - 1; i >= 0; i--) {
+          for (let j = n - 1; j >= 0; j--) {
+            let best = Math.max(dp[i + 1][j], dp[i][j + 1]);
+            const exact = refTokens[i].norm === userTokens[j].norm;
+            const near = !exact && isNearMatch(refTokens[i].norm, userTokens[j].norm);
+            if (exact) best = Math.max(best, 1 + dp[i + 1][j + 1]);
+            else if (near) best = Math.max(best, 0.65 + dp[i + 1][j + 1]);
+            dp[i][j] = best;
+          }
+        }
+        const ops = [];
+        let i = 0, j = 0;
+        while (i < m && j < n) {
+          const exact = refTokens[i].norm === userTokens[j].norm;
+          const near = !exact && isNearMatch(refTokens[i].norm, userTokens[j].norm);
+          if (exact && Math.abs(dp[i][j] - (1 + dp[i + 1][j + 1])) < 1e-4) {
+            ops.push({ type: 'ok', ref: refTokens[i], user: userTokens[j] });
+            i++; j++;
+          } else if (near && Math.abs(dp[i][j] - (0.65 + dp[i + 1][j + 1])) < 1e-4) {
+            ops.push({ type: 'near', ref: refTokens[i], user: userTokens[j] });
+            i++; j++;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            ops.push({ type: 'miss', ref: refTokens[i] });
+            i++;
+          } else {
+            ops.push({ type: 'extra', user: userTokens[j] });
+            j++;
+          }
+        }
+        while (i < m) { ops.push({ type: 'miss', ref: refTokens[i] }); i++; }
+        while (j < n) { ops.push({ type: 'extra', user: userTokens[j] }); j++; }
+        return ops;
+      }
+
+      function evaluateDictation(persistBest) {
+        const clip = getActiveClip();
+        const refText = (clip && clip.text) || '';
+        const refTokens = tokenizeForDictation(refText);
+        const rawInput = dictationInput.value.trim();
+        const userTokens = tokenizeForDictation(rawInput);
+        const prog = clip ? getProgress(clip.id) : { bestDictation: 0 };
+
+        dictationBestLabel.textContent = prog.bestDictation > 0 ? `最高紀錄 ${prog.bestDictation}%` : '';
+
+        if (!refTokens.length) {
+          dictationPctBadge.textContent = '無原文可比對';
+          dictationPctBadge.className = 'badge gray';
+          dictationProgressBar.style.width = '0%';
+          dictationPctNum.textContent = '0%';
+          dictationChips.innerHTML = '<span class="hint-line">此片段尚未填寫英文原句，請先於下方編輯區補上原文。</span>';
+          dictationSummary.innerHTML = '';
+          return;
+        }
+
+        const ops = alignDictation(refTokens, userTokens);
+        // Group expanded tokens back to human words cleanly for scoring & display
+        const refOps = ops.filter(o => o.type !== 'extra');
+        let okCount = 0, nearCount = 0, missCount = 0;
+        refOps.forEach(o => {
+          if (o.type === 'ok') okCount++;
+          else if (o.type === 'near') nearCount++;
+          else missCount++;
+        });
+        const total = refOps.length;
+        const score = total ? Math.round(((okCount + nearCount * 0.6) / total) * 100) : 0;
+
+        if (!rawInput && !dictationRevealed && dictationHintCount === 0) {
+          dictationPctBadge.textContent = `共 ${total} 詞・等待作答`;
+          dictationPctBadge.className = 'badge gray';
+          dictationProgressBar.style.width = '0%';
+          dictationProgressBar.className = 'dictation-bar';
+          dictationPctNum.textContent = '0%';
+          dictationChips.innerHTML = refTokens.map(t => `<span class="d-chip blank">${'•'.repeat(Math.min(6, Math.max(2, t.norm.length)))}</span>`).join('');
+          dictationSummary.innerHTML = '<span>提示：直接照聽到的打字，答對的空格會即時亮綠燈！</span><span>Ctrl+Space 重播原音</span>';
+          dictationCheckBtn.textContent = '對答案';
+          return;
+        }
+
+        dictationProgressBar.style.width = `${score}%`;
+        dictationProgressBar.className = 'dictation-bar ' + (score >= 85 ? 'high' : (score >= 50 ? 'mid' : 'low'));
+        dictationPctNum.textContent = `${score}%`;
+
+        if (score >= 85) {
+          dictationPctBadge.textContent = `聽懂 ${score}% ★`;
+          dictationPctBadge.className = 'badge';
+        } else if (score >= 50) {
+          dictationPctBadge.textContent = `聽懂 ${score}%`;
+          dictationPctBadge.className = 'badge blue';
+        } else {
+          dictationPctBadge.textContent = `聽懂 ${score}%`;
+          dictationPctBadge.className = 'badge warn';
+        }
+
+        let hintsLeft = dictationHintCount;
+        const chipHTML = ops.map((o) => {
+          const label = (o.ref && (o.ref.disp || o.ref.norm)) || (o.user && (o.user.disp || o.user.norm)) || '';
+          if (o.type === 'ok') {
+            return `<span class="d-chip ok" title="聽懂答對">${escapeHtml(o.ref.norm)}</span>`;
+          }
+          if (o.type === 'near') {
+            const shown = dictationRevealed ? `${o.user.norm} → ${o.ref.norm}` : `${o.user.norm} ?`;
+            return `<span class="d-chip near" title="拼字微差">${escapeHtml(shown)}</span>`;
+          }
+          if (o.type === 'miss') {
+            if (dictationRevealed) {
+              return `<span class="d-chip miss" title="漏聽的字">${escapeHtml(o.ref.norm)}</span>`;
+            }
+            if (hintsLeft > 0) {
+              hintsLeft--;
+              return `<span class="d-chip hinted" title="提示詞">${escapeHtml(o.ref.norm)}</span>`;
+            }
+            return `<span class="d-chip blank" title="尚未聽出">${'•'.repeat(Math.min(6, Math.max(2, o.ref.norm.length)))}</span>`;
+          }
+          // extra word typed
+          return `<span class="d-chip extra" title="多打或聽錯的字">${escapeHtml(label)}</span>`;
+        }).join('');
+
+        dictationChips.innerHTML = chipHTML;
+        dictationCheckBtn.textContent = dictationRevealed ? '隱藏漏字' : '對答案';
+
+        const statusMsg = score === 100
+          ? '太強了！整句 100% 完全聽懂！'
+          : (dictationRevealed
+              ? `對對看紅字：答對 ${okCount} 詞${nearCount ? `、接近 ${nearCount} 詞` : ''}、漏聽 ${missCount} 詞`
+              : `已聽出 ${okCount}${nearCount ? `+${nearCount}接近` : ''} / ${total} 詞，還有 ${missCount} 詞未填`);
+        dictationSummary.innerHTML = `<span>${escapeHtml(statusMsg)}</span><span>${dictationRevealed ? '紅字＝漏聽弱讀/連音' : '按「對答案」揭曉漏字'}</span>`;
+
+        if (persistBest && clip && score > 0) {
+          recordDictationProgress(clip.id, score);
+          const updatedProg = getProgress(clip.id);
+          dictationBestLabel.textContent = updatedProg.bestDictation > 0 ? `最高紀錄 ${updatedProg.bestDictation}%` : '';
+        }
       }
 
       function getTierMeta(tier) {
@@ -4704,7 +3989,35 @@
         toggleMaskBtn.textContent = on ? '解除遮蔽' : '遮蔽畫面盲聽';
       }
 
-      // --- YouTube IFrame API ---
+      // --- Shared YouTube IFrame API Loader (Safe for BOTH Video Studio & TOEIC Examples!) ---
+      const ytReadyCallbacks = [];
+      function ensureYouTubeReady(cb) {
+        if (window.YT && window.YT.Player) { cb(); return; }
+        ytReadyCallbacks.push(cb);
+        if (ytApiLoading) return;
+        ytApiLoading = true;
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prev === 'function') { try { prev(); } catch (e) {} }
+          while (ytReadyCallbacks.length) {
+            const fn = ytReadyCallbacks.shift();
+            try { fn(); } catch (e) {}
+          }
+        };
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+
+      window.TylerApp = {
+        showToast,
+        ensureYouTubeReady,
+        onToeicUpdated(triggerCloud) {
+          if (currentView === 'hub') renderHubView();
+          if (triggerCloud && cloudCfg.token && cloudCfg.gistId) scheduleAutoSync();
+        }
+      };
+
       function ensureYouTubeAPI(videoId, startSec) {
         if (ytReady && ytPlayer && typeof ytPlayer.cueVideoById === 'function') {
           let ok = false;
@@ -4719,9 +4032,8 @@
           } catch (e) {}
           if (ok) return;
         }
-        if (ytApiLoading) return;
-        ytApiLoading = true;
-        window.onYouTubeIframeAPIReady = function () {
+        ensureYouTubeReady(() => {
+          if (ytPlayer) return;
           const c = getActiveClip();
           const vid = (c && c.videoId) || videoId;
           const st = c ? Math.floor(c.start) : 0;
@@ -4741,20 +4053,24 @@
               }
             }
           });
-        };
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        document.head.appendChild(tag);
+        });
       }
 
       function applyYtSpeed(speed) {
-        ytSpeed = speed;
-        Array.from(ytSpeedGroup.querySelectorAll('button')).forEach(b => b.classList.toggle('btn-active', parseFloat(b.dataset.speed) === speed));
+        const clamped = Math.round(Math.max(0.25, Math.min(1.25, Number(speed) || 1)) * 4) / 4;
+        ytSpeed = clamped;
+        ytSpeedReadout.textContent = `${clamped.toFixed(2)}x`;
+        ytSpeedSlider.value = String(clamped);
+        const pct = ((clamped - 0.25) / (1.25 - 0.25)) * 100;
+        ytSpeedSlider.style.setProperty('--pct', `${pct.toFixed(1)}%`);
+        ytSpeedMinusBtn.disabled = clamped <= 0.25;
+        ytSpeedPlusBtn.disabled = clamped >= 1.25;
+
         if (ytReady && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
           try {
             const av = ytPlayer.getAvailablePlaybackRates ? ytPlayer.getAvailablePlaybackRates() : [];
-            const chosen = av && av.length && !av.includes(speed)
-              ? av.reduce((p, c) => Math.abs(c - speed) < Math.abs(p - speed) ? c : p) : speed;
+            const chosen = av && av.length && !av.some(r => Math.abs(r - clamped) < 0.01)
+              ? av.reduce((p, c) => Math.abs(c - clamped) < Math.abs(p - clamped) ? c : p) : clamped;
             ytPlayer.setPlaybackRate(chosen);
           } catch (e) {}
         }
@@ -4782,6 +4098,9 @@
       }
       function stopAllAudioAndYT() {
         stopMonitor();
+        pausedSegmentMode = 'idle';
+        isYtPaused = false;
+        playOnceLabel.textContent = '播放';
         stopBufferPlayback(false);
         if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
           try { ytPlayer.pauseVideo(); } catch (e) {}
@@ -4789,19 +4108,13 @@
         if (mediaRecorder && mediaRecorder.state === 'recording') stopRecording();
       }
 
-      function startYTSegment(mode) {
-        if (!ytReady || !ytPlayer) { setStatus('YouTube 播放器尚未就緒，請確認網路連線。'); return; }
-        stopBufferPlayback(false);
-        stopMonitor();
-        seekAndPlayYT(getStartEnd().start);
+      function attachSegmentWatcher(mode) {
+        if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
         segmentMode = mode;
         loopBtn.classList.toggle('btn-active', mode === 'loop');
-        applyYtSpeed(ytSpeed);
-        setStatus(mode === 'loop' ? '單句循環中（按「停止」結束）' : (mode === 'ab' ? 'A → B 比對：播放原音 A 中…' : '正在播放原音 A…'));
-
         monitorTimer = setInterval(() => {
           if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
-          if (Date.now() - lastSeekTime < 450) return;
+          if (Date.now() - lastSeekTime < 350) return;
           const { start, end } = getStartEnd();
           const cur = ytPlayer.getCurrentTime();
           if (cur >= end) {
@@ -4810,10 +4123,65 @@
             else if (segmentMode === 'single') {
               ytPlayer.pauseVideo();
               stopMonitor();
-              setStatus('原音 A 播放完畢，換你錄音或按播放比對');
+              pausedSegmentMode = 'idle';
+              isYtPaused = false;
+              playOnceLabel.textContent = '播放';
+              setStatus('原音播放完畢，可重聽、聽寫或錄音跟讀');
             }
           }
-        }, 100);
+        }, 30);
+      }
+
+      function startYTSegment(mode) {
+        if (!ytReady || !ytPlayer) { setStatus('YouTube 播放器尚未就緒，請確認網路連線。'); return; }
+        stopBufferPlayback(false);
+        stopMonitor();
+        pausedSegmentMode = 'idle';
+        isYtPaused = false;
+        playOnceLabel.textContent = '播放';
+        seekAndPlayYT(getStartEnd().start);
+        applyYtSpeed(ytSpeed);
+        attachSegmentWatcher(mode);
+        setStatus(mode === 'loop' ? '單句循環中（可按「暫停」或「停止」）' : (mode === 'ab' ? 'A → B 比對：播放原音 A 中…' : '正在播放原音…'));
+      }
+
+      function pauseYTPlayback() {
+        if (!ytReady || !ytPlayer || typeof ytPlayer.pauseVideo !== 'function') {
+          setStatus('YouTube 播放器尚未就緒。');
+          return;
+        }
+        if (segmentMode !== 'idle') pausedSegmentMode = segmentMode;
+        else if (pausedSegmentMode === 'idle') pausedSegmentMode = 'single';
+        if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
+        segmentMode = 'idle';
+        isYtPaused = true;
+        playOnceLabel.textContent = '繼續';
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+        const curT = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : 0;
+        setStatus(`已暫停於 ${formatTimeMs(curT)}（按「播放／繼續」從此處接續）`);
+      }
+
+      function playOrResumeYT() {
+        if (!ytReady || !ytPlayer || typeof ytPlayer.playVideo !== 'function') {
+          setStatus('YouTube 播放器尚未就緒，請確認網路連線。');
+          return;
+        }
+        const { start, end } = getStartEnd();
+        const curT = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : start;
+        // If paused inside [start, end), resume seamlessly from current position without restarting!
+        if (isYtPaused && curT >= start - 0.5 && curT < end - 0.05) {
+          stopBufferPlayback(false);
+          const nextMode = pausedSegmentMode !== 'idle' ? pausedSegmentMode : 'single';
+          pausedSegmentMode = 'idle';
+          isYtPaused = false;
+          playOnceLabel.textContent = '播放';
+          applyYtSpeed(ytSpeed);
+          ytPlayer.playVideo();
+          attachSegmentWatcher(nextMode);
+          setStatus(nextMode === 'loop' ? '繼續單句循環中…' : `從 ${formatTimeMs(curT)} 繼續播放…`);
+          return;
+        }
+        startYTSegment('single');
       }
 
       function triggerABFollowUp() {
@@ -5013,10 +4381,7 @@
           stopMicTracks();
           clearInterval(recTimerInterval);
           recordBtn.classList.remove('recording');
-          recordRefBtn.classList.remove('recording');
           recordBtn.disabled = false;
-          recordRefBtn.disabled = false;
-          recordRefBtn.textContent = '錄製範本 A（家教示範）';
           recordBtnLabel.textContent = userRec.blob ? '重新錄音' : '開始錄音';
 
           if (audioCtx && audioCtx.state === 'running') {
@@ -5027,21 +4392,13 @@
           const mime = mediaRecorder.mimeType || (recChunks[0] && recChunks[0].type) || chosenMime || 'audio/mp4';
           const blob = new Blob(recChunks, { type: mime });
           const clip = getActiveClip();
-          if (clip) await idbPut((recTarget === 'ref' ? 'ref:' : 'user:') + clip.id, blob);
+          if (clip) await idbPut('user:' + clip.id, blob);
 
-          if (recTarget === 'ref') {
-            await hydrateTrack(refRec, blob, false);
-            updateDiagnostics();
-            renderOverlay();
-            setStatus('已保存範本 A！現在是 100% 真實雙軌平滑疊圖。', 'playb');
-            showToast('範本 A 已就緒，已切換為真實雙軌疊圖', 'success');
-          } else {
-            await hydrateTrack(userRec, blob, true);
-            const matchPct = updateDiagnostics();
-            renderOverlay();
-            if (clip) recordPracticeProgress(clip.id, matchPct);
-            setStatus('錄音分析完成！進度已記錄，快看看橘線與藍線的高低與停頓！', 'playb');
-          }
+          await hydrateTrack(userRec, blob, true);
+          const matchPct = updateDiagnostics();
+          renderOverlay();
+          if (clip) recordPracticeProgress(clip.id, matchPct);
+          setStatus('錄音分析完成！進度已記錄，可搭配 0.5x / 0.75x 回放細聽！', 'playb');
         };
 
         recStartAt = Date.now();
@@ -5052,17 +4409,9 @@
 
         mediaRecorder.start();
         startLiveMeter(micStream);
-        if (target === 'ref') {
-          recordRefBtn.classList.add('recording');
-          recordRefBtn.textContent = '停止錄製範本 A';
-          recordBtn.disabled = true;
-          setStatus('正在錄製「範本音 A」（可請家教照常速唸一遍）…', 'refrec');
-        } else {
-          recordBtn.classList.add('recording');
-          recordBtnLabel.textContent = '停止錄音';
-          recordRefBtn.disabled = true;
-          setStatus('錄音中…模仿原音的高低起伏與連音唸出來！', 'rec');
-        }
+        recordBtn.classList.add('recording');
+        recordBtnLabel.textContent = '停止錄音';
+        setStatus('錄音中…模仿原音的高低起伏與連音唸出來！', 'rec');
       }
 
       function stopRecording() {
@@ -5082,19 +4431,14 @@
         renderOverlay();
 
         const parts = [normalizeTime ? `位置 ${Math.round(frac * 100)}%` : `${(frac * getTimeScaleMaxSec()).toFixed(1)}s`];
-        if (refRec.features && userRec.features && vizMode === 'pitch') {
-          const sampleHz = (f) => {
-            const idx = normalizeTime
-              ? Math.round(f.trimStart + frac * (f.trimEnd - f.trimStart))
-              : Math.round(f.trimStart + (frac * getTimeScaleMaxSec()) / f.hopSec);
-            return idx >= 0 && idx < f.nFrames ? f.f0[idx] : 0;
-          };
-          const aHz = sampleHz(refRec.features), bHz = sampleHz(userRec.features);
-          if (aHz > 0 && bHz > 0) {
-            const d = 12 * Math.log2(bHz / userRec.features.medianHz) - 12 * Math.log2(aHz / refRec.features.medianHz);
-            parts.push(Math.abs(d) < 1.0 ? '音調吻合 ✓' : (d > 0 ? `你高 +${d.toFixed(1)} 半音` : `你低 ${d.toFixed(1)} 半音`));
-          } else if (aHz > 0 && bHz === 0) parts.push('原音有聲，你停頓中');
-          else if (aHz === 0 && bHz > 0) parts.push('原音停頓，你有發聲');
+        if (userRec.features && vizMode === 'pitch') {
+          const f = userRec.features;
+          const idx = normalizeTime
+            ? Math.round(f.trimStart + frac * (f.trimEnd - f.trimStart))
+            : Math.round(f.trimStart + (frac * getTimeScaleMaxSec()) / f.hopSec);
+          const bHz = idx >= 0 && idx < f.nFrames ? f.f0[idx] : 0;
+          if (bHz > 0) parts.push(`${Math.round(bHz)} Hz`);
+          else parts.push('停頓／無聲');
         }
         scrubTooltip.textContent = parts.join(' ｜ ');
         scrubTooltip.classList.add('show');
@@ -5319,41 +4663,99 @@
         }
       });
 
+      // --- Direct Gemini Multimodal YouTube API Engine (No manual transcript required!) ---
+      const GEMINI_MODELS_PRIORITY = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+
+      async function loadLocalKeyIfDev() {
+        const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        if (!isLocal) return;
+        try {
+          if (localStorage.getItem(GEMINI_KEY_STORAGE)) return;
+          const res = await fetch('./local-keys.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const j = await res.json();
+          if (j && j.geminiApiKey) localStorage.setItem(GEMINI_KEY_STORAGE, String(j.geminiApiKey).trim());
+        } catch (e) {}
+      }
+
+      async function callGeminiYouTube({ apiKey, videoId, startSec, endSec, promptText, onProgress }) {
+        const ytWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+        const videoPart = { fileData: { fileUri: ytWatchUrl } };
+        if (Number.isFinite(startSec) && Number.isFinite(endSec) && endSec > startSec) {
+          videoPart.videoMetadata = {
+            startOffset: `${Math.max(0, Math.floor(startSec))}s`,
+            endOffset: `${Math.max(Math.floor(startSec) + 1, Math.ceil(endSec))}s`
+          };
+        }
+        const payload = {
+          contents: [{ role: 'user', parts: [videoPart, { text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        };
+
+        let lastErr = null;
+        for (const model of GEMINI_MODELS_PRIORITY) {
+          if (onProgress) onProgress(`正在以 ${model} 直接觀看 YouTube 影片區間並聽寫分析…`);
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              let errDetail = `HTTP ${res.status}`;
+              try {
+                const ej = await res.json();
+                if (ej && ej.error && ej.error.message) errDetail = ej.error.message;
+              } catch (_) {}
+              if (res.status === 404 || res.status === 429 || res.status === 503) {
+                lastErr = new Error(`${model}: ${errDetail}`);
+                continue;
+              }
+              throw new Error(errDetail);
+            }
+            const data = await res.json();
+            const outText = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              && data.candidates[0].content.parts.map(p => p.text || '').join('').trim();
+            if (!outText) throw new Error(`${model} 未回傳有效 JSON 內容`);
+            const cleaned = outText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
+            return { parsed: JSON.parse(cleaned), model };
+          } catch (err) {
+            lastErr = err;
+            if (/403|401|API_KEY_INVALID|API key not valid/i.test(err.message)) throw err;
+          }
+        }
+        throw lastErr || new Error('所有可用 Gemini 模型皆呼叫失敗，請確認網路與 API Key');
+      }
+
       $('runGeminiGenBtn').addEventListener('click', async () => {
         const key = $('geminiKeyInput').value.trim();
         const url = $('apiVideoUrlInput').value.trim();
-        const transcript = $('apiTranscriptInput').value.trim();
+        const extraNote = $('apiTranscriptInput').value.trim();
         const vid = extractYouTubeId(url);
         if (!key) { $('apiGenStatus').textContent = '請填入你的 Gemini API Key'; return; }
         if (!vid) { $('apiGenStatus').textContent = '請填入正確的 YouTube 影片網址或 ID'; return; }
-        if (transcript.length < 30) { $('apiGenStatus').textContent = '請先貼上這部影片的字幕或逐字稿'; return; }
 
         try { localStorage.setItem(GEMINI_KEY_STORAGE, key); } catch (e) {}
-        $('apiGenStatus').textContent = 'AI 正在分析字幕、挑選高頻連音句並標註重音…（約 5～10 秒）';
+        $('apiGenStatus').textContent = 'AI 正在直接觀看並聆聽這部 YouTube 影片，挑選高頻連音句…（約 15～30 秒）';
         $('runGeminiGenBtn').disabled = true;
 
         try {
-          const promptText = `你是一位旅居美國 20 年的台灣專業英文家教，專攻美式語流連音與英語聽說。請從以下 YouTube 影片（videoId: ${vid}，標題：${$('apiVideoTitleInput').value.trim() || '未命名影片'}）的字幕中，挑出 10 到 16 句最值得台灣人練習日常對話、職場溝通與連音弱讀的句子，回傳純 JSON：\n` +
-            `{"video":{"videoId":"${vid}","title":"...","channel":"AI 自動精選"},"clips":[{"round":"段落","category":"分類","start":秒數,"end":秒數,"text":"英文","prosody":"用**大寫**標重音、用‿標連音","zh":"繁體中文","note":"連音與用法說明","coach":{"tier":"S或A或B","taiwanTip":"台灣人痛點對比","caution":"語氣地雷提醒或空字串","alternatives":["替換句1（中文）","替換句2（中文）"],"drill":"跟讀發音口訣"}}]}\n\n字幕內容：\n${transcript.slice(0, 24000)}`;
+          const promptText = `你是一位旅居美國 20 年的台灣專業英文家教，專攻美式語流連音與英語聽說。請直接觀看並聆聽這部 YouTube 影片（videoId: ${vid}，標題參考：${$('apiVideoTitleInput').value.trim() || '請依影片內容命名'}），挑出 8 到 15 句最值得台灣人練習日常對話、職場溝通與連音弱讀的真實原句，嚴格只回傳純 JSON：\n` +
+            `{"video":{"videoId":"${vid}","title":"影片繁體中文標題","channel":"AI 聽片精選"},"clips":[{"round":"段落","category":"分類","start":起點秒數,"end":終點秒數,"text":"完整英文原句","prosody":"用**大寫**標重音、用‿標連音","zh":"自然繁體中文翻譯","note":"連音與用法說明","coach":{"tier":"S或A或B","taiwanTip":"台灣人痛點對比","caution":"語氣地雷提醒或空字串","alternatives":["替換句1（中文）","替換句2（中文）"],"drill":"跟讀發音口訣"}}]}` +
+            (extraNote ? `\n\n使用者補充備註／字幕：\n${extraNote.slice(0, 12000)}` : '');
 
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            })
+          const { parsed, model } = await callGeminiYouTube({
+            apiKey: key,
+            videoId: vid,
+            promptText,
+            onProgress: (m) => { $('apiGenStatus').textContent = m; }
           });
-          if (!res.ok) throw new Error(`API 錯誤 (${res.status})，請檢查 API Key 是否有效`);
-          const data = await res.json();
-          const outText = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
-          if (!outText) throw new Error('AI 未回傳有效內容');
-          const parsed = JSON.parse(outText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim());
+          if (!parsed.video) parsed.video = { videoId: vid, title: $('apiVideoTitleInput').value.trim() || `YouTube 影片 (${vid})`, channel: `AI 看片精選 (${model})` };
           const { added } = ingestVideoPayload(parsed);
           addVideoModal.classList.remove('open');
           folderFilter = '全部'; folderSearch = ''; folderSearchInput.value = '';
           showView('folder', vid, null, true);
-          showToast(`AI 自動產製完成！已加入 ${added} 個精選片段`, 'success');
+          showToast(`AI 看片完成！已加入 ${added} 個精選片段`, 'success');
         } catch (err) {
           $('apiGenStatus').textContent = '產生失敗：' + err.message;
         } finally {
@@ -5376,34 +4778,206 @@
         showToast('已建立影片資料夾', 'success');
       });
 
-      // --- Add Single Clip Modal ---
-      $('openAddClipBtn').addEventListener('click', () => {
-        $('newClipStart').value = '0:10'; $('newClipEnd').value = '0:15';
-        $('newClipCat').value = ''; $('newClipText').value = ''; $('newClipZh').value = ''; $('newClipNote').value = '';
+      function setAddClipTab(tab) {
+        Array.from($('addClipTabs').querySelectorAll('button')).forEach(x => x.classList.toggle('active', x.dataset.actab === tab));
+        $('acPanelPaste').classList.toggle('active', tab === 'ai-paste');
+        $('acPanelApi').classList.toggle('active', tab === 'ai-api');
+        $('acPanelManual').classList.toggle('active', tab === 'manual');
+      }
+
+      // --- Add Single Clip Modal (3 Tabs: AI Paste / Built-in API / Manual) ---
+      function openAddClipModalWithRange(prefillStart, prefillEnd) {
+        const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+        $('newClipStart').value = prefillStart || '0:10';
+        $('newClipEnd').value = prefillEnd || '0:20';
+        $('acHintText').value = '';
+        $('acPasteJsonInput').value = '';
+        $('acGeminiKeyInput').value = savedKey;
+        $('acApiSourceInput').value = '';
+        $('acApiStatus').textContent = savedKey ? '已自動帶入本機 Gemini API Key，填好起訖時間即可一鍵聽片產出！' : '';
+        $('newClipCat').value = '';
+        $('newClipText').value = '';
+        $('newClipProsody').value = '';
+        $('newClipZh').value = '';
+        $('newClipNote').value = '';
+        setAddClipTab(savedKey ? 'ai-api' : 'ai-paste');
         addClipModal.classList.add('open');
+      }
+
+      $('openAddClipBtn').addEventListener('click', () => openAddClipModalWithRange('0:10', '0:20'));
+      createClipFromRangeBtn.addEventListener('click', () => {
+        const { start, end } = getStartEnd();
+        openAddClipModalWithRange(formatTimeMs(start), formatTimeMs(end));
       });
       $('cancelAddClipBtn').addEventListener('click', () => addClipModal.classList.remove('open'));
       $('closeAddClipXBtn').addEventListener('click', () => addClipModal.classList.remove('open'));
+
+      $('addClipTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-actab]');
+        if (b) setAddClipTab(b.dataset.actab);
+      });
+
+      function buildSingleClipPrompt(videoId, startStr, endStr, hint) {
+        const sSec = Math.round(parseTime(startStr));
+        const eSec = Math.max(sSec + 2, Math.round(parseTime(endStr)));
+        const ytUrl = `https://www.youtube.com/watch?v=${videoId}&t=${sSec}s`;
+        return `請以一位旅居美國 20 年的台灣專業英文家教身分，幫我精析這支 YouTube 影片指定區間的英文對話：
+- 影片網址：${ytUrl}
+- 指定區間：${formatTime(sSec)} 到 ${formatTime(eSec)}（${sSec} 秒到 ${eSec} 秒）${hint ? `\n- 補充字幕／線索：${hint}` : ''}
+
+若這段區間包含 1 句完整重點請回傳單一物件，若包含多句可拆成 2～3 個片段陣列（clips），嚴格只輸出純 JSON（不要其他說明），格式如下：
+{
+  "clips": [
+    {
+      "round": "自訂區間",
+      "category": "分類（如 職場溝通 / 高頻連音）",
+      "start": ${sSec},
+      "end": ${eSec},
+      "text": "完整英文原句（標準拼字，供盲聽聽寫評分）",
+      "prosody": "只用 **大寫** 包住重音音節、用 ‿ 標連音（不要用連字號拆字，例如 I'm gonna **GET**‿it **WRONG**.）",
+      "zh": "自然繁體中文翻譯",
+      "note": "連音、美式彈音與弱讀說明（繁體中文）",
+      "coach": {
+        "tier": "S（必背）或 A（實用）或 B（調劑）",
+        "taiwanTip": "台灣人常見中式英文痛點對比（繁體中文）",
+        "caution": "美國文化語氣提醒或地雷（無則留空字串）",
+        "alternatives": ["職場／日常延伸替換句1（中文說明）", "延伸替換句2（中文說明）"],
+        "drill": "實戰跟讀發音口訣（繁體中文）"
+      }
+    }
+  ]
+}`;
+      }
+
+      function appendClipsToActiveVideo(items) {
+        if (!activeVideoId) throw new Error('找不到目前影片');
+        const arr = Array.isArray(items) ? items : [items];
+        const fallbackStart = parseTime($('newClipStart').value);
+        let fallbackEnd = parseTime($('newClipEnd').value);
+        if (fallbackEnd <= fallbackStart) fallbackEnd = fallbackStart + 5;
+        const now = Date.now();
+        let firstNewId = null;
+        let added = 0;
+
+        arr.forEach((c, idx) => {
+          if (!c || (!c.text && !c.prosody)) return;
+          const start = c.start !== undefined ? parseTime(c.start) : fallbackStart;
+          let end = c.end !== undefined ? parseTime(c.end) : fallbackEnd;
+          if (end <= start) end = start + 4;
+          const cid = `c-${now}-${idx}`;
+          const text = String(c.text || '').trim();
+          const prosody = String(c.prosody || text).trim();
+          library.clips.push({
+            id: cid,
+            videoId: activeVideoId,
+            round: String(c.round || '自訂區間'),
+            category: String(c.category || '自訂精練'),
+            start, end, text, prosody,
+            zh: String(c.zh || ''),
+            note: String(c.note || ''),
+            coach: c.coach && typeof c.coach === 'object' ? {
+              tier: ['S', 'A', 'B'].includes(String(c.coach.tier || '').toUpperCase()) ? String(c.coach.tier).toUpperCase() : 'A',
+              taiwanTip: String(c.coach.taiwanTip || ''),
+              caution: String(c.coach.caution || ''),
+              alternatives: Array.isArray(c.coach.alternatives) ? c.coach.alternatives.map(String).filter(Boolean) : [],
+              drill: String(c.coach.drill || '')
+            } : undefined,
+            guide: Array.isArray(c.guide) ? c.guide : undefined,
+            updatedAt: now
+          });
+          if (!firstNewId) firstNewId = cid;
+          added++;
+        });
+        if (!added) throw new Error('JSON 內沒有有效的英文片段（需包含 text 欄位）');
+        persistLibrary(true);
+        return { firstNewId, added };
+      }
+
+      $('copyClipPromptBtn').addEventListener('click', async () => {
+        if (!activeVideoId) return;
+        const promptTxt = buildSingleClipPrompt(activeVideoId, $('newClipStart').value, $('newClipEnd').value, $('acHintText').value.trim());
+        try {
+          await navigator.clipboard.writeText(promptTxt);
+          showToast('已複製此區間提示詞！貼給 AI 拿回 JSON 貼上即可', 'success');
+        } catch (e) {
+          prompt('請手動複製這段提示詞貼給 AI：', promptTxt);
+        }
+      });
+
+      $('importClipJsonBtn').addEventListener('click', () => {
+        const raw = $('acPasteJsonInput').value.trim();
+        if (!raw) { showToast('請先貼上 AI 產生的 JSON', 'error'); return; }
+        try {
+          const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '').trim();
+          const parsed = JSON.parse(cleaned);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.clips) ? parsed.clips : [parsed]);
+          const { firstNewId, added } = appendClipsToActiveVideo(list);
+          addClipModal.classList.remove('open');
+          showView('practice', activeVideoId, firstNewId, true);
+          showToast(`已新增 ${added} 個完整片段（含聽寫、音調線與 C 學習重點）！`, 'success');
+        } catch (err) {
+          showToast('JSON 解析失敗：' + err.message, 'error');
+        }
+      });
+
+      $('runClipGeminiBtn').addEventListener('click', async () => {
+        const key = $('acGeminiKeyInput').value.trim();
+        const extraNote = $('acApiSourceInput').value.trim();
+        const startSec = parseTime($('newClipStart').value);
+        let endSec = parseTime($('newClipEnd').value);
+        if (!activeVideoId) { $('acApiStatus').textContent = '找不到目前影片 ID'; return; }
+        if (!key) { $('acApiStatus').textContent = '請填入你的 Gemini API Key'; return; }
+        if (endSec <= startSec) endSec = startSec + 8;
+
+        try { localStorage.setItem(GEMINI_KEY_STORAGE, key); } catch (e) {}
+        $('acApiStatus').textContent = `AI 正在直接觀看影片 ${formatTime(startSec)}–${formatTime(endSec)} 並聽寫分析…（約 10～20 秒）`;
+        $('runClipGeminiBtn').disabled = true;
+        try {
+          const promptText = `請仔細觀看並聆聽這支 YouTube 影片從 ${formatTime(startSec)} 到 ${formatTime(endSec)}（${Math.floor(startSec)} 秒到 ${Math.ceil(endSec)} 秒）的完整英文原音，不要憑空猜測，請以實際聽到的英文逐字稿為準。\n` +
+            buildSingleClipPrompt(activeVideoId, $('newClipStart').value, $('newClipEnd').value, extraNote.slice(0, 4000));
+
+          const { parsed } = await callGeminiYouTube({
+            apiKey: key,
+            videoId: activeVideoId,
+            startSec,
+            endSec,
+            promptText,
+            onProgress: (m) => { $('acApiStatus').textContent = m; }
+          });
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.clips) ? parsed.clips : [parsed]);
+          const { firstNewId, added } = appendClipsToActiveVideo(list);
+          addClipModal.classList.remove('open');
+          showView('practice', activeVideoId, firstNewId, true);
+          showToast(`AI 看片聽寫完成！已建立 ${added} 個完整學習片段`, 'success');
+        } catch (err) {
+          $('acApiStatus').textContent = '生成失敗：' + err.message;
+        } finally {
+          $('runClipGeminiBtn').disabled = false;
+        }
+      });
+
       $('confirmAddClipBtn').addEventListener('click', () => {
         if (!activeVideoId) return;
         const start = parseTime($('newClipStart').value);
         let end = parseTime($('newClipEnd').value);
         if (end <= start) end = start + 3;
         const text = $('newClipText').value.trim();
+        const prosody = $('newClipProsody').value.trim() || text;
+        const cid = 'c-' + Date.now();
         library.clips.push({
-          id: 'c-' + Date.now(),
+          id: cid,
           videoId: activeVideoId,
-          round: '自訂',
+          round: '自訂區間',
           category: $('newClipCat').value.trim() || '精聽片段',
-          start, end, text, prosody: text,
+          start, end, text, prosody,
           zh: $('newClipZh').value.trim(),
           note: $('newClipNote').value.trim(),
           updatedAt: Date.now()
         });
         persistLibrary(true);
         addClipModal.classList.remove('open');
-        renderFolderView();
-        showToast('已新增複習片段', 'success');
+        showView('practice', activeVideoId, cid, true);
+        showToast('已新增片段並自動建立聽寫與音調曲線', 'success');
       });
 
       // --- General UI Events ---
@@ -5440,6 +5014,36 @@
       unmaskBtn.addEventListener('click', () => setVideoMask(false));
       toggleBlindBtn.addEventListener('click', () => setBlindMode(!isBlind));
       revealOverlayBtn.addEventListener('click', () => setBlindMode(false));
+
+      dictationInput.addEventListener('input', () => {
+        const clip = getActiveClip();
+        if (clip) saveDictationDraft(clip.id, dictationInput.value);
+        evaluateDictation(true);
+      });
+      dictationInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.code === 'Space') {
+          e.preventDefault();
+          startYTSegment('single');
+        }
+      });
+      dictationCheckBtn.addEventListener('click', () => {
+        dictationRevealed = !dictationRevealed;
+        evaluateDictation(true);
+        if (dictationRevealed) showToast('已標示漏聽的字（紅色為漏聽，橘色為拼字微差）');
+      });
+      dictationHintBtn.addEventListener('click', () => {
+        dictationHintCount++;
+        evaluateDictation(false);
+      });
+      dictationClearBtn.addEventListener('click', () => {
+        dictationInput.value = '';
+        dictationRevealed = false;
+        dictationHintCount = 0;
+        const clip = getActiveClip();
+        if (clip) saveDictationDraft(clip.id, '');
+        evaluateDictation(false);
+        dictationInput.focus();
+      });
       toggleCoachPeekBtn.addEventListener('click', () => { coachPeeked = !coachPeeked; renderCoachSection(getActiveClip()); });
       coachRevealBtn.addEventListener('click', () => { coachPeeked = true; renderCoachSection(getActiveClip()); });
       saveCoachEditBtn.addEventListener('click', () => {
@@ -5463,17 +5067,19 @@
         b.addEventListener('click', () => {
           const [field, dStr] = b.dataset.nudge.split(':');
           const inp = field === 'start' ? startInput : endInput;
-          const nextVal = Math.max(0, parseTime(inp.value) + parseFloat(dStr));
-          inp.value = formatTime(nextVal);
+          const nextVal = Math.round(Math.max(0, parseTime(inp.value) + parseFloat(dStr)) * 1000) / 1000;
+          inp.value = formatTimeMs(nextVal);
           syncTimeLabels(true);
         });
       });
-      startInput.addEventListener('change', () => { startInput.value = formatTime(parseTime(startInput.value)); syncTimeLabels(true); });
-      endInput.addEventListener('change', () => { endInput.value = formatTime(parseTime(endInput.value)); syncTimeLabels(true); });
-      setStartNowBtn.addEventListener('click', () => { if (ytReady && ytPlayer) { startInput.value = formatTime(ytPlayer.getCurrentTime()); syncTimeLabels(true); } });
-      setEndNowBtn.addEventListener('click', () => { if (ytReady && ytPlayer) { endInput.value = formatTime(ytPlayer.getCurrentTime()); syncTimeLabels(true); } });
+      startInput.addEventListener('change', () => { startInput.value = formatTimeMs(parseTime(startInput.value)); syncTimeLabels(true); });
+      endInput.addEventListener('change', () => { endInput.value = formatTimeMs(parseTime(endInput.value)); syncTimeLabels(true); });
+      setStartNowBtn.addEventListener('click', () => { if (ytReady && ytPlayer) { startInput.value = formatTimeMs(ytPlayer.getCurrentTime()); syncTimeLabels(true); } });
+      setEndNowBtn.addEventListener('click', () => { if (ytReady && ytPlayer) { endInput.value = formatTimeMs(ytPlayer.getCurrentTime()); syncTimeLabels(true); } });
 
-      ytSpeedGroup.addEventListener('click', (e) => { const b = e.target.closest('button[data-speed]'); if (b) applyYtSpeed(parseFloat(b.dataset.speed)); });
+      ytSpeedSlider.addEventListener('input', (e) => applyYtSpeed(parseFloat(e.target.value)));
+      ytSpeedMinusBtn.addEventListener('click', () => applyYtSpeed(ytSpeed - 0.25));
+      ytSpeedPlusBtn.addEventListener('click', () => applyYtSpeed(ytSpeed + 0.25));
       recSpeedGroup.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-rspeed]');
         if (!b) return;
@@ -5482,12 +5088,26 @@
         myAudio.playbackRate = recSpeed;
       });
 
-      playOnceBtn.addEventListener('click', () => startYTSegment('single'));
+      timeToggleBtn.addEventListener('click', () => {
+        const isOpen = timeEditorPanel.classList.toggle('open');
+        timeToggleBtn.classList.toggle('open', isOpen);
+        timeToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        timeToggleCaret.textContent = isOpen ? '收合 ▴' : '展開 ▾';
+      });
+
+      playOnceBtn.addEventListener('click', playOrResumeYT);
       loopBtn.addEventListener('click', () => {
-        if (segmentMode === 'loop') { stopMonitor(); if (ytReady && ytPlayer) ytPlayer.pauseVideo(); setStatus('已停止循環'); }
+        if (segmentMode === 'loop') { stopMonitor(); pausedSegmentMode = 'idle'; isYtPaused = false; playOnceLabel.textContent = '播放'; if (ytReady && ytPlayer) ytPlayer.pauseVideo(); setStatus('已停止循環'); }
         else startYTSegment('loop');
       });
-      stopAllBtn.addEventListener('click', () => { stopAllAudioAndYT(); setStatus('已全部停止'); });
+      pauseYtBtn.addEventListener('click', pauseYTPlayback);
+      stopAllBtn.addEventListener('click', () => {
+        stopAllAudioAndYT();
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+          try { ytPlayer.seekTo(getStartEnd().start, true); } catch (e) {}
+        }
+        setStatus('已停止並回到片段起點');
+      });
 
       saveClipEditBtn.addEventListener('click', () => {
         const clip = getActiveClip();
@@ -5506,6 +5126,7 @@
         dispNote.textContent = clip.note;
         dispNote.style.display = clip.note ? 'block' : 'none';
         refreshMasteryBar();
+        evaluateDictation(false);
         renderWordStrip(clip);
         updateDiagnostics();
         renderOverlay();
@@ -5517,40 +5138,6 @@
         const ctx = getAudioCtx();
         if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
         beginRecording('user');
-      });
-      recordRefBtn.addEventListener('click', () => {
-        const ctx = getAudioCtx();
-        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-        beginRecording('ref');
-      });
-      importRefBtn.addEventListener('click', () => importRefInput.click());
-      importRefInput.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const clip = getActiveClip();
-        if (!clip) return;
-        setStatus('正在解析原音檔頻率曲線…');
-        await idbPut('ref:' + clip.id, file);
-        await hydrateTrack(refRec, file, false);
-        updateDiagnostics();
-        renderOverlay();
-        if (refRec.features) {
-          setStatus('匯入成功！現在是 100% 真實雙軌平滑疊圖。', 'playb');
-          showToast('已載入真實原音範本 A', 'success');
-        }
-        importRefInput.value = '';
-      });
-      playRefLocalBtn.addEventListener('click', () => playTrack(refRec, '原音範本 A', false));
-      removeRefBtn.addEventListener('click', async () => {
-        const clip = getActiveClip();
-        if (!clip) return;
-        await idbDel('ref:' + clip.id);
-        clearRecState(refRec);
-        stereoMixBtn.disabled = true;
-        updateDiagnostics();
-        renderOverlay();
-        setStatus('已移除範本 A，切回語調示意模式');
-        showToast('已移除範本 A');
       });
 
       vizTabs.addEventListener('click', (e) => {
@@ -5568,15 +5155,8 @@
       abCompareBtn.addEventListener('click', () => {
         const ctx = getAudioCtx();
         if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-        if (refRec.buffer && userRec.buffer) {
-          playTrack(refRec, 'A → B：原音範本 A', true, () => {
-            abTimeout = setTimeout(() => playTrack(userRec, 'A → B：你的錄音 B', true), 280);
-          });
-        } else {
-          startYTSegment('ab');
-        }
+        startYTSegment('ab');
       });
-      stereoMixBtn.addEventListener('click', playStereoAB);
 
       shareRecBtn.addEventListener('click', async () => {
         if (!userRec.blob) return;
@@ -5670,13 +5250,73 @@
         else if (e.key === 'ArrowRight' && !nextClipBtn.disabled) { e.preventDefault(); nextClipBtn.click(); }
       });
 
+      // --- Hub & Dock Navigation Events ---
+      $('bottomDock')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-dock]');
+        if (!b) return;
+        const t = b.dataset.dock;
+        if (t === 'hub') showView('hub', null, null, true);
+        else if (t === 'toeic') showView('toeic', 'learn', null, true);
+        else if (t === 'home') showView('home', null, null, true);
+        else if (t === 'settings') openCloudModal();
+      });
+      $('hubCloudBtn')?.addEventListener('click', openCloudModal);
+      $('toeicBackHubBtn')?.addEventListener('click', () => showView('hub', null, null, true));
+      $('videoBackHubBtn')?.addEventListener('click', () => showView('hub', null, null, true));
+
+      $('hubFilterPills')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-hfilter]');
+        if (!b) return;
+        hubFilter = b.dataset.hfilter;
+        $('hubFilterPills').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        if (hubFilter === 'review') { showView('toeic', 'quiz', null, true); hubFilter = 'all'; return; }
+        renderHubView();
+      });
+      $('qtToeicNew')?.addEventListener('click', () => showView('toeic', 'learn', null, true));
+      $('qtToeicQuiz')?.addEventListener('click', () => showView('toeic', 'quiz', null, true));
+      $('qtToeicLib')?.addEventListener('click', () => showView('toeic', 'library', null, true));
+      $('qtVideoTop')?.addEventListener('click', () => {
+        const v = library.videos[0];
+        if (v) showView('folder', v.videoId, null, true);
+        else showView('home', null, null, true);
+      });
+      $('hubHeroPrimaryBtn')?.addEventListener('click', () => {
+        const tSum = window.ToeicModule && window.ToeicModule.getSummary();
+        showView('toeic', (tSum && tSum.due > 0) ? 'quiz' : 'learn', null, true);
+      });
+      $('hubHeroSecondaryBtn')?.addEventListener('click', () => showView('home', null, null, true));
+      $('hubCardToeic')?.addEventListener('click', () => showView('toeic', 'learn', null, true));
+      $('hubCardVideo')?.addEventListener('click', () => showView('home', null, null, true));
+
+      $('saveCaptainNameBtn')?.addEventListener('click', () => {
+        const v = ($('captainNameInput')?.value || '').trim() || 'Tyler 機長';
+        try { localStorage.setItem(CAPTAIN_NAME_KEY, v); } catch (e) {}
+        updateCaptainTexts();
+        showToast(`已更新稱呼為「${v}」`, 'success');
+      });
+      $('btnSetToeicNextDay')?.addEventListener('click', () => {
+        if (window.ToeicModule) window.ToeicModule.simulateNextDay();
+        cloudModal.classList.remove('open');
+      });
+      $('btnSetToeicCsv')?.addEventListener('click', () => { if (window.ToeicModule) window.ToeicModule.downloadCsv(); });
+      $('btnSetToeicReset')?.addEventListener('click', () => {
+        if (!confirm('確定要清除多益單字本機學習進度與錯題紀錄嗎？')) return;
+        if (window.ToeicModule) window.ToeicModule.resetProgress();
+      });
+
       function syncFromHash() {
         const h = location.hash || '#/';
+        if (h.startsWith('#/toeic')) {
+          const sub = h.split('/')[2] || 'learn';
+          showView('toeic', sub, null, false);
+          return;
+        }
+        if (h === '#/videos') { showView('home', null, null, false); return; }
         const cm = h.match(/^#\/clip\/([^/]+)\/([^/]+)$/);
         if (cm && library.clips.some(c => c.id === cm[2])) { showView('practice', cm[1], cm[2], false); return; }
         const vm = h.match(/^#\/video\/([^/]+)$/);
         if (vm && library.videos.some(v => v.videoId === vm[1])) { showView('folder', vm[1], null, false); return; }
-        showView('home', null, null, false);
+        showView('hub', null, null, false);
       }
 
       window.addEventListener('hashchange', syncFromHash);
@@ -5686,10 +5326,14 @@
       // --- Boot ---
       (async function boot() {
         initTheme();
+        updateCaptainTexts();
+        applyYtSpeed(1.0);
         checkEnv();
         updateCloudUI();
+        await loadLocalKeyIfDev();
         await refreshSavedKeys();
         await tryFetchRepoLibrary();
+        if (window.ToeicModule) await window.ToeicModule.init();
         syncFromHash();
         if (cloudCfg.token && cloudCfg.gistId) {
           syncWithGitHubGist(true);

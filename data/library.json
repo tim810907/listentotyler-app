@@ -1,14 +1,14 @@
 {
-  "version": 4,
-  "updatedAt": 1735540000000,
+  "version": 5,
+  "updatedAt": 1735600000000,
   "videos": [
     {
       "id": "vid-gq-avengers",
       "videoId": "cVbY5vGhJ7U",
       "title": "《復仇者聯盟：末日崛起》演員挑戰漫威問答！",
-      "channel": "GQ Taiwan｜全片 00:00–14:17 精選 20 句",
+      "channel": "GQ Taiwan｜全片 00:00–14:17 精選 21 句",
       "createdAt": 1735530000000,
-      "updatedAt": 1735540000000
+      "updatedAt": 1735600000000
     }
   ],
   "clips": [
@@ -491,6 +491,30 @@
         "drill": "長句最怕講到後面沒氣音調掉光，記得在 you guys 後面自然換一口氣，再穩穩把 ALL that MATters 推出來。"
       },
       "guide": [[0,0.40,0.44,1],[0.18,0.82,0.94,1],[0.32,0.34,0.10,0],[0.46,0.76,0.88,1],[0.60,0.72,0.84,1],[0.72,0.30,0.08,0],[0.84,0.84,0.96,1],[0.96,0.36,0.44,1]]
+    },
+    {
+      "id": "gq-21",
+      "videoId": "cVbY5vGhJ7U",
+      "round": "加碼挑戰",
+      "category": "高頻口語・完整段",
+      "start": 821,
+      "end": 840,
+      "updatedAt": 1735600000000,
+      "text": "I grew up a fan of these movies, so it's really... I think you guys should be flattered, because I grew up watching you guys, and it's pretty incredible that now we're in the same movie together. So this is a testament to you guys. And I beat Anthony Mackie, so that's really all that matters. How old are you? That's what matters? Okay, game on, bucko!",
+      "prosody": "I **GREW**‿up a **FAN**‿of these **MOV**ies, so it's **REAL**ly... I **THINK** you guys should be **FLAT**tered, 'cause I **GREW**‿up **WATCH**ing you guys, and it's **PRET**ty‿in**CRED**ible that **NOW** we're‿in the **SAME** **MOV**ie to**GETH**er. So **THIS**‿is a **TES**tament to **YOU** guys. And I **BEAT** Anthony **MACK**ie, so that's **REAL**ly **ALL** that **MAT**ters. How **OLD**‿are you? **THAT'S** what **MAT**ters? O**KAY**, **GAME**‿**ON**, **BUCK**o!",
+      "zh": "我從小就是這些電影的影迷，所以我真的…我覺得你們應該感到很榮幸，因為我是看著你們的電影長大的，現在竟然能一起演同一部電影，這真的很不可思議。這就是對你們最好的肯定。而且我打敗了安東尼·麥基，這才是最重要的！—「你到底幾歲啊？」—「重點是這個嗎？好啊小子，走著瞧！」",
+      "note": "grew up 連讀成 /ɡruː.wʌp/；fan of 弱化連成 /fæn.əv/；pretty incredible 的 tt 彈音並連讀為 /ˈprɪ.ɾi.ɪnˈkrɛd.ə.bəl/；we're in 縮讀成 /wɪr.ɪn/；testament to（對…的最佳證明）；句尾 Game on, bucko!（放馬過來／走著瞧，小子！）是超道地的美式幽默挑釁。",
+      "coach": {
+        "tier": "S",
+        "taiwanTip": "這 19 秒一口氣包辦四個台灣人最該升級的道地表達：① grew up + V-ing / 名詞（不要講成 grew up to watch）；② be flattered（被稱讚或肯定時優雅說受寵若驚）；③ a testament to...（美商簡報與感言超高級字：對…的最佳證明）；④ Game on!（生活與職場接受挑戰超帥金句）。",
+        "caution": "bucko（小子／老兄）帶有老派美式幽默與挑釁感，只適合平輩熟人互相開玩笑，對長輩或正式商業對象千萬別用。",
+        "alternatives": [
+          "This result is a testament to the team's hard work.（外商高階簡報必背：這成果是團隊努力的最佳證明）",
+          "Challenge accepted — game on!（輕鬆接受挑戰：接受挑戰，放馬過來！）"
+        ],
+        "drill": "這段較長，分三口氣跟讀：① GREW‿up a FAN‿of these MOVies → ② PRETty‿inCREDible that NOW we're‿in the SAME MOVie toGETHer → ③ GAME‿ON, BUCKo! 尾句俐落收尾。"
+      },
+      "guide": [[0,0.42,0.48,1],[0.08,0.78,0.90,1],[0.16,0.72,0.84,1],[0.24,0.82,0.92,1],[0.32,0.34,0.12,0],[0.40,0.76,0.88,1],[0.50,0.84,0.95,1],[0.60,0.68,0.82,1],[0.68,0.32,0.10,0],[0.76,0.80,0.92,1],[0.84,0.86,0.96,1],[0.91,0.74,0.88,1],[0.97,0.88,0.98,1]]
     }
   ],
   "progress": {}
