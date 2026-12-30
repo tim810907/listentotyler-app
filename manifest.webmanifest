@@ -1,0 +1,18 @@
+{
+  "name": "看影片學聽力｜雲端同步與音調疊圖跟讀",
+  "short_name": "看影片學聽力",
+  "description": "先音後形英文聽力跟讀練習 App：YouTube 片段盲聽循環、重音連音標記、即時雙軌音調疊圖比對與 GitHub Gist 跨裝置雲端同步。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#2563eb",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
